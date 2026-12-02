@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repositorio de Libros de Arte</title>
+<meta name="description" content="Índice bibliográfico de libros de arte: historia, teoría, iconología, arquitectura y crítica.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-deep:   #0f0a26;
+    --bg-mid:    #1a1246;
+    --panel:     rgba(255,255,255,0.055);
+    --line:      rgba(255,255,255,0.11);
+    --ink:       #f2eeff;
+    --ink-2:     #cfc7e8;
+    --muted:     #9489b8;
+    --gold:      #eccb8b;
+    --violet:    #b8a4ff;
+    --radius:    14px;
+    --elev-1:    0 10px 30px -18px rgba(0,0,0,.65);
+    --elev-2:    0 24px 50px -22px rgba(124,92,255,.55);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans:  "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono:  ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(1200px 800px at 12% -10%, rgba(124,92,255,.34), transparent 55%),
+      radial-gradient(900px 700px at 95% 5%, rgba(99,102,241,.22), transparent 55%),
+      radial-gradient(1000px 1000px at 50% 120%, rgba(76,46,170,.55), transparent 65%),
+      linear-gradient(160deg, #120c30 0%, #1a1246 55%, #241858 100%);
+    background-attachment: fixed;
+  }
+
+  /* ---------- Barra superior ---------- */
+  .topbar{
+    position: sticky; top:0; z-index:50;
+    background: rgba(12,8,32,.74);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar::before{
+    content:"";
+    position:absolute; left:0; right:0; top:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .topbar__inner{
+    max-width:1180px; margin:0 auto;
+    padding:16px 28px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .brand__mark{
+    flex:none; width:42px; height:42px;
+    display:grid; place-items:center;
+    border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(236,203,139,.28), rgba(236,203,139,.02));
+    border:1px solid rgba(236,203,139,.5);
+    color: var(--gold);
+    font-size:1.15rem; line-height:1;
+  }
+  .brand h1{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.3rem;
+    line-height:1.15;
+    letter-spacing:-.005em;
+  }
+  .brand p{
+    margin:3px 0 0;
+    font-size:.68rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ---------- Estructura ---------- */
+  main{
+    max-width:1180px;
+    margin:0 auto;
+    padding: 48px 28px 80px;
+  }
+  .hero{ max-width:780px; padding-bottom:52px; }
+  .hero__eyebrow{
+    margin:0 0 14px;
+    font-size:.72rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .hero__title{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(2rem, 4.2vw, 3.2rem);
+    line-height:1.08;
+    letter-spacing:-.02em;
+  }
+  .hero__title em{ font-style:italic; color:var(--violet); font-weight:400; }
+  .hero__lead{
+    margin:20px 0 0;
+    font-size:1rem;
+    line-height:1.7;
+    color:var(--ink-2);
+    max-width:62ch;
+  }
+
+  /* ---------- Cabecera del catálogo ---------- */
+  .catalog-head{
+    display:flex; flex-wrap:wrap;
+    align-items:flex-end; justify-content:space-between;
+    gap:20px;
+    padding-bottom:16px;
+    margin-bottom:32px;
+    border-bottom:1px solid var(--line);
+  }
+  .catalog-head h2{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.7rem;
+    letter-spacing:-.01em;
+  }
+  .catalog-head .count{
+    display:block;
+    margin-top:4px;
+    font-size:.68rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .catalog-head .count span:first-child{ color:var(--gold); }
+
+  .search{ position:relative; }
+  .search svg{
+    position:absolute; left:14px; top:50%;
+    transform:translateY(-50%);
+    width:17px; height:17px;
+    stroke:var(--muted); pointer-events:none;
+  }
+  .search input{
+    width:300px; max-width:100%;
+    padding:12px 16px 12px 42px;
+    background: rgba(255,255,255,.07);
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--ink);
+    font:inherit;
+    font-size:.9rem;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .search input::placeholder{ color:var(--muted); }
+  .search input:focus{
+    outline:none;
+    border-color: var(--gold);
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 0 0 4px rgba(236,203,139,.13);
+  }
+
+  /* ---------- Rejilla ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(330px, 1fr));
+    gap:24px;
+  }
+  .card{
+    position:relative;
+    display:flex; flex-direction:column;
+    padding:24px 24px 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow: var(--elev-1);
+    transition: transform .28s cubic-bezier(.2,0,0,1),
+                box-shadow .28s cubic-bezier(.2,0,0,1),
+                border-color .28s ease;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; left:0; right:0; top:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity:.5;
+    transition: opacity .28s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color: rgba(236,203,139,.42);
+    box-shadow: var(--elev-2);
+  }
+  .card:hover::before{ opacity:1; }
+  .card[hidden]{ display:none; }
+
+  .card__top{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; margin-bottom:14px;
+  }
+  .card__num{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.2em;
+    color:var(--gold);
+  }
+  .card__cat{
+    font-size:.62rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--violet);
+    background: rgba(184,164,255,.10);
+    border:1px solid rgba(184,164,255,.3);
+    border-radius:999px;
+    padding:3px 10px;
+    text-align:right;
+  }
+  .card__title{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1.32rem;
+    line-height:1.22;
+    letter-spacing:-.005em;
+  }
+  .card__subtitle{
+    margin:6px 0 0;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:.92rem;
+    line-height:1.4;
+    color:var(--muted);
+  }
+  .card__author{
+    margin:12px 0 0;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .card__meta{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:6px 14px;
+    margin:18px 0 0;
+    padding:14px 0 0;
+    border-top:1px solid var(--line);
+    font-size:.8rem;
+  }
+  .card__meta dt{
+    align-self:center;
+    font-size:.62rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .card__meta dd{ margin:0; color:var(--ink-2); }
+  .card__note{
+    margin:14px 0 0;
+    font-size:.9rem;
+    line-height:1.65;
+    color:var(--ink-2);
+  }
+  .chips{
+    display:flex; flex-wrap:wrap; gap:6px;
+    margin:18px 0 0; padding:0;
+    list-style:none;
+  }
+  .chips li{
+    font-size:.68rem;
+    color:var(--ink-2);
+    background: rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:999px;
+    padding:3px 10px;
+  }
+
+  .empty{
+    margin:64px 0;
+    text-align:center;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--muted);
+  }
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 28px 48px;
+    text-align:center;
+    color:var(--muted);
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+  footer .fleuron{ display:block; margin-bottom:10px; color:var(--gold); font-size:1.1rem; }
+
+  @media (max-width:600px){
+    .topbar__inner{ padding:14px 20px; gap:12px; }
+    .brand h1{ font-size:1.02rem; }
+    .brand p{ font-size:.58rem; letter-spacing:.2em; }
+    main{ padding:32px 20px 64px; }
+    .hero{ padding-bottom:38px; }
+    .grid{ grid-template-columns:1fr; gap:18px; }
+    .search, .search input{ width:100%; }
+    .catalog-head{ align-items:stretch; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <span class="brand__mark" aria-hidden="true">◈</span>
+    <div class="brand">
+      <h1>Repositorio de Libros de Arte</h1>
+      <p>Biblioteca visual · Teoría · Crítica</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="hero__eyebrow">Una biblioteca de formas y miradas</p>
+    <h2 class="hero__title">Treinta y un libros para <em>aprender a ver</em></h2>
+    <p class="hero__lead">Un catálogo personal de obras que enseñan a mirar: historia del arte, crítica,
+      iconología, poesía y pensamiento sobre la imagen.</p>
+  </section>
+
+  <div class="catalog-head">
+    <h2>
+      Catálogo
+      <span class="count"><span id="count">31</span> <span id="count-label">obras registradas</span></span>
+    </h2>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="search" type="search" placeholder="Buscar por título, autor, tema…" aria-label="Buscar en el catálogo" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- 001 Volkova -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">001</span><span class="card__cat">Historia del arte · Ensayo</span></div>
+      <h3 class="card__title">Puente sobre el abismo</h3>
+      <p class="card__subtitle">Мост через бездну · Ciclo de conferencias y obra en varios volúmenes</p>
+      <p class="card__author">Paola Volkova</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>Serie de conferencias y libros, desde 2012</dd>
+        <dt>Editorial</dt><dd>Basado en sus cursos en la Universidad Abierta Skólkovo y en el VGIK</dd>
+        <dt>Materia</dt><dd>Historia del arte · Historia de la cultura · Ensayo · Divulgación</dd>
+      </dl>
+      <p class="card__note">La obra más personal de Paola Volkova, crítica de arte y de cine, profesora durante décadas en el VGIK de Moscú. Nacida como un ciclo de conferencias y convertida después en una serie documental de televisión y en una obra editorial en varios volúmenes, propone un recorrido por las obras maestras de la cultura europea a través de la imagen del <em>puente</em>: el arte como el único territorio que nos conecta con lo que de otro modo sería un abismo.</p>
+      <ul class="chips"><li>Historia del arte</li><li>Historia de la cultura</li><li>Puente</li><li>Divulgación</li><li>Conferencias</li></ul>
+    </article>
+
+    <!-- 002 Vasari -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">002</span><span class="card__cat">Historiografía artística</span></div>
+      <h3 class="card__title">Las vidas de los más excelentes arquitectos, pintores y escultores italianos</h3>
+      <p class="card__subtitle">Le Vite de' più eccellenti pittori, scultori et architettori</p>
+      <p class="card__author">Giorgio Vasari</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1550 · 2.ª ed. ampliada 1568</dd>
+        <dt>Editorial</dt><dd>Lorenzo Torrentino (1550) · Giunti (1568), Florencia</dd>
+        <dt>Materia</dt><dd>Historiografía artística · Renacimiento italiano · Biografía de artistas</dd>
+      </dl>
+      <p class="card__note">El texto fundacional de la historia del arte como disciplina. Vasari no solo reúne las biografías de los artistas italianos desde Cimabue hasta Miguel Ángel, sino que construye por primera vez un relato coherente del «renacimiento» de las artes tras la caída de Roma, articula la idea de progreso y fija el canon que todavía hoy organiza nuestra mirada sobre el Renacimiento.</p>
+      <ul class="chips"><li>Renacimiento</li><li>Biografía</li><li>Florencia</li><li>Canon</li><li>Miguel Ángel</li><li>Rinascita</li></ul>
+    </article>
+
+    <!-- 003 Muratov -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">003</span><span class="card__cat">Historia del arte · Literatura de viajes</span></div>
+      <h3 class="card__title">Immagini dell'Italia</h3>
+      <p class="card__subtitle">Образы Италии · Imágenes de Italia</p>
+      <p class="card__author">Pavel Muratov</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1911–1912 (ed. italiana en Adelphi, 2019–2021)</dd>
+        <dt>Editorial</dt><dd>Adelphi, Milán (ed. italiana en dos volúmenes)</dd>
+        <dt>Materia</dt><dd>Historia del arte · Literatura de viajes · Italia · Crítica de arte</dd>
+      </dl>
+      <p class="card__note">El gran clásico ruso sobre el arte y el paisaje italianos, escrito por Pavel Muratov tras sus viajes por la península en 1907 y 1911–1912. No es un manual de historia del arte, sino, como escribió Boris Zaitsev, «un libro de iniciación, de consagración a Italia como categoría del espíritu». Muratov recorre Venecia, Florencia, Roma, el Lacio, Nápoles y Sicilia con una capacidad excepcional para <em>sentir</em> la presencia del arte en el espacio.</p>
+      <ul class="chips"><li>Italia</li><li>Literatura de viajes</li><li>Crítica de arte</li><li>Venecia</li><li>Florencia</li><li>Roma</li></ul>
+    </article>
+
+    <!-- 004 Kemp — Leonardo -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">004</span><span class="card__cat">Biografía · Historia del arte</span></div>
+      <h3 class="card__title">Leonardo</h3>
+      <p class="card__subtitle">Leonardo da Vinci · El genio y su obra</p>
+      <p class="card__author">Martin Kemp</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>2004 (ed. en español, FCE, 2006)</dd>
+        <dt>Editorial</dt><dd>Oxford University Press · Fondo de Cultura Económica</dd>
+        <dt>Materia</dt><dd>Biografía · Historia del arte · Renacimiento italiano · Historia de la ciencia</dd>
+      </dl>
+      <p class="card__note">La biografía de referencia sobre Leonardo escrita por Martin Kemp, uno de los mayores especialistas mundiales en el artista. Kemp desbroza la densa capa de leyendas y anécdotas que rodean a Leonardo para reconstruir al hombre y al creador: su formación en el taller de Verrocchio, su trabajo como ingeniero y anatomista, su obsesión por el vuelo, el agua y la mecánica, y su producción pictórica.</p>
+      <ul class="chips"><li>Leonardo</li><li>Renacimiento</li><li>Arte y ciencia</li><li>Anatomía</li><li>Ingeniería</li><li>Martin Kemp</li></ul>
+    </article>
+
+    <!-- 005 Ruskin — Modern Painters -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">005</span><span class="card__cat">Crítica del arte · Estética</span></div>
+      <h3 class="card__title">Modern Painters</h3>
+      <p class="card__subtitle">Los pintores modernos</p>
+      <p class="card__author">John Ruskin</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1843–1860 (5 vols.)</dd>
+        <dt>Editorial</dt><dd>Smith, Elder &amp; Co., Londres</dd>
+        <dt>Materia</dt><dd>Crítica del arte · Estética victoriana · Pintura de paisaje</dd>
+      </dl>
+      <p class="card__note">La obra que consagró a John Ruskin como el crítico de arte más influyente de la era victoriana. Nacida como una defensa apasionada de Turner, <em>Modern Painters</em> creció hasta convertirse en un tratado de estética en cinco volúmenes. Ruskin sostiene que los pintores modernos son superiores a los antiguos maestros en la representación de la verdad natural, y desarrolla una teoría del arte basada en la sinceridad y la atención al detalle.</p>
+      <ul class="chips"><li>Ruskin</li><li>Turner</li><li>Paisaje</li><li>Verdad natural</li><li>Estética victoriana</li></ul>
+    </article>
+
+    <!-- 006 Alpers — El arte de describir -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">006</span><span class="card__cat">Historia del arte · Estudios visuales</span></div>
+      <h3 class="card__title">El arte de describir</h3>
+      <p class="card__subtitle">El arte holandés en el siglo XVII · The Art of Describing</p>
+      <p class="card__author">Svetlana Alpers</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1983 (ed. española, Ampersand, 2016)</dd>
+        <dt>Editorial</dt><dd>University of Chicago Press · Ampersand, Buenos Aires</dd>
+        <dt>Materia</dt><dd>Historia del arte · Estudios visuales · Pintura holandesa · Siglo XVII</dd>
+      </dl>
+      <p class="card__note">Una de las obras que renovaron la historia del arte en el último tercio del siglo XX. Alpers demuestra que las categorías desarrolladas para el Renacimiento italiano —la pintura como <em>historia</em>, la narración alegórica, la primacía del <em>disegno</em>— no sirven para entender el arte holandés del siglo XVII. Frente a la tradición italiana, la pintura neerlandesa se define por un «arte de describir»: la atención al mundo visible, el mapa, la lente, la superficie, la multiplicidad de detalles.</p>
+      <ul class="chips"><li>Pintura holandesa</li><li>Siglo XVII</li><li>Descripción</li><li>Estudios visuales</li><li>Renacimiento italiano</li></ul>
+    </article>
+
+    <!-- 007 Clark — The Nude -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">007</span><span class="card__cat">Historia del arte · Estética</span></div>
+      <h3 class="card__title">The Nude</h3>
+      <p class="card__subtitle">A Study in Ideal Form · El desnudo. Un estudio sobre la forma ideal</p>
+      <p class="card__author">Kenneth Clark</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1956 (Conferencias A. W. Mellon, 1953)</dd>
+        <dt>Editorial</dt><dd>Pantheon Books, Nueva York · Princeton University Press (Bollingen Series)</dd>
+        <dt>Materia</dt><dd>Historia del arte · Estética · Arte clásico y occidental</dd>
+      </dl>
+      <p class="card__note">El libro que fijó la distinción fundamental entre <em>desnudo</em> y <em>desnudez</em> en la teoría del arte. Para Kenneth Clark, el desnudo no es simplemente un cuerpo sin ropa, sino una <em>forma artística</em> inventada por los griegos en el siglo V a.C.: un cuerpo «equilibrado, próspero y seguro», depurado de lo individual y de lo vergonzante.</p>
+      <ul class="chips"><li>Desnudo</li><li>Forma ideal</li><li>Grecia clásica</li><li>Arte occidental</li><li>Estética</li></ul>
+    </article>
+
+    <!-- 008 Gombrich — Arte e ilusión -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">008</span><span class="card__cat">Psicología del arte · Teoría de la representación</span></div>
+      <h3 class="card__title">Art and Illusion: A Study in the Psychology of Pictorial Representation</h3>
+      <p class="card__subtitle">Arte e ilusión: Estudio sobre la psicología de la representación pictórica</p>
+      <p class="card__author">E. H. Gombrich</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1960 (Conferencias A. W. Mellon, 1956)</dd>
+        <dt>Editorial</dt><dd>Pantheon Books, Nueva York (Bollingen Series XXXV.5)</dd>
+        <dt>Materia</dt><dd>Psicología del arte · Teoría de la representación · Historia del arte</dd>
+      </dl>
+      <p class="card__note">La obra más importante de Gombrich. Tiende un puente entre las ciencias y las humanidades al examinar la historia y la psicología de la representación pictórica. Su tesis central, <em>making and matching</em>, sostiene que el artista nunca parte de cero: comienza con un esquema heredado —una convención, un patrón— que luego corrige y ajusta hasta que la imagen «coincide» con lo observado. El arte como proceso de ensayo y error, de conjetura y refutación, a la manera de la epistemología de Karl Popper. Una obra que influyó en Ginzburg, Goodman, Eco y Kuhn.</p>
+      <ul class="chips"><li>Making and matching</li><li>Esquema y corrección</li><li>Percepción</li><li>Ilusión</li><li>Popper</li><li>Representación</li></ul>
+    </article>
+
+    <!-- 009 McClatchy -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">009</span><span class="card__cat">Poesía y arte · Antología</span></div>
+      <h3 class="card__title">Poets on Painters</h3>
+      <p class="card__subtitle">Essays on the Art of Painting by Twentieth-Century Poets</p>
+      <p class="card__author">J. D. McClatchy (ed.)</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1988</dd>
+        <dt>Editorial</dt><dd>University of California Press, Berkeley</dd>
+        <dt>Materia</dt><dd>Poesía y arte · Crítica de arte · Siglo XX</dd>
+      </dl>
+      <p class="card__note">Antología pionera que reúne, por primera vez, ensayos de poetas modernos angloamericanos sobre pintura. Editada por J. D. McClatchy, la colección incluye textos de Elizabeth Bishop, Robert Creeley, Robert Duncan, Richard Howard y otros, y explora la relación única entre la sensibilidad del poeta y la obra visual. Una contribución fundamental a la tradición de la écfrasis y a la crítica de arte escrita por poetas.</p>
+      <ul class="chips"><li>Écfrasis</li><li>Poesía y pintura</li><li>Antología</li><li>Crítica de arte</li><li>Siglo XX</li></ul>
+    </article>
+
+    <!-- 010 Herbert — Still Life with a Bridle -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">010</span><span class="card__cat">Ensayos de arte · Pintura holandesa</span></div>
+      <h3 class="card__title">Still Life with a Bridle</h3>
+      <p class="card__subtitle">Naturaleza muerta con brida · Essays and Apocryphas</p>
+      <p class="card__author">Zbigniew Herbert</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1991 (ed. original en polaco, 1991)</dd>
+        <dt>Editorial</dt><dd>Ecco Press, Nueva York</dd>
+        <dt>Materia</dt><dd>Ensayos de arte · Pintura holandesa · Siglo XVII</dd>
+      </dl>
+      <p class="card__note">Dieciséis ensayos en los que el poeta y ensayista polaco Zbigniew Herbert se adentra en el legado cultural, artístico y estético de la Holanda del siglo XVII. Con una mirada irónica, humorística y profundamente poética, Herbert —visitante asiduo de museos— analiza la pintura holandesa y revela la sensibilidad de un observador que encuentra lo absurdo y lo sublime en la vida cotidiana del Siglo de Oro neerlandés.</p>
+      <ul class="chips"><li>Pintura holandesa</li><li>Siglo XVII</li><li>Ensayos</li><li>Ironía</li><li>Zbigniew Herbert</li></ul>
+    </article>
+
+    <!-- 011 Pater -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">011</span><span class="card__cat">Historia cultural</span></div>
+      <h3 class="card__title">El Renacimiento</h3>
+      <p class="card__subtitle">Studies in the History of the Renaissance</p>
+      <p class="card__author">Walter Pater</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1873</dd>
+        <dt>Editorial</dt><dd>Macmillan, Londres</dd>
+        <dt>Materia</dt><dd>Historia cultural · Renacimiento · Estética</dd>
+      </dl>
+      <p class="card__note">Manifiesto del esteticismo victoriano y del «arte por el arte». Pater retrata a Botticelli, Leonardo, Miguel Ángel y Winckelmann con una prosa sensorial que convirtió el Renacimiento en una experiencia estética personal. Su influencia alcanza a Wilde, Proust y buena parte de la sensibilidad moderna.</p>
+      <ul class="chips"><li>Renacimiento</li><li>Esteticismo</li><li>Arte por el arte</li><li>Siglo XIX</li></ul>
+    </article>
+
+    <!-- 012 Stokes -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">012</span><span class="card__cat">Escultura · Renacimiento italiano</span></div>
+      <h3 class="card__title">Stones of Rimini</h3>
+      <p class="card__subtitle">The Quattro Cento · Vol. II</p>
+      <p class="card__author">Adrian Stokes</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1934</dd>
+        <dt>Editorial</dt><dd>Faber &amp; Faber, Londres</dd>
+        <dt>Materia</dt><dd>Escultura · Renacimiento · Teoría del arte</dd>
+      </dl>
+      <p class="card__note">Interpretación poética y profundamente personal de los relieves de Agostino di Duccio en el Tempio Malatestiano de Rímini. Stokes, una de las voces más originales de la crítica de arte británica, combina el análisis formal con la reflexión sobre la piedra, la talla y la experiencia estética, en un texto que ha sido calificado de «científico y poético» a la vez.</p>
+      <ul class="chips"><li>Rímini</li><li>Agostino di Duccio</li><li>Relieve</li><li>Quattrocento</li><li>Adrian Stokes</li></ul>
+    </article>
+
+    <!-- 013 Longhi — Piero della Francesca -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">013</span><span class="card__cat">Historia del arte · Renacimiento</span></div>
+      <h3 class="card__title">Piero della Francesca</h3>
+      <p class="card__subtitle">Con aggiunte fino al 1962</p>
+      <p class="card__author">Roberto Longhi</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1927 (ed. ampliada, Sansoni, 1963)</dd>
+        <dt>Editorial</dt><dd>Valori Plastici, Roma</dd>
+        <dt>Materia</dt><dd>Historia del arte · Renacimiento italiano · Pintura</dd>
+      </dl>
+      <p class="card__note">Monografía fundamental sobre Piero della Francesca, escrita por uno de los más grandes historiadores del arte italianos del siglo XX. Longhi, con su prosa inconfundible y su ojo analítico excepcional, reconstruye la figura del maestro del Quattrocento, su formación, su obra y su influencia, y sienta las bases de la crítica moderna sobre el pintor de Borgo Sansepolcro.</p>
+      <ul class="chips"><li>Piero della Francesca</li><li>Quattrocento</li><li>Pintura</li><li>Longhi</li></ul>
+    </article>
+
+    <!-- 014 Longhi — Da Cimabue a Morandi -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">014</span><span class="card__cat">Historia del arte · Antología</span></div>
+      <h3 class="card__title">Da Cimabue a Morandi</h3>
+      <p class="card__subtitle">Saggi di storia della pittura italiana</p>
+      <p class="card__author">Roberto Longhi</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1973 (póstuma)</dd>
+        <dt>Editorial</dt><dd>A. Mondadori, Milán</dd>
+        <dt>Materia</dt><dd>Historia del arte · Pintura italiana · Antología</dd>
+      </dl>
+      <p class="card__note">La más famosa antología de los escritos de Roberto Longhi, publicada póstumamente y curada por Gianfranco Contini para la prestigiosa colección «I Meridiani» de Mondadori. Reúne ensayos sobre la pintura italiana desde Cimabue hasta Morandi y pone de relieve la talla de Longhi no solo como historiador, sino como uno de los grandes escritores de arte del siglo XX.</p>
+      <ul class="chips"><li>Pintura italiana</li><li>Antología</li><li>Longhi</li><li>Contini</li><li>Siglo XX</li></ul>
+    </article>
+
+    <!-- 015 Mandelstam -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">015</span><span class="card__cat">Literatura de viajes · Prosa</span></div>
+      <h3 class="card__title">Viaje a Armenia</h3>
+      <p class="card__subtitle">Путешествие в Армению</p>
+      <p class="card__author">Ósip Mandelshtam</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1933</dd>
+        <dt>Editorial</dt><dd>Publicado en la revista Zvezda</dd>
+        <dt>Materia</dt><dd>Literatura de viajes · Prosa poética · Armenia</dd>
+      </dl>
+      <p class="card__note">Crónica impresionista del viaje que Mandelshtam realizó a Armenia en 1930. Lejos de ser un simple libro de viajes, esta obra en prosa es una meditación sobre el tiempo, la historia y el lenguaje: la antigua Armenia —puesto avanzado del helenismo, primer estado cristiano— sirve al poeta para encontrar su propio lugar en la historia. Un texto inclasificable, de una belleza y una densidad extraordinarias.</p>
+      <ul class="chips"><li>Armenia</li><li>Prosa poética</li><li>Viaje</li><li>Mandelstam</li><li>Siglo XX</li></ul>
+    </article>
+
+    <!-- 016 Herbert — Un bárbaro en el jardín -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">016</span><span class="card__cat">Ensayos · Historia cultural</span></div>
+      <h3 class="card__title">Un bárbaro en el jardín</h3>
+      <p class="card__subtitle">Barbarzyńca w ogrodzie</p>
+      <p class="card__author">Zbigniew Herbert</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1962</dd>
+        <dt>Editorial</dt><dd>Edición original en polaco; trad. española en Acantilado</dd>
+        <dt>Materia</dt><dd>Ensayos · Historia del arte · Europa</dd>
+      </dl>
+      <p class="card__note">Uno de los libros de ensayo más celebrados de Zbigniew Herbert. A través de sus viajes por Europa y por su historia, el poeta polaco —que se define a sí mismo como un «bárbaro» que contempla el jardín de la cultura occidental— recorre obras de arte, catedrales, museos y paisajes, y reflexiona con lucidez y erudición sobre la memoria, la civilización y la condición humana.</p>
+      <ul class="chips"><li>Europa</li><li>Historia del arte</li><li>Ensayos</li><li>Memoria</li><li>Herbert</li></ul>
+    </article>
+
+    <!-- 017 Herbert — El laberinto junto al mar -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">017</span><span class="card__cat">Ensayos · Grecia</span></div>
+      <h3 class="card__title">El laberinto junto al mar</h3>
+      <p class="card__subtitle">Labirynt nad morzem · Apuntes de un viaje por Grecia</p>
+      <p class="card__author">Zbigniew Herbert</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>2000 (póstuma)</dd>
+        <dt>Editorial</dt><dd>Acantilado, Barcelona (trad. de Anna Rubió y Jerzy Sławomirski)</dd>
+        <dt>Materia</dt><dd>Ensayos · Grecia antigua · Literatura de viajes</dd>
+      </dl>
+      <p class="card__note">Libro póstumo que reúne siete ensayos luminosos, escritos por Herbert a lo largo de los años y reunidos en 1973, sobre su fascinación por Grecia. Siguiendo la estela de los humanistas clásicos, el autor recorre Creta, el laberinto de Cnosos, los museos y los paisajes griegos, y reflexiona sobre el mito, la historia y la pervivencia de la Antigüedad en la cultura europea.</p>
+      <ul class="chips"><li>Grecia</li><li>Creta</li><li>Mito</li><li>Antigüedad</li><li>Herbert</li></ul>
+    </article>
+
+    <!-- 018 Bellosi -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">018</span><span class="card__cat">Historia del arte medieval</span></div>
+      <h3 class="card__title">La oveja de Giotto</h3>
+      <p class="card__subtitle">La pecora di Giotto</p>
+      <p class="card__author">Luciano Bellosi</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1992 (ed. española, Akal)</dd>
+        <dt>Editorial</dt><dd>Ediciones Akal, Madrid</dd>
+        <dt>Materia</dt><dd>Historia del arte · Giotto · Asís · Duecento</dd>
+      </dl>
+      <p class="card__note">Estudio revolucionario sobre la autoría de los frescos de la basílica de San Francisco de Asís. Bellosi, uno de los mayores especialistas en Giotto, reconsidera el vínculo del artista con Asís y, a partir del análisis de detalles reveladores —como la representación de San Francisco sin barba— y de comparaciones estilísticas con la Capilla de los Scrovegni, concluye que Giotto fue el autor de esas obras, replanteando así los términos del debate sobre los orígenes del Renacimiento pictórico italiano.</p>
+      <ul class="chips"><li>Giotto</li><li>Asís</li><li>Frescos</li><li>San Francisco</li><li>Bellosi</li></ul>
+    </article>
+
+    <!-- 019 Barasch -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">019</span><span class="card__cat">Historia del arte · Gesto</span></div>
+      <h3 class="card__title">Giotto y el lenguaje del gesto</h3>
+      <p class="card__subtitle">Giotto and the Language of Gesture</p>
+      <p class="card__author">Moshe Barasch</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1999 (ed. española, Akal; orig. 1987)</dd>
+        <dt>Editorial</dt><dd>Ediciones Akal, Madrid</dd>
+        <dt>Materia</dt><dd>Historia del arte · Giotto · Semiología del gesto</dd>
+      </dl>
+      <p class="card__note">Primer estudio sistemático sobre el gesto en la pintura de Giotto. Barasch analiza la función de la gestualidad —los movimientos que acompañan el habla, los gestos de protección, el cruce de brazos sobre el pecho, la imposición de manos— y muestra cómo Giotto utiliza el gesto para expresar emociones y caracterizar situaciones y figuras, inaugurando así un nuevo lenguaje visual en la pintura europea.</p>
+      <ul class="chips"><li>Gesto</li><li>Giotto</li><li>Semiología</li><li>Expresión</li><li>Barasch</li></ul>
+    </article>
+
+    <!-- 020 Baxandall — Pintura y vida cotidiana -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">020</span><span class="card__cat">Historia del arte</span></div>
+      <h3 class="card__title">Pintura y vida cotidiana en el Renacimiento</h3>
+      <p class="card__subtitle">Painting and Experience in Fifteenth Century Italy</p>
+      <p class="card__author">Michael Baxandall</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1972</dd>
+        <dt>Editorial</dt><dd>Clarendon Press, Oxford</dd>
+        <dt>Materia</dt><dd>Historia del arte · Renacimiento italiano · Historia social</dd>
+      </dl>
+      <p class="card__note">Obra clave del «ojo de la época». Baxandall sostiene que el espectador del Quattrocento veía la pintura con esquemas visuales derivados de la vida diaria: la danza, la oratoria, la predicación, las medidas y los precios. Las imágenes no se interpretan en el vacío, sino con la «caja de herramientas» perceptual que cada época proporciona.</p>
+      <ul class="chips"><li>Renacimiento</li><li>Ojo de la época</li><li>Italia</li><li>Sociedad</li><li>Percepción</li></ul>
+    </article>
+
+    <!-- 021 Baxandall — Modelos de intención -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">021</span><span class="card__cat">Teoría de la historia del arte</span></div>
+      <h3 class="card__title">Modelos de intención</h3>
+      <p class="card__subtitle">Patterns of Intention. On the Historical Explanation of Pictures</p>
+      <p class="card__author">Michael Baxandall</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1985</dd>
+        <dt>Editorial</dt><dd>Yale University Press, New Haven</dd>
+        <dt>Materia</dt><dd>Teoría de la historia del arte · Metodología · Interpretación</dd>
+      </dl>
+      <p class="card__note">Ensayo decisivo sobre cómo explicar una obra de arte. Baxandall analiza la noción de «intención» del artista y propone un modelo de explicación histórica que tiene en cuenta las circunstancias, la tradición, el encargo y el lenguaje disponible. Una reflexión metodológica de primer orden.</p>
+      <ul class="chips"><li>Intención</li><li>Método</li><li>Explicación</li><li>Interpretación</li><li>Baxandall</li></ul>
+    </article>
+
+    <!-- 022 Fromentin -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">022</span><span class="card__cat">Crítica de arte · Pintura flamenca y holandesa</span></div>
+      <h3 class="card__title">Les Maîtres d'autrefois</h3>
+      <p class="card__subtitle">Belgique – Hollande</p>
+      <p class="card__author">Eugène Fromentin</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1876</dd>
+        <dt>Editorial</dt><dd>E. Plon et Cie, París</dd>
+        <dt>Materia</dt><dd>Crítica de arte · Pintura flamenca · Pintura holandesa</dd>
+      </dl>
+      <p class="card__note">Obra maestra de la crítica de arte del siglo XIX y último libro de Eugène Fromentin, pintor y escritor. Fruto de sus viajes por Bélgica y Holanda en 1875, el libro es un ensayo de crítica pictórica sobre los grandes maestros flamencos y holandeses —Rubens, Rembrandt, Vermeer, Hals—, escrito con una sensibilidad excepcional y una prosa que fue admirada, entre otros, por Van Gogh.</p>
+      <ul class="chips"><li>Flandes</li><li>Holanda</li><li>Rubens</li><li>Rembrandt</li><li>Fromentin</li><li>Crítica</li></ul>
+    </article>
+
+    <!-- 023 Alpers — Por la fuerza del arte -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">023</span><span class="card__cat">Historia del arte · Velázquez</span></div>
+      <h3 class="card__title">Por la fuerza del arte</h3>
+      <p class="card__subtitle">Velázquez y otros</p>
+      <p class="card__author">Svetlana Alpers</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>2009 (ed. española, CEEH)</dd>
+        <dt>Editorial</dt><dd>Centro de Estudios Europa Hispánica, Madrid</dd>
+        <dt>Materia</dt><dd>Historia del arte · Velázquez · Pintura europea</dd>
+      </dl>
+      <p class="card__note">Reflexión original sobre la tradición de la pintura europea que busca situar a Velázquez en relación con los temas y condicionantes de su época y de las posteriores. Alpers, una de las historiadoras del arte más influyentes, examina la «retirada al estudio» del artista y analiza «lo pacífico pictórico», es decir, el modo en que los maestros holandeses y Velázquez reflejan la guerra y la rivalidad sin recurrir a la violencia explícita.</p>
+      <ul class="chips"><li>Velázquez</li><li>Pintura holandesa</li><li>Guerra y arte</li><li>Alpers</li></ul>
+    </article>
+
+    <!-- 024 Clark — Leonardo da Vinci -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">024</span><span class="card__cat">Biografía · Renacimiento</span></div>
+      <h3 class="card__title">Leonardo da Vinci</h3>
+      <p class="card__subtitle">An Account of His Development as an Artist</p>
+      <p class="card__author">Kenneth Clark</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1939</dd>
+        <dt>Editorial</dt><dd>Cambridge University Press</dd>
+        <dt>Materia</dt><dd>Biografía · Renacimiento italiano · Historia del arte</dd>
+      </dl>
+      <p class="card__note">Estudio clásico sobre Leonardo, basado en las conferencias Ryerson que Kenneth Clark dictó en la Universidad de Yale en 1936. Clark, uno de los mayores conocedores del Renacimiento, traza el desarrollo de Leonardo como artista, desde su formación en Florencia hasta su madurez en Milán y Francia, y ofrece una de las interpretaciones más influyentes del genio renacentista.</p>
+      <ul class="chips"><li>Leonardo</li><li>Renacimiento</li><li>Kenneth Clark</li><li>Biografía</li></ul>
+    </article>
+
+    <!-- 025 Clark — El arte del paisaje -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">025</span><span class="card__cat">Historia del arte · Paisaje</span></div>
+      <h3 class="card__title">El arte del paisaje</h3>
+      <p class="card__subtitle">Landscape into Art</p>
+      <p class="card__author">Kenneth Clark</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1949</dd>
+        <dt>Editorial</dt><dd>John Murray, Londres · Seix Barral (ed. española)</dd>
+        <dt>Materia</dt><dd>Historia del arte · Pintura de paisaje · Estética</dd>
+      </dl>
+      <p class="card__note">Historia del paisaje en el arte occidental, desde la Edad Media hasta el siglo XX. Clark analiza cómo la naturaleza ha sido representada a lo largo de la historia —el paisaje de símbolos, el paisaje de la imaginación, el paisaje naturalista— y muestra cómo la mirada sobre el territorio ha cambiado con las épocas y las sensibilidades. Un clásico de la historia cultural del arte.</p>
+      <ul class="chips"><li>Paisaje</li><li>Naturaleza</li><li>Historia del arte</li><li>Kenneth Clark</li></ul>
+    </article>
+
+    <!-- 026 Hollander — Seeing Through Clothes -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">026</span><span class="card__cat">Historia de la indumentaria · Arte</span></div>
+      <h3 class="card__title">Seeing Through Clothes</h3>
+      <p class="card__subtitle">La moda y el cuerpo en el arte</p>
+      <p class="card__author">Anne Hollander</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1978</dd>
+        <dt>Editorial</dt><dd>Viking Press, Nueva York</dd>
+        <dt>Materia</dt><dd>Historia de la indumentaria · Arte · Cuerpo y representación</dd>
+      </dl>
+      <p class="card__note">Estudio pionero sobre la relación entre el cuerpo, la ropa y su representación en el arte occidental. Hollander sostiene que la moda no solo viste el cuerpo, sino que moldea la percepción misma de la desnudez y de la figura humana: las imágenes artísticas, desde el Renacimiento hasta la fotografía contemporánea, están atravesadas por las convenciones de la indumentaria de su tiempo.</p>
+      <ul class="chips"><li>Indumentaria</li><li>Cuerpo</li><li>Desnudo</li><li>Moda</li><li>Hollander</li></ul>
+    </article>
+
+    <!-- 027 Kemp — La ciencia del arte -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">027</span><span class="card__cat">Arte y ciencia · Óptica</span></div>
+      <h3 class="card__title">La ciencia del arte</h3>
+      <p class="card__subtitle">La óptica en el arte occidental de Brunelleschi a Seurat</p>
+      <p class="card__author">Martin Kemp</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1990</dd>
+        <dt>Editorial</dt><dd>Yale University Press · Akal (ed. española)</dd>
+        <dt>Materia</dt><dd>Arte y ciencia · Óptica · Perspectiva · Historia del arte</dd>
+      </dl>
+      <p class="card__note">Estudio completo de las leyes de la óptica aplicadas al conocimiento teórico de la historia del arte occidental, desde Brunelleschi hasta Seurat. Kemp explora la relación intrínseca entre el arte y los principios científicos —la óptica, la geometría, la perspectiva— y muestra cómo los grandes pintores utilizaron estos conocimientos para construir sus imágenes.</p>
+      <ul class="chips"><li>Óptica</li><li>Perspectiva</li><li>Arte y ciencia</li><li>Brunelleschi</li><li>Seurat</li></ul>
+    </article>
+
+    <!-- 028 Steinberg -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">028</span><span class="card__cat">Historia del arte · Renacimiento</span></div>
+      <h3 class="card__title">Leonardo's Incessant Last Supper</h3>
+      <p class="card__subtitle">La última cena de Leonardo</p>
+      <p class="card__author">Leo Steinberg</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>2001</dd>
+        <dt>Editorial</dt><dd>Zone Books, Nueva York</dd>
+        <dt>Materia</dt><dd>Historia del arte · Renacimiento · Iconografía</dd>
+      </dl>
+      <p class="card__note">Revisión exhaustiva y polémica de una de las imágenes más universales de la cultura occidental. Steinberg demuestra que <em>La última cena</em> de Leonardo ha sido simplificada y malinterpretada por la crítica, y ofrece una lectura nueva y rigurosa de la composición, los gestos y el significado de la obra, basada en un análisis minucioso de las fuentes y de la tradición iconográfica.</p>
+      <ul class="chips"><li>Leonardo</li><li>Última Cena</li><li>Iconografía</li><li>Steinberg</li><li>Renacimiento</li></ul>
+    </article>
+
+    <!-- 029 John Hollander -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">029</span><span class="card__cat">Poesía y arte · Écfrasis</span></div>
+      <h3 class="card__title">The Gazer's Spirit</h3>
+      <p class="card__subtitle">Poems Speaking to Silent Works of Art</p>
+      <p class="card__author">John Hollander</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1995</dd>
+        <dt>Editorial</dt><dd>University of Chicago Press, Chicago</dd>
+        <dt>Materia</dt><dd>Poesía y arte · Écfrasis · Historia cultural</dd>
+      </dl>
+      <p class="card__note">Galería de palabras e imágenes que celebra las artes hermanas de la poesía y la pintura. John Hollander, poeta y crítico, selecciona más de cincuenta obras de arte —pintura, grabado, dibujo, fotografía y escultura, de la Antigüedad al presente— y las empareja con poemas que las abordan directamente. El resultado es una crónica iluminadora de la conversación entre lo visual y lo verbal a lo largo de la cultura occidental.</p>
+      <ul class="chips"><li>Écfrasis</li><li>Poesía y pintura</li><li>Antología</li><li>Hollander</li></ul>
+    </article>
+
+    <!-- 030 Gaya -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">030</span><span class="card__cat">Ensayo · Velázquez</span></div>
+      <h3 class="card__title">Velázquez, pájaro solitario</h3>
+      <p class="card__subtitle">Ensayo sobre la pintura y la soledad del artista</p>
+      <p class="card__author">Ramón Gaya</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>1969</dd>
+        <dt>Editorial</dt><dd>Editorial R. M., Barcelona</dd>
+        <dt>Materia</dt><dd>Ensayo · Velázquez · Pintura española</dd>
+      </dl>
+      <p class="card__note">Ensayo lírico y penetrante del pintor y escritor Ramón Gaya sobre Velázquez. Lejos del análisis académico, Gaya se aproxima al maestro sevillano desde la intimidad de quien también ha vivido la experiencia de pintar, y reflexiona sobre la soledad del artista, el silencio de la pintura y la condición casi mística de la creación. Un texto breve pero intenso, considerado una de las cimas de la prosa artística en español.</p>
+      <ul class="chips"><li>Velázquez</li><li>Soledad</li><li>Pintura</li><li>Ramón Gaya</li><li>Ensayo</li></ul>
+    </article>
+
+    <!-- 031 Butor -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">031</span><span class="card__cat">Ensayo · Historia de la pintura</span></div>
+      <h3 class="card__title">Le Musée imaginaire de Michel Butor</h3>
+      <p class="card__subtitle">105 œuvres décisives de la peinture occidentale</p>
+      <p class="card__author">Michel Butor (con Lucien Giraudo)</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>2019 (ed. original, 1965)</dd>
+        <dt>Editorial</dt><dd>Flammarion, París</dd>
+        <dt>Materia</dt><dd>Ensayo · Historia de la pintura occidental · Museo imaginario</dd>
+      </dl>
+      <p class="card__note">Reedición en 2019 de un clásico de Michel Butor, escrita en colaboración con Lucien Giraudo. Lejos de ser un manual al uso, la obra es un «herbario pictórico»: una selección personal, parcial y apasionada de 105 obras que el escritor considera «decisivas» no tanto por su papel en la historia del arte como por su impacto en la historia de la mirada. De Giotto a Basquiat, Butor propone un recorrido por la pintura occidental concebido como una conversación con un amigo y una deambulación por un museo imaginario, en diálogo explícito con el concepto homónimo de André Malraux. Un libro de transmisión —más que de erudición académica— que invita al lector a ejercitar una mirada «vitalizante» y poética sobre la representación del real.</p>
+      <ul class="chips"><li>Museo imaginario</li><li>Pintura occidental</li><li>Michel Butor</li><li>Malraux</li><li>105 obras</li><li>Flammarion</li></ul>
+    </article>
+
+  </div>
+
+  <p class="empty" id="empty" hidden>Ninguna ficha coincide con esa búsqueda.</p>
+
+</main>
+
+<footer>
+  <span class="fleuron" aria-hidden="true">❧</span>
+  Repositorio de Libros de Arte · índice en curso
+</footer>
+
+<script>
+  (function () {
+    const input   = document.getElementById('search');
+    const grid    = document.getElementById('grid');
+    const empty   = document.getElementById('empty');
+    const countEl = document.getElementById('count');
+    const labelEl = document.getElementById('count-label');
+    const cards   = Array.from(grid.querySelectorAll('.card'));
+
+    function update() {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const haystack = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        const match = q === '' || haystack.includes(q);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+
+      countEl.textContent = visible;
+      labelEl.textContent = visible === 1 ? 'obra registrada' : 'obras registradas';
+      empty.hidden = visible !== 0;
+    }
+
+    input.addEventListener('input', update);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+      if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; update(); input.blur(); }
+    });
+
+    update();
+  })();
+</script>
+
+</body>
+</html>

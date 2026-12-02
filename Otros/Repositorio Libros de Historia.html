@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repositorio de Libros de Historia</title>
+<meta name="description" content="Índice bibliográfico de libros de Historia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:      #f6f3ec;
+    --paper-2:    #fffdf8;
+    --ink:        #1c1a17;
+    --ink-2:      #4a453d;
+    --muted:      #8a8378;
+    --line:       #e3ddd1;
+    --accent:     #7b2d26;
+    --accent-2:   #b08d57;
+    --bar:        #161a1e;
+    --bar-ink:    #f1ece2;
+    --radius:     4px;
+    --elev-1:     0 1px 2px rgba(28,26,23,.06), 0 1px 3px rgba(28,26,23,.05);
+    --elev-2:     0 6px 14px rgba(28,26,23,.10), 0 2px 4px rgba(28,26,23,.06);
+    --serif: "EB Garamond", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono:  ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(rgba(176,141,87,.055) 1px, transparent 1px),
+      radial-gradient(rgba(28,26,23,.020) 1px, transparent 1px);
+    background-size: 22px 22px, 22px 22px;
+    background-position: 0 0, 11px 11px;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .appbar{ position:sticky; top:0; z-index:20; background:var(--bar); border-bottom:2px solid var(--accent-2); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .appbar__inner{ max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; gap:16px; }
+  .brand__mark{ flex:none; width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(241,236,226,.35); border-radius:50%; color:var(--accent-2); font-size:1.05rem; line-height:1; }
+  .brand h1{ margin:0; font-family:var(--serif); font-weight:600; font-size:1.28rem; letter-spacing:.015em; color:var(--bar-ink); line-height:1.2; }
+  .brand p{ margin:2px 0 0; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(241,236,226,.55); }
+  main{ max-width:1120px; margin:0 auto; padding:44px 24px 72px; }
+  .intro{ max-width:62ch; margin:0 0 44px; padding-left:18px; border-left:2px solid var(--accent-2); }
+  .intro p{ margin:0; font-family:var(--serif); font-size:1.12rem; font-style:italic; color:var(--ink-2); }
+  .catalog-head{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px; padding-bottom:12px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+  .catalog-head h2{ margin:0; font-family:var(--serif); font-weight:600; font-size:1.6rem; letter-spacing:.01em; }
+  .catalog-head .count{ display:block; margin-top:2px; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .search{ position:relative; }
+  .search svg{ position:absolute; left:13px; top:50%; transform:translateY(-50%); width:17px; height:17px; stroke:var(--muted); pointer-events:none; }
+  .search input{ width:280px; max-width:100%; padding:12px 14px 12px 40px; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper-2); color:var(--ink); font:inherit; font-size:.9rem; transition:border-color .2s ease, box-shadow .2s ease; }
+  .search input::placeholder{ color:var(--muted); }
+  .search input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(123,45,38,.10); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:24px; }
+  .card{ position:relative; display:flex; flex-direction:column; padding:22px 22px 18px; background:var(--paper-2); border:1px solid var(--line); border-top:2px solid var(--accent-2); border-radius:var(--radius); box-shadow:var(--elev-1); transition:transform .22s cubic-bezier(.2,0,0,1), box-shadow .22s cubic-bezier(.2,0,0,1); }
+  .card:hover{ transform:translateY(-3px); box-shadow:var(--elev-2); }
+  .card[hidden]{ display:none; }
+  .card__top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .card__num{ font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; color:var(--muted); }
+  .card__cat{ font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(123,45,38,.25); border-radius:999px; padding:2px 9px; white-space:nowrap; }
+  .card__title{ margin:0; font-family:var(--serif); font-weight:700; font-size:1.38rem; line-height:1.24; letter-spacing:.005em; }
+  .card__subtitle{ margin:5px 0 0; font-family:var(--serif); font-style:italic; font-size:.94rem; color:var(--muted); line-height:1.4; }
+  .card__author{ margin:10px 0 0; font-size:.76rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); }
+  .card__meta{ display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:16px 0 0; padding:12px 0 0; border-top:1px solid var(--line); font-size:.78rem; }
+  .card__meta dt{ color:var(--muted); letter-spacing:.1em; text-transform:uppercase; font-size:.66rem; align-self:center; }
+  .card__meta dd{ margin:0; color:var(--ink-2); }
+  .card__note{ margin:14px 0 0; font-size:.9rem; color:var(--ink-2); }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; padding:0; list-style:none; }
+  .chips li{ font-size:.68rem; letter-spacing:.04em; color:var(--muted); background:rgba(176,141,87,.10); border:1px solid rgba(176,141,87,.28); border-radius:999px; padding:3px 10px; }
+  .empty{ margin:56px 0; text-align:center; font-family:var(--serif); font-style:italic; color:var(--muted); }
+  footer{ border-top:1px solid var(--line); padding:28px 24px 40px; text-align:center; color:var(--muted); font-size:.78rem; }
+  footer .fleuron{ display:block; margin-bottom:8px; color:var(--accent-2); font-size:1rem; }
+  @media (max-width:560px){
+    .appbar__inner{ padding:14px 18px; gap:12px; }
+    .brand h1{ font-size:1.05rem; }
+    .brand p{ font-size:.64rem; letter-spacing:.12em; }
+    main{ padding:32px 18px 56px; }
+    .grid{ grid-template-columns:1fr; gap:18px; }
+    .search input{ width:100%; }
+    .search{ width:100%; }
+    .catalog-head{ align-items:stretch; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+
+<body>
+
+<header class="appbar">
+  <div class="appbar__inner">
+    <span class="brand__mark" aria-hidden="true">❦</span>
+    <div class="brand">
+      <h1>Repositorio de Libros de Historia</h1>
+      <p>Index bibliográfico</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <p>Un catálogo en construcción: fichas, lecturas y notas al margen.
+       Lo que empezó siendo un estante es ya un archivo.</p>
+  </section>
+
+  <div class="catalog-head">
+    <h2>
+      Catálogo
+      <span class="count"><span id="count">85</span> <span id="count-label">obras registradas</span></span>
+    </h2>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="search" type="search" placeholder="Buscar por título, autor, tema…" aria-label="Buscar en el catálogo" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- 001 Heródoto -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">001</span><span class="card__cat">Historia clásica</span></div>
+      <h3 class="card__title">Historia</h3>
+      <p class="card__subtitle">Ἱστορίαι · Nueve libros</p>
+      <p class="card__author">Heródoto de Halicarnaso</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 440 a.C.</dd><dt>Materia</dt><dd>Historia clásica · Etnografía · Guerras Médicas</dd></dl>
+      <p class="card__note">Obra fundacional de la historiografía occidental. Heródoto se propone «impedir que los hechos grandes y maravillosos de griegos y bárbaros caigan en el olvido» y explicar por qué se enfrentaron. Recorre el mundo conocido —Egipto, Persia, Escitia, Libia— con una curiosidad etnográfica sin precedentes. Cicerón lo llamó «padre de la historia».</p>
+      <ul class="chips"><li>Grecia clásica</li><li>Etnografía</li><li>Guerras Médicas</li><li>Historiografía</li><li>Padre de la historia</li></ul>
+    </article>
+
+    <!-- 002 Tucídides -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">002</span><span class="card__cat">Historia clásica</span></div>
+      <h3 class="card__title">Historia de la guerra del Peloponeso</h3>
+      <p class="card__subtitle">Ἱστορίαι · De bello Peloponnesiaco</p>
+      <p class="card__author">Tucídides</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 400 a.C.</dd><dt>Materia</dt><dd>Historia clásica · Historiografía · Guerra del Peloponeso</dd></dl>
+      <p class="card__note">Obra inaugural de la historiografía crítica. Tucídides narra la guerra entre Atenas y Esparta (431–404 a.C.) renunciando a la intervención divina y buscando causas humanas y políticas. Su método —<em>ktêma es aiei</em>, «posesión para siempre»— y su análisis del poder, la necesidad y la naturaleza humana fundan la historia como disciplina racional. Contiene el diálogo de los melios y la oración fúnebre de Pericles.</p>
+      <ul class="chips"><li>Historiografía</li><li>Grecia clásica</li><li>Guerra del Peloponeso</li><li>Atenas y Esparta</li><li>Realismo político</li></ul>
+    </article>
+
+    <!-- 003 Salustio -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">003</span><span class="card__cat">Historia clásica</span></div>
+      <h3 class="card__title">La conjuración de Catilina · La guerra de Yugurta</h3>
+      <p class="card__subtitle">De coniuratione Catilinae · Bellum Iugurthinum</p>
+      <p class="card__author">Cayo Salustio Crispo</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 40 a.C.</dd><dt>Materia</dt><dd>Historia clásica · República romana · Historiografía</dd></dl>
+      <p class="card__note">Salustio, testigo y actor de la crisis de la República, escribió estas dos monografías históricas que lo consagraron como el gran historiador de la decadencia romana. La <em>Conjuración de Catilina</em> narra el golpe de Estado abortado por Cicerón en el 63 a.C.; la <em>Guerra de Yugurta</em> relata las operaciones militares romanas en el norte de África (111–105 a.C.). Frente a la tradición analística, Salustio impone una historia dramática, psicológica y moral.</p>
+      <ul class="chips"><li>República romana</li><li>Catilina</li><li>Yugurta</li><li>Historiografía latina</li><li>Decadencia moral</li></ul>
+    </article>
+
+    <!-- 004 Tácito, Historias -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">004</span><span class="card__cat">Historia clásica</span></div>
+      <h3 class="card__title">Historias</h3>
+      <p class="card__subtitle">Historiae</p>
+      <p class="card__author">Tácito</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 105 d.C.</dd><dt>Materia</dt><dd>Historia clásica · Historia de Roma · Historiografía</dd></dl>
+      <p class="card__note">Primera gran obra histórica de Tácito. Narra los años 69–96 d.C.: el año de los cuatro emperadores, la dinastía Flavia y el ascenso de Domiciano. Conservada solo en parte, contiene pasajes inolvidables —el discurso de Galba sobre la elección del príncipe, la descripción del saqueo de Roma por las tropas de Vespasiano— y un análisis lúcido del poder imperial, del ejército y de la corrupción política.</p>
+      <ul class="chips"><li>Historia de Roma</li><li>Imperio romano</li><li>Año de los cuatro emperadores</li><li>Dinastía Flavia</li><li>Historiografía latina</li></ul>
+    </article>
+
+    <!-- 005 Tácito, Anales -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">005</span><span class="card__cat">Historia clásica</span></div>
+      <h3 class="card__title">Anales</h3>
+      <p class="card__subtitle">Annales</p>
+      <p class="card__author">Tácito</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 116 d.C.</dd><dt>Materia</dt><dd>Historia clásica · Historia de Roma · Historiografía</dd></dl>
+      <p class="card__note">La obra maestra de Tácito y una de las cumbres de la historiografía latina. Cubre el período que va de la muerte de Augusto (14 d.C.) a la de Nerón (68 d.C.), bajo los emperadores Tiberio, Calígula, Claudio y Nerón. Con una prosa lapidaria y una penetración psicológica incomparable, Tácito retrata la corrupción del poder imperial, la adulación senatorial y la progresiva servidumbre de Roma bajo el principado.</p>
+      <ul class="chips"><li>Historia de Roma</li><li>Imperio romano</li><li>Tiberio y Nerón</li><li>Historiografía latina</li><li>Poder imperial</li></ul>
+    </article>
+
+    <!-- 006 Suetonio -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">006</span><span class="card__cat">Historia clásica · Biografía</span></div>
+      <h3 class="card__title">Vidas de los doce césares</h3>
+      <p class="card__subtitle">De vita Caesarum</p>
+      <p class="card__author">Cayo Suetonio Tranquilo</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 121 d.C.</dd><dt>Materia</dt><dd>Historia clásica · Biografía imperial · Historia de Roma</dd></dl>
+      <p class="card__note">Conjunto de doce biografías de los gobernantes romanos desde Julio César hasta Domiciano. Suetonio, que fue secretario imperial bajo Adriano, organiza cada vida por categorías —origen, carrera, virtudes, vicios, muerte— y no por orden cronológico, combinando documentación oficial con anécdotas, rumores y detalles escabrosos. Una de las fuentes más influyentes para el conocimiento de los césares.</p>
+      <ul class="chips"><li>Biografía imperial</li><li>Julio César</li><li>Roma imperial</li><li>Anécdota histórica</li><li>Historiografía latina</li></ul>
+    </article>
+
+    <!-- 007 Procopio -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">007</span><span class="card__cat">Historia bizantina</span></div>
+      <h3 class="card__title">Historia de las guerras</h3>
+      <p class="card__subtitle">Ὑπὲρ τῶν πολέμων · De bellis</p>
+      <p class="card__author">Procopio de Cesarea</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 550 d.C.</dd><dt>Materia</dt><dd>Historia bizantina · Guerras de Justiniano · Historiografía clásica</dd></dl>
+      <p class="card__note">La gran historia del reinado de Justiniano escrita por el asesor jurídico y diplomático del general Belisario. Procopio narra las guerras contra los persas, los vándalos de África y los ostrogodos de Italia, y ofrece una crónica vívida del Imperio bizantino en su momento de máxima expansión. Continuador de la tradición clásica de Heródoto y Tucídides.</p>
+      <ul class="chips"><li>Bizancio</li><li>Justiniano</li><li>Belisario</li><li>Guerras persas</li><li>Vándalos</li><li>Ostrogodos</li><li>Historiografía clásica</li></ul>
+    </article>
+
+    <!-- 008 Jordanes -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">008</span><span class="card__cat">Historia clásica tardía · Pueblos germánicos</span></div>
+      <h3 class="card__title">Getica · Historia de los godos</h3>
+      <p class="card__subtitle">De origine actibusque Getarum</p>
+      <p class="card__author">Jordanes</p>
+      <dl class="card__meta"><dt>Año</dt><dd>551</dd><dt>Materia</dt><dd>Historia clásica tardía · Pueblos germánicos · Historiografía</dd></dl>
+      <p class="card__note">La única obra conservada sobre los orígenes y las gestas de los godos, escrita en Constantinopla hacia el 551. Jordanes, de origen godo y funcionario romano, resume una obra perdida de Casiodoro y traza la historia del pueblo godo desde la mítica isla de Escandza hasta la caída del reino ostrogodo en Italia. Mezcla tradición oral, leyenda y erudición clásica, y constituye una fuente fundamental —aunque no siempre fiable— para el conocimiento de los godos.</p>
+      <ul class="chips"><li>Godos</li><li>Ostrogodos</li><li>Casiodoro</li><li>Reinos germánicos</li><li>Historiografía latina</li><li>Constantinopla</li></ul>
+    </article>
+
+    <!-- 009 Crónica de Néstor -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">009</span><span class="card__cat">Historia medieval · Rus</span></div>
+      <h3 class="card__title">Crónica de Néstor</h3>
+      <p class="card__subtitle">Повѣсть времяньныхъ лѣтъ · Relato de los años pasados</p>
+      <p class="card__author">Atribuida a Néstor de Kiev</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 1113</dd><dt>Materia</dt><dd>Historia medieval · Rus de Kiev · Historiografía eslava</dd></dl>
+      <p class="card__note">La crónica fundacional de la Rus de Kiev y uno de los textos más importantes de la cultura eslava oriental. Atribuida al monje Néstor del monasterio de las Cuevas de Kiev, relata la historia de los eslavos orientales desde el mito de los orígenes —el llamado a los varegos en 862— hasta los primeros decenios del siglo XII. Combina la crónica dinástica, la hagiografía, el sermón y la leyenda.</p>
+      <ul class="chips"><li>Rus de Kiev</li><li>Eslavos orientales</li><li>Varegos</li><li>Historiografía eslava</li><li>Monasterio de las Cuevas</li><li>Providencialismo</li></ul>
+    </article>
+
+    <!-- 010 Juvayni -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">010</span><span class="card__cat">Historia medieval · Imperio mongol</span></div>
+      <h3 class="card__title">Historia del conquistador del mundo</h3>
+      <p class="card__subtitle">Tarikh-i Jahangushay · تاریخ جهانگشای</p>
+      <p class="card__author">Ala-ad-Din Ata-Malik Juvayni</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 1260</dd><dt>Materia</dt><dd>Historia medieval · Imperio mongol · Historiografía persa</dd></dl>
+      <p class="card__note">La crónica persa más importante de la primera época mongola. Juvayni, que sirvió a los ilkanes como gobernador de Bagdad, narra la irrupción de los mongoles en el mundo islámico, las conquistas de Gengis Kan y sus sucesores, y el establecimiento del Ilkanato. Su testimonio es fuente de primer orden para la historia de la destrucción del califato abasí y de los reinos de Asia Central.</p>
+      <ul class="chips"><li>Imperio mongol</li><li>Gengis Kan</li><li>Ilkanato</li><li>Califato abasí</li><li>Historiografía persa</li><li>Asia Central</li></ul>
+    </article>
+
+    <!-- 011 Rashid al-Din -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">011</span><span class="card__cat">Historia medieval · Imperio mongol</span></div>
+      <h3 class="card__title">Historia del Imperio Mongol</h3>
+      <p class="card__subtitle">Jami' al-tawarikh · Compendio de crónicas</p>
+      <p class="card__author">Rashid al-Din Fadl Allah</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 1310</dd><dt>Materia</dt><dd>Historia medieval · Imperio mongol · Historia universal · Historiografía persa</dd></dl>
+      <p class="card__note">La primera historia universal de la tradición islámica y la gran crónica oficial del Ilkanato. Rashid al-Din, médico y visir de origen judío convertido al islam, dirigió una vasta empresa colectiva que reunió testimonios de historiadores, embajadores y sabios de toda Eurasia. El <em>Jami' al-tawarikh</em> abarca la historia de los mongoles, pero también la de China, la India, los francos, los pueblos turcos y judíos.</p>
+      <ul class="chips"><li>Imperio mongol</li><li>Ilkanato</li><li>Historia universal</li><li>Historiografía persa</li><li>Eurasia</li><li>Fuente primaria</li></ul>
+    </article>
+
+    <!-- 012 Guicciardini -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">012</span><span class="card__cat">Humanismo · Historiografía</span></div>
+      <h3 class="card__title">Historias florentinas</h3>
+      <p class="card__subtitle">Storie fiorentine</p>
+      <p class="card__author">Francesco Guicciardini</p>
+      <dl class="card__meta"><dt>Año</dt><dd>c. 1508–1509 (1.ª ed. 1859)</dd><dt>Materia</dt><dd>Historiografía renacentista · Historia de Florencia · Humanismo cívico</dd></dl>
+      <p class="card__note">Primera obra histórica de Guicciardini, escrita antes de su <em>Storia d'Italia</em>. Narra la historia interna de Florencia desde la revuelta de los Ciompi (1378) hasta 1509, con una mirada extraordinariamente lúcida —y desencantada— sobre las facciones, los intereses y la inestabilidad de la república.</p>
+      <ul class="chips"><li>Historiografía renacentista</li><li>Florencia</li><li>Ciompi</li><li>Humanismo cívico</li><li>Realismo político</li></ul>
+    </article>
+
+    <!-- 013 Maquiavelo -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">013</span><span class="card__cat">Humanismo · Historiografía</span></div>
+      <h3 class="card__title">Historia de Florencia</h3>
+      <p class="card__subtitle">Istorie fiorentine</p>
+      <p class="card__author">Nicolás Maquiavelo</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1532 (póstuma; escrita 1520–1525)</dd><dt>Materia</dt><dd>Historiografía renacentista · Historia de Florencia · Pensamiento político</dd></dl>
+      <p class="card__note">La obra histórica mayor de Maquiavelo, encargada por la Universidad de Florencia y dedicada al papa Clemente VII. Narra la historia de la ciudad desde la caída del Imperio romano hasta la muerte de Lorenzo el Magnífico (1492), con una atención particular a las luchas internas entre güelfos y gibelinos y a la corrupción que, según el autor, condujo a la pérdida de la libertad florentina.</p>
+      <ul class="chips"><li>Florencia</li><li>Renacimiento</li><li>Güelfos y gibelinos</li><li>Fortuna y virtù</li><li>Pensamiento político</li><li>Historiografía</li></ul>
+    </article>
+
+    <!-- 014 Vico -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">014</span><span class="card__cat">Filosofía de la historia</span></div>
+      <h3 class="card__title">Ciencia nueva</h3>
+      <p class="card__subtitle">Principios de una ciencia nueva en torno a la naturaleza común de las naciones</p>
+      <p class="card__author">Giambattista Vico</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1725 (3.ª ed. 1744)</dd><dt>Editorial</dt><dd>Felice Mosca, Nápoles</dd><dt>Materia</dt><dd>Filosofía de la historia · Historiología · Retórica</dd></dl>
+      <p class="card__note">Fundamento de la moderna filosofía de la historia. Vico propone una «ciencia nueva» sobre la naturaleza común de las naciones: la historia es obra humana y, por tanto, cognoscible (verum ipsum factum). Frente a la línea recta del progreso ilustrado, describe los <em>corsi e ricorsi</em> —cursos y recurrencias— por los que los pueblos atraviesan tres edades (divina, heroica, humana) y vuelven a empezar.</p>
+      <ul class="chips"><li>Filosofía de la historia</li><li>Verum ipsum factum</li><li>Corsi e ricorsi</li><li>Tres edades</li><li>Historiología</li></ul>
+    </article>
+
+    <!-- 015 Gibbon -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">015</span><span class="card__cat">Historia clásica · Historiografía</span></div>
+      <h3 class="card__title">The History of the Decline and Fall of the Roman Empire</h3>
+      <p class="card__subtitle">Historia de la decadencia y caída del Imperio romano</p>
+      <p class="card__author">Edward Gibbon</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1776–1788 (6 vols.)</dd><dt>Editorial</dt><dd>W. Strahan &amp; T. Cadell, Londres</dd><dt>Materia</dt><dd>Historia clásica · Historia de Roma · Historiografía · Ilustración</dd></dl>
+      <p class="card__note">La obra cumbre de la historiografía ilustrada y uno de los mayores logros intelectuales del siglo XVIII. Gibbon narra más de mil años de historia —desde el apogeo del Imperio romano en el siglo II d.C. hasta la caída de Constantinopla en 1453— combinando erudición clásica, escepticismo filosófico y una prosa de ironía magistral. Sus tesis sobre las causas de la decadencia provocaron encendidas polémicas y siguen alimentando el debate historiográfico.</p>
+      <ul class="chips"><li>Historia de Roma</li><li>Imperio romano</li><li>Decadencia y caída</li><li>Historiografía</li><li>Ilustración</li><li>Cristianismo primitivo</li><li>Bizancio</li></ul>
+    </article>
+
+    <!-- 016 Carlyle -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">016</span><span class="card__cat">Filosofía de la historia · Historia cultural</span></div>
+      <h3 class="card__title">Sobre los héroes, el culto a los héroes y lo heroico en la historia</h3>
+      <p class="card__subtitle">On Heroes, Hero-Worship, and the Heroic in History</p>
+      <p class="card__author">Thomas Carlyle</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1841</dd><dt>Editorial</dt><dd>James Fraser, Londres</dd><dt>Materia</dt><dd>Filosofía de la historia · Historia cultural · Romanticismo</dd></dl>
+      <p class="card__note">Ciclo de seis conferencias pronunciadas en Londres en 1840 y publicadas al año siguiente, una de las obras más influyentes del pensamiento histórico del siglo XIX. Carlyle sostiene que la historia universal es «la historia de los grandes hombres» y recorre seis tipos de héroe —la divinidad, el profeta, el poeta, el sacerdote, el hombre de letras y el rey— encarnados en figuras como Odín, Mahoma, Dante, Lutero, Johnson, Rousseau, Cromwell y Napoleón.</p>
+      <ul class="chips"><li>Héroe</li><li>Historia universal</li><li>Grandes hombres</li><li>Romanticismo</li><li>Moral y liderazgo</li><li>Siglo XIX</li></ul>
+    </article>
+
+    <!-- 017 Victor Hugo -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">017</span><span class="card__cat">Literatura de viajes · Historia cultural</span></div>
+      <h3 class="card__title">El Rin</h3>
+      <p class="card__subtitle">Le Rhin · Cartas a un amigo</p>
+      <p class="card__author">Victor Hugo</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1842 (ed. aumentada, 1845)</dd><dt>Editorial</dt><dd>Jules Renouard, París</dd><dt>Materia</dt><dd>Literatura de viajes · Historia cultural · Romanticismo</dd></dl>
+      <p class="card__note">Fruto de los viajes de Victor Hugo por el valle del Rin, este libro es a la vez relato de viaje, ensayo histórico y colección de leyendas. Publicado en 1842 y ampliado en 1845, combina las cartas escritas a un amigo durante sus recorridos con las historias y mitos recogidos en el camino: duendes, hadas, caballeros y demonios que pueblan castillos y ruinas. Hugo reflexiona sobre la historia, el arte y la identidad europea a orillas de un río que fue frontera y eje de civilizaciones.</p>
+      <ul class="chips"><li>Rin</li><li>Romanticismo</li><li>Literatura de viajes</li><li>Leyendas</li><li>Europa</li><li>Victor Hugo</li></ul>
+    </article>
+
+    <!-- 018 Tocqueville -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">018</span><span class="card__cat">Historia política · Revolución Francesa</span></div>
+      <h3 class="card__title">El Antiguo Régimen y la Revolución</h3>
+      <p class="card__subtitle">L'Ancien Régime et la Révolution</p>
+      <p class="card__author">Alexis de Tocqueville</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1856</dd><dt>Editorial</dt><dd>Michel Lévy, París</dd><dt>Materia</dt><dd>Historia política · Revolución Francesa · Sociología histórica</dd></dl>
+      <p class="card__note">Obra maestra del pensamiento histórico y político del siglo XIX. Tocqueville analiza las causas y el sentido de la Revolución Francesa y, contra la interpretación rupturista, demuestra que muchas de las tendencias que la hicieron posible —la centralización administrativa, el ascenso de la burguesía, la decadencia de la aristocracia— ya estaban presentes en el Antiguo Régimen. La Revolución no fue una ruptura radical, sino la culminación de un proceso de largo plazo.</p>
+      <ul class="chips"><li>Revolución Francesa</li><li>Antiguo Régimen</li><li>Centralización</li><li>Burguesía</li><li>Sociología histórica</li><li>Siglo XIX</li></ul>
+    </article>
+
+    <!-- 019 Burckhardt -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">019</span><span class="card__cat">Historia cultural</span></div>
+      <h3 class="card__title">La cultura del Renacimiento en Italia</h3>
+      <p class="card__subtitle">Die Cultur der Renaissance in Italien</p>
+      <p class="card__author">Jacob Burckhardt</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1860</dd><dt>Editorial</dt><dd>Schweighauser, Basilea</dd><dt>Materia</dt><dd>Historia cultural · Renacimiento italiano</dd></dl>
+      <p class="card__note">Obra fundacional de la historia cultural. Burckhardt retrata el Renacimiento italiano como el despertar de la individualidad moderna: el Estado como obra de arte, el desarrollo del hombre y la mujer, el redescubrimiento de la Antigüedad y la formación del <em>uomo universale</em>. Un clásico que fijó durante generaciones la imagen misma de la época.</p>
+      <ul class="chips"><li>Historia cultural</li><li>Renacimiento</li><li>Italia</li><li>Individualismo</li><li>Historiografía</li></ul>
+    </article>
+
+    <!-- 020 Harrison -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">020</span><span class="card__cat">Historia de las religiones</span></div>
+      <h3 class="card__title">Themis</h3>
+      <p class="card__subtitle">A Study of the Social Origins of Greek Religion</p>
+      <p class="card__author">Jane Ellen Harrison</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1912 (2.ª ed. revisada, 1927)</dd><dt>Editorial</dt><dd>Cambridge University Press</dd><dt>Materia</dt><dd>Historia de las religiones · Antropología de la religión · Grecia antigua</dd></dl>
+      <p class="card__note">Obra revolucionaria de la «Cambridge Ritualist School». Harrison sostiene que los orígenes de la religión griega no están en el Olimpo homérico de los dioses antropomorfos, sino en rituales colectivos, mágicos y totémicos ligados a la fertilidad, el año agrario y el sacrificio. La <em>themis</em> —el orden social y ritual compartido— precede a los dioses; el mito nace del rito, no al revés.</p>
+      <ul class="chips"><li>Historia de las religiones</li><li>Grecia antigua</li><li>Ritual y mito</li><li>Themis</li><li>Antropología de la religión</li><li>Cambridge Ritualists</li></ul>
+    </article>
+
+    <!-- 021 Fairgrieve -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">021</span><span class="card__cat">Geografía política · Historia global</span></div>
+      <h3 class="card__title">Geography and World Power</h3>
+      <p class="card__subtitle">Geografía y poder mundial</p>
+      <p class="card__author">James Fairgrieve</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1915</dd><dt>Editorial</dt><dd>University of London Press</dd><dt>Materia</dt><dd>Geografía política · Historia global · Geopolítica</dd></dl>
+      <p class="card__note">Una de las obras fundacionales de la geografía política y de la geopolítica en el mundo anglosajón. Fairgrieve, profesor de geografía en el Institute of Education de Londres, analiza el papel de los factores geográficos en el ascenso y la decadencia de las grandes potencias a lo largo de la historia. Frente a las lecturas deterministas, propone una geografía «humana» que atiende a las energías, los recursos y las rutas como condicionantes del poder. Un clásico que influyó en la enseñanza de la geografía durante generaciones.</p>
+      <ul class="chips"><li>Geografía política</li><li>Geopolítica</li><li>Poder mundial</li><li>Determinismo geográfico</li><li>James Fairgrieve</li></ul>
+    </article>
+
+    <!-- 022 Huizinga -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">022</span><span class="card__cat">Historia cultural</span></div>
+      <h3 class="card__title">El otoño de la Edad Media</h3>
+      <p class="card__subtitle">Herfsttij der Middeleeuwen</p>
+      <p class="card__author">Johan Huizinga</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1919</dd><dt>Editorial</dt><dd>H. D. Tjeenk Willink, Haarlem</dd><dt>Materia</dt><dd>Historia cultural · Historia de las mentalidades · Baja Edad Media</dd></dl>
+      <p class="card__note">Retrato magistral del ocaso medieval en Borgoña y los Países Bajos. Huizinga no narra acontecimientos, sino formas de vida y de sensibilidad: el honor, la muerte, el amor cortés, lo macabro, el esplendor ritual de la corte. Su tesis central —que la cultura bajomedieval vive en un exceso de formas heredadas, un «otoño» que madura y declina a la vez— renovó por completo la historia cultural.</p>
+      <ul class="chips"><li>Historia cultural</li><li>Historia de las mentalidades</li><li>Baja Edad Media</li><li>Borgoña y Países Bajos</li><li>Siglos XIV–XV</li></ul>
+    </article>
+
+    <!-- 023 Bloch -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">023</span><span class="card__cat">Antropología histórica</span></div>
+      <h3 class="card__title">Los reyes taumaturgos</h3>
+      <p class="card__subtitle">Les Rois thaumaturges</p>
+      <p class="card__author">Marc Bloch</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1924</dd><dt>Editorial</dt><dd>Librairie Istra, Estrasburgo</dd><dt>Materia</dt><dd>Antropología histórica · Historia de las mentalidades · Edad Media</dd></dl>
+      <p class="card__note">Estudio pionero sobre la creencia, vigente durante siglos en Francia e Inglaterra, de que los reyes curaban las escrófulas por el simple tacto —el «don real»—. Bloch analiza el ritual, su liturgia y su declive como vía para comprender las mentalidades colectivas y la sacralidad del poder. Funda de facto la antropología histórica y anuncia la sensibilidad de los <em>Annales</em>.</p>
+      <ul class="chips"><li>Antropología histórica</li><li>Historia de las mentalidades</li><li>Poder real</li><li>Edad Media</li><li>Escuela de los Annales</li></ul>
+    </article>
+
+    <!-- 024 Sirén -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">024</span><span class="card__cat">Historia urbana · Historia de China</span></div>
+      <h3 class="card__title">The Walls and Gates of Peking</h3>
+      <p class="card__subtitle">Las murallas y las puertas de Pekín</p>
+      <p class="card__author">Osvald Sirén</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1924</dd><dt>Editorial</dt><dd>John Lane, The Bodley Head, Londres</dd><dt>Materia</dt><dd>Historia urbana · Historia de China · Arquitectura · Patrimonio</dd></dl>
+      <p class="card__note">Testimonio excepcional sobre la ciudad de Pekín antes de las grandes transformaciones del siglo XX. El historiador del arte sueco Osvald Sirén documenta las murallas, las puertas, las torres y los barrios de la capital imperial china con fotografías, planos y descripciones detalladas. Su obra no solo describe la arquitectura, sino también la vida cotidiana y la memoria de una ciudad que estaba a punto de desaparecer bajo la modernización. Un clásico de la historia urbana de Asia oriental y una fuente imprescindible para conocer el Pekín premoderno.</p>
+      <ul class="chips"><li>Pekín</li><li>Historia urbana</li><li>Arquitectura</li><li>China imperial</li><li>Patrimonio</li><li>Osvald Sirén</li></ul>
+    </article>
+
+    <!-- 025 Whitehead -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">025</span><span class="card__cat">Historia de la ciencia</span></div>
+      <h3 class="card__title">Science and the Modern World</h3>
+      <p class="card__subtitle">La ciencia y el mundo moderno</p>
+      <p class="card__author">Alfred North Whitehead</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1925</dd><dt>Editorial</dt><dd>Macmillan, Nueva York</dd><dt>Materia</dt><dd>Historia de la ciencia · Filosofía de la ciencia · Historia de las ideas</dd></dl>
+      <p class="card__note">Ciclo de conferencias donde Whitehead traza la formación del pensamiento científico moderno desde el siglo XVII y examina su impacto sobre la cultura occidental. Sostiene que la ciencia heredó de la teología medieval la fe en un orden racional de la naturaleza, y advierte contra el «materialismo científico» que reduce la realidad a materia en movimiento.</p>
+      <ul class="chips"><li>Historia de la ciencia</li><li>Filosofía de la ciencia</li><li>Materialismo científico</li><li>Filosofía del organismo</li><li>Historia de las ideas</li></ul>
+    </article>
+
+    <!-- 026 Pirenne -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">026</span><span class="card__cat">Historia urbana · Historia medieval</span></div>
+      <h3 class="card__title">Las ciudades de la Edad Media</h3>
+      <p class="card__subtitle">Les villes du Moyen Âge</p>
+      <p class="card__author">Henri Pirenne</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1925 (ed. española, Alianza, 1972)</dd><dt>Editorial</dt><dd>Librairie du Recueil Sirey, París</dd><dt>Materia</dt><dd>Historia urbana · Historia medieval · Historia económica y social</dd></dl>
+      <p class="card__note">Obra clave de la historiografía del siglo XX sobre el nacimiento de la ciudad europea. Pirenne explica la génesis y el desarrollo de las ciudades medievales a partir de la expansión del comercio y la artesanía en los siglos X–XIII, y describe la formación de las instituciones urbanas —el municipio, la comuna, el patriciado— como resultado de la tensión entre los burgueses y el poder señorial.</p>
+      <ul class="chips"><li>Ciudad medieval</li><li>Burguesía</li><li>Comercio y artesanía</li><li>Comuna</li><li>Historia económica</li><li>Precursor de los Annales</li></ul>
+    </article>
+
+    <!-- 027 Toynbee -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">027</span><span class="card__cat">Filosofía de la historia</span></div>
+      <h3 class="card__title">Estudio de la Historia</h3>
+      <p class="card__subtitle">A Study of History</p>
+      <p class="card__author">Arnold J. Toynbee</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1934–1961 (12 vols.)</dd><dt>Editorial</dt><dd>Oxford University Press</dd><dt>Materia</dt><dd>Filosofía de la historia · Historia comparada de civilizaciones</dd></dl>
+      <p class="card__note">Obra monumental en doce tomos donde Toynbee analiza el nacimiento, crecimiento y desintegración de las civilizaciones mediante un método comparativo. Frente al determinismo de Spengler, propone una visión evolutiva y abierta: las civilizaciones responden a retos, y su destino depende de la capacidad de sus minorías creativas para dar respuestas.</p>
+      <ul class="chips"><li>Filosofía de la historia</li><li>Historia comparada</li><li>Civilizaciones</li><li>Reto y respuesta</li><li>Macrohistoria</li></ul>
+    </article>
+
+    <!-- 028 Grousset -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">028</span><span class="card__cat">Historia de Asia · Historia global</span></div>
+      <h3 class="card__title">El imperio de las estepas</h3>
+      <p class="card__subtitle">L'Empire des steppes · Attila, Gengis-Khan, Tamerlan</p>
+      <p class="card__author">René Grousset</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1939</dd><dt>Editorial</dt><dd>Payot, París</dd><dt>Materia</dt><dd>Historia de Asia · Asia Central · Imperios nómadas</dd></dl>
+      <p class="card__note">La obra clásica sobre los grandes imperios nómadas de la estepa euroasiática. Grousset recorre dos milenios de historia —desde los escitas y los hunos de Atila hasta los mongoles de Gengis Kan y los turco-mongoles de Tamerlán— y muestra cómo los pueblos de la estepa construyeron imperios que conectaron China, Persia, el mundo islámico y Europa.</p>
+      <ul class="chips"><li>Asia Central</li><li>Imperios nómadas</li><li>Gengis Kan</li><li>Tamerlán</li><li>Atila</li><li>Historia global</li></ul>
+    </article>
+
+    <!-- 029 Febvre -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">029</span><span class="card__cat">Historia de las mentalidades</span></div>
+      <h3 class="card__title">El problema de la incredulidad en el siglo XVI</h3>
+      <p class="card__subtitle">Le Problème de l'incroyance au XVI<sup>e</sup> siècle</p>
+      <p class="card__author">Lucien Febvre</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1942</dd><dt>Editorial</dt><dd>Albin Michel, París</dd><dt>Materia</dt><dd>Historia de las mentalidades · Escuela de los Annales · Renacimiento</dd></dl>
+      <p class="card__note">Obra cumbre de la historia de las mentalidades y respuesta a la tesis de que Rabelais era un ateo encubierto. Febvre demuestra que el «utillaje mental» del siglo XVI —lengua, categorías, creencias compartidas— hacía materialmente imposible el ateísmo moderno: no se puede pensar lo que no se tiene instrumentos para pensar. Funda así el concepto de <em>outillage mental</em>.</p>
+      <ul class="chips"><li>Historia de las mentalidades</li><li>Escuela de los Annales</li><li>Utillaje mental</li><li>Rabelais</li><li>Siglo XVI</li></ul>
+    </article>
+
+    <!-- 030 Polanyi -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">030</span><span class="card__cat">Historia económica · Teoría social</span></div>
+      <h3 class="card__title">La gran transformación</h3>
+      <p class="card__subtitle">The Great Transformation</p>
+      <p class="card__author">Karl Polanyi</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1944</dd><dt>Editorial</dt><dd>Farrar &amp; Rinehart, Nueva York</dd><dt>Materia</dt><dd>Historia económica · Sociología histórica · Capitalismo · Siglo XIX–XX</dd></dl>
+      <p class="card__note">Obra clave para entender el nacimiento y la crisis del capitalismo liberal. Polanyi sostiene que el «mercado autorregulado» no fue un fenómeno natural, sino una construcción histórica impuesta en la Inglaterra del siglo XIX mediante la mercantilización de la tierra, el trabajo y el dinero —las «mercancías ficticias»—. Frente a ese experimento, la sociedad reaccionó con un «doble movimiento» de autoprotección que, al politizarse, acabó desembocando en los fascismos, la Gran Depresión y la Segunda Guerra Mundial.</p>
+      <ul class="chips"><li>Historia económica</li><li>Capitalismo</li><li>Mercado autorregulado</li><li>Doble movimiento</li><li>Mercancías ficticias</li><li>Siglo XIX</li><li>Teoría social</li></ul>
+    </article>
+
+    <!-- 031 Meinecke -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">031</span><span class="card__cat">Historia contemporánea · Alemania</span></div>
+      <h3 class="card__title">La tragedia alemana</h3>
+      <p class="card__subtitle">Die deutsche Katastrophe</p>
+      <p class="card__author">Friedrich Meinecke</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1946</dd><dt>Editorial</dt><dd>Eberhard Brockhaus, Wiesbaden</dd><dt>Materia</dt><dd>Historia contemporánea · Alemania · Nacionalsocialismo · Memoria histórica</dd></dl>
+      <p class="card__note">Reflexión lúcida y dolorosa de uno de los grandes historiadores alemanes del siglo XX sobre la catástrofe del nacionalsocialismo. Meinecke, formado en la tradición del historicismo, se pregunta cómo pudo una nación culta como Alemania caer en la barbarie nazi y analiza las raíces del mal en la historia alemana: el militarismo prusiano, el culto al poder del Estado, la debilidad de la burguesía liberal y la ruptura de la continuidad histórica provocada por la derrota de 1918.</p>
+      <ul class="chips"><li>Alemania</li><li>Nacionalsocialismo</li><li>Historicismo</li><li>Prusia</li><li>Segunda Guerra Mundial</li><li>Memoria histórica</li></ul>
+    </article>
+
+    <!-- 032 Carr, International Relations -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">032</span><span class="card__cat">Historia contemporánea · Relaciones internacionales</span></div>
+      <h3 class="card__title">International Relations Between the Two World Wars, 1919–1939</h3>
+      <p class="card__subtitle">Las relaciones internacionales entre las dos guerras mundiales</p>
+      <p class="card__author">Edward Hallett Carr</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1947 (lecciones de 1939)</dd><dt>Editorial</dt><dd>Macmillan, Londres</dd><dt>Materia</dt><dd>Historia contemporánea · Relaciones internacionales · Periodo de entreguerras</dd></dl>
+      <p class="card__note">Análisis clásico del sistema internacional de entreguerras, de la paz de Versalles al estallido de la Segunda Guerra Mundial. Carr, uno de los grandes teóricos de las relaciones internacionales del siglo XX, examina el fracaso de la Sociedad de Naciones, la política de apaciguamiento, el ascenso de los regímenes fascistas y las tensiones entre las potencias revisionistas y las potencias satisfechas. Una obra imprescindible para entender el periodo de entreguerras y el pensamiento político internacional del siglo XX.</p>
+      <ul class="chips"><li>Entreguerras</li><li>Sociedad de Naciones</li><li>Versalles</li><li>Apaciguamiento</li><li>Realismo político</li><li>Relaciones internacionales</li></ul>
+    </article>
+
+    <!-- 033 Malinowski -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">033</span><span class="card__cat">Antropología · Historia de las religiones</span></div>
+      <h3 class="card__title">Magic, Science and Religion and Other Essays</h3>
+      <p class="card__subtitle">Magia, ciencia y religión y otros ensayos</p>
+      <p class="card__author">Bronisław Malinowski</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1948 (póstuma)</dd><dt>Editorial</dt><dd>Beacon Press, Boston · Free Press, Glencoe</dd><dt>Materia</dt><dd>Antropología social · Historia de las religiones · Teoría de la cultura</dd></dl>
+      <p class="card__note">Reunión póstuma de algunos de los ensayos más influyentes del fundador del funcionalismo y de la antropología de campo. En el texto que da título al volumen, Malinowski —a partir de su trabajo entre los trobriandeses de las islas Trobriand— muestra que magia, ciencia y religión no son formas rivales de pensamiento, sino respuestas funcionalmente distintas a necesidades humanas: la magia y la religión alivian la ansiedad y dan sentido a lo incontrolable, mientras que el conocimiento empírico y técnico opera en el terreno de lo previsible y manipulable.</p>
+      <ul class="chips"><li>Antropología social</li><li>Funcionalismo</li><li>Magia y religión</li><li>Ciencia y pensamiento</li><li>Mito</li><li>Trobriand</li><li>Teoría de la cultura</li><li>Bronisław Malinowski</li></ul>
+    </article>
+
+    <!-- 034 Braudel -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">034</span><span class="card__cat">Historia social y económica</span></div>
+      <h3 class="card__title">El Mediterráneo y el mundo mediterráneo en la época de Felipe II</h3>
+      <p class="card__subtitle">La Méditerranée et le monde méditerranéen à l'époque de Philippe II</p>
+      <p class="card__author">Fernand Braudel</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1949 (2.ª ed. revisada, 1966)</dd><dt>Editorial</dt><dd>Armand Colin, París</dd><dt>Materia</dt><dd>Historia social y económica · Geohistoria · Escuela de los Annales</dd></dl>
+      <p class="card__note">Cumbre de la historiografía del siglo XX y manifiesto de la larga duración. Braudel organiza la obra en tres planos temporales: el tiempo casi inmóvil de la geografía y el clima, el tiempo lento de las estructuras económicas y sociales, y el tiempo breve de los acontecimientos y las personas. El Mediterráneo de Felipe II deja de ser escenario para convertirse en protagonista.</p>
+      <ul class="chips"><li>Escuela de los Annales</li><li>Larga duración</li><li>Geohistoria</li><li>Mediterráneo</li><li>Historia social</li><li>Siglo XVI</li></ul>
+    </article>
+
+    <!-- 035 Eliade — Chamanismo -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">035</span><span class="card__cat">Historia de las religiones</span></div>
+      <h3 class="card__title">El chamanismo y las técnicas arcaicas del éxtasis</h3>
+      <p class="card__subtitle">Le chamanisme et les techniques archaïques de l'extase</p>
+      <p class="card__author">Mircea Eliade</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1951 (2.ª ed. revisada, 1968)</dd><dt>Editorial</dt><dd>Payot, París</dd><dt>Materia</dt><dd>Historia de las religiones · Antropología religiosa · Chamanismo</dd></dl>
+      <p class="card__note">La primera obra que abarcó el chamanismo en su totalidad, situándolo en la perspectiva de la historia general de las religiones. Eliade analiza el éxtasis como técnica arcaica —a la vez mística, mágica y religiosa— y recorre sus manifestaciones en Siberia, Asia Central, América, Indonesia y Oceanía.</p>
+      <ul class="chips"><li>Historia de las religiones</li><li>Chamanismo</li><li>Éxtasis</li><li>Antropología religiosa</li><li>Religión arcaica</li></ul>
+    </article>
+
+    <!-- 036 Febvre, Combates -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">036</span><span class="card__cat">Historiografía · Escuela de los Annales</span></div>
+      <h3 class="card__title">Combates por la historia</h3>
+      <p class="card__subtitle">Combats pour l'histoire</p>
+      <p class="card__author">Lucien Febvre</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1953</dd><dt>Editorial</dt><dd>Armand Colin, París</dd><dt>Materia</dt><dd>Historiografía · Teoría de la historia · Escuela de los Annales</dd></dl>
+      <p class="card__note">Recopilación de artículos, reseñas y conferencias escritos por Lucien Febvre a lo largo de su carrera, y uno de los textos programáticos de la Escuela de los Annales. Febvre defiende una historia-problema, interdisciplinar y atenta a las mentalidades colectivas, frente a la historia evenemencial y positivista. Sus «combates» son batallas intelectuales por una manera nueva de entender el oficio del historiador.</p>
+      <ul class="chips"><li>Escuela de los Annales</li><li>Historia-problema</li><li>Interdisciplinariedad</li><li>Mentalidades</li><li>Teoría de la historia</li><li>Lucien Febvre</li></ul>
+    </article>
+
+    <!-- 037 Kantorowicz -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">037</span><span class="card__cat">Historia medieval · Teología política</span></div>
+      <h3 class="card__title">The King's Two Bodies</h3>
+      <p class="card__subtitle">A Study in Mediaeval Political Theology · Los dos cuerpos del rey</p>
+      <p class="card__author">Ernst H. Kantorowicz</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1957</dd><dt>Editorial</dt><dd>Princeton University Press, Princeton</dd><dt>Materia</dt><dd>Historia medieval · Teología política · Historia de las ideas · Derecho</dd></dl>
+      <p class="card__note">La obra cumbre de Kantorowicz y uno de los libros de historia medieval más influyentes del siglo XX. A partir de la ficción jurídica de los «dos cuerpos del rey» —el cuerpo natural y mortal del monarca y el cuerpo político e inmortal de la dignidad real—, Kantorowicz rastrea la formación de la teología política medieval desde el derecho romano, la liturgia, la iconografía y el pensamiento escolástico hasta la doctrina de la Corona y la monarquía de derecho divino en la Inglaterra de los Tudor. El libro muestra cómo las categorías teológicas y litúrgicas se secularizaron en conceptos jurídicos y políticos.</p>
+      <ul class="chips"><li>Dos cuerpos del rey</li><li>Teología política</li><li>Derecho medieval</li><li>Corona</li><li>Monarquía</li><li>Historia de las ideas</li><li>Edad Media</li><li>Secularización</li></ul>
+    </article>
+
+    <!-- 038 Carr, ¿Qué es la historia? -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">038</span><span class="card__cat">Teoría de la historia · Historiografía</span></div>
+      <h3 class="card__title">¿Qué es la historia?</h3>
+      <p class="card__subtitle">What is History? · Conferencias George Macaulay Trevelyan</p>
+      <p class="card__author">Edward Hallett Carr</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1961</dd><dt>Editorial</dt><dd>Cambridge University Press / Ariel</dd><dt>Materia</dt><dd>Teoría de la historia · Historiografía · Metodología</dd></dl>
+      <p class="card__note">Uno de los textos más influyentes del siglo XX sobre el oficio del historiador, fruto de las conferencias Trevelyan dictadas en Cambridge en 1961. Carr combate tanto el positivismo que pretende una historia «objetiva» como el escepticismo que la reduce a pura interpretación. Sostiene que la historia es un diálogo incesante entre el historiador y sus hechos, y que la tarea del historiador consiste en seleccionar e interpretar los datos desde el presente.</p>
+      <ul class="chips"><li>Teoría de la historia</li><li>Objetividad</li><li>Diálogo historiador-hechos</li><li>Metodología</li><li>E. H. Carr</li><li>Conferencias Trevelyan</li></ul>
+    </article>
+
+    <!-- 039 Elliott — La España imperial -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">039</span><span class="card__cat">Historia de España · Historia moderna</span></div>
+      <h3 class="card__title">La España imperial, 1469–1716</h3>
+      <p class="card__subtitle">Imperial Spain 1469–1716</p>
+      <p class="card__author">J. H. Elliott</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1963 (ed. española, Vicens-Vives, 1965)</dd><dt>Editorial</dt><dd>Edward Arnold, Londres</dd><dt>Materia</dt><dd>Historia de España · Historia moderna · Imperio español · Siglos XVI–XVII</dd></dl>
+      <p class="card__note">El gran clásico moderno sobre la España de los Austrias. Elliott recorre la construcción del imperio español desde la unión de Castilla y Aragón bajo los Reyes Católicos hasta el ocaso de la dinastía con Carlos II, integrando política, economía, sociedad, religión y cultura en un relato de extraordinaria claridad. Frente a la imagen tópica de una decadencia inevitable, el autor muestra las tensiones internas, las contradicciones y la capacidad de adaptación de una monarquía que fue la primera potencia global de la historia.</p>
+      <ul class="chips"><li>Historia de España</li><li>Imperio español</li><li>Austrias</li><li>Reyes Católicos</li><li>Siglo XVI</li><li>Siglo XVII</li><li>Decadencia</li></ul>
+    </article>
+
+    <!-- 040 Vernant/Vidal-Naquet -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">040</span><span class="card__cat">Historia antigua · Antropología histórica</span></div>
+      <h3 class="card__title">Mito y tragedia en la Grecia Antigua</h3>
+      <p class="card__subtitle">Mythe et tragédie en Grèce ancienne</p>
+      <p class="card__author">Jean-Pierre Vernant y Pierre Vidal-Naquet</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1972 (ed. española, Taurus, 1987)</dd><dt>Editorial</dt><dd>François Maspero, París</dd><dt>Materia</dt><dd>Historia antigua · Antropología histórica · Tragedia griega</dd></dl>
+      <p class="card__note">Obra fundamental de la antropología histórica de la Grecia antigua. Vernant y Vidal-Naquet abordan la tragedia griega no como un fenómeno puramente literario, sino como una institución social y psicológica, estrechamente ligada a la ciudad, al mito y al ritual. A través de análisis de Esquilo, Sófocles y Eurípides, muestran cómo la tragedia pone en escena las tensiones y contradicciones de la sociedad ateniense del siglo V a.C.</p>
+      <ul class="chips"><li>Tragedia griega</li><li>Mito</li><li>Antropología histórica</li><li>Atenas</li><li>Esquilo</li><li>Sófocles</li><li>Eurípides</li><li>Ritual</li></ul>
+    </article>
+
+    <!-- 041 Hodgson -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">041</span><span class="card__cat">Historia islámica · Historia mundial</span></div>
+      <h3 class="card__title">The Venture of Islam</h3>
+      <p class="card__subtitle">Conscience and History in a World Civilization</p>
+      <p class="card__author">Marshall G. S. Hodgson</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1974 (3 vols., póstuma)</dd><dt>Editorial</dt><dd>University of Chicago Press</dd><dt>Materia</dt><dd>Historia islámica · Historia mundial · Historia comparada de civilizaciones · Historia de las religiones</dd></dl>
+      <p class="card__note">La obra magna de Hodgson y una de las síntesis más ambiciosas de la historia islámica jamás escritas. En tres volúmenes —<em>The Classical Age of Islam</em>, <em>The Expansion of Islam in the Middle Periods</em> y <em>The Gunpowder Empires and Modern Times</em>—, el autor recorre catorce siglos de historia islámica desde los orígenes en la Arabia del siglo VII hasta el siglo XX, integrando religión, derecho, filosofía, literatura, arte, economía y política. Frente a la mirada orientalista y a la idea de una «civilización islámica» monolítica, Hodgson propone el concepto de <em>Islamdom</em> —la sociedad islamizada, plural y cambiante— y sitúa el mundo islámico en el marco de una historia mundial comparada.</p>
+      <ul class="chips"><li>Historia islámica</li><li>Islamdom</li><li>Historia mundial</li><li>Civilización islámica</li><li>Edad Media islámica</li><li>Imperios de la pólvora</li><li>Historia comparada</li></ul>
+    </article>
+
+    <!-- 042 Le Roy Ladurie -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">042</span><span class="card__cat">Microhistoria · Historia de las mentalidades</span></div>
+      <h3 class="card__title">Montaillou, aldea occitana</h3>
+      <p class="card__subtitle">Montaillou, village occitan de 1294 à 1324</p>
+      <p class="card__author">Emmanuel Le Roy Ladurie</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1975</dd><dt>Editorial</dt><dd>Gallimard, París</dd><dt>Materia</dt><dd>Microhistoria · Historia de las mentalidades · Edad Media · Herejía cátara</dd></dl>
+      <p class="card__note">Estudio pionero de microhistoria basado en los registros de la Inquisición de Jacques Fournier, obispo de Pamiers —luego papa Benedicto XII—, que interrogó a los habitantes de la aldea occitana de Montaillou entre 1318 y 1325. Le Roy Ladurie reconstruye con extraordinaria minucia la vida cotidiana, las creencias, las relaciones sociales y sexuales, y el universo mental de campesinos y pastores cátaros: sus casas, sus rebaños, sus amores, sus herejías y sus miedos. Un clásico que inauguró la microhistoria y la antropología histórica.</p>
+      <ul class="chips"><li>Microhistoria</li><li>Montaillou</li><li>Cátaros</li><li>Inquisición</li><li>Occitania</li><li>Edad Media</li><li>Vida cotidiana</li></ul>
+    </article>
+
+    <!-- 043 Ginzburg -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">043</span><span class="card__cat">Microhistoria</span></div>
+      <h3 class="card__title">El queso y los gusanos</h3>
+      <p class="card__subtitle">Il formaggio e i vermi</p>
+      <p class="card__author">Carlo Ginzburg</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1976</dd><dt>Editorial</dt><dd>Giulio Einaudi, Turín</dd><dt>Materia</dt><dd>Microhistoria · Historia de las mentalidades · Inquisición</dd></dl>
+      <p class="card__note">Obra fundacional de la microhistoria. A partir de los procesos inquisitoriales contra Domenico Scandella, «Menocchio», un molinero friulano del siglo XVI, Ginzburg reconstruye el cosmos mental de un hombre del pueblo: su lectura heterodoxa de la Biblia, su cosmología materialista —el mundo como un queso del que brotan gusanos— y su choque con la ortodoxia. Un método que reduce la escala de observación para iluminar, desde un solo individuo, toda una cultura.</p>
+      <ul class="chips"><li>Microhistoria</li><li>Menocchio</li><li>Inquisición</li><li>Cultura popular</li><li>Siglo XVI</li></ul>
+    </article>
+
+    <!-- 044 Eliade — Historia de las creencias -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">044</span><span class="card__cat">Historia de las religiones</span></div>
+      <h3 class="card__title">Historia de las creencias y las ideas religiosas</h3>
+      <p class="card__subtitle">Histoire des croyances et des idées religieuses</p>
+      <p class="card__author">Mircea Eliade</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1976–1983 (3 vols.)</dd><dt>Editorial</dt><dd>Payot, París</dd><dt>Materia</dt><dd>Historia de las religiones · Historia comparada · Antropología religiosa</dd></dl>
+      <p class="card__note">La obra magna de Eliade y la síntesis más ambiciosa de la historia comparada de las religiones del siglo XX. En tres volúmenes, el autor recorre decenas de miles de años de experiencia religiosa: los cazadores paleolíticos, los agricultores neolíticos, Mesopotamia, Egipto, los indoeuropeos, Israel, Grecia, el hinduismo, el budismo, el judaísmo rabínico, el cristianismo, el islam, las herejías medievales y las reformas protestantes. Con una erudición colosal y una mirada fenomenológica, Eliade muestra el <em>homo religiosus</em> como protagonista de la historia.</p>
+      <ul class="chips"><li>Historia de las religiones</li><li>Homo religiosus</li><li>Lo sagrado y lo profano</li><li>Hierofanía</li><li>Mito y rito</li><li>Historia comparada</li><li>Síntesis</li></ul>
+    </article>
+
+    <!-- 045 Braudel — Las estructuras de lo cotidiano -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">045</span><span class="card__cat">Historia social y económica · Escuela de los Annales</span></div>
+      <h3 class="card__title">Las estructuras de lo cotidiano</h3>
+      <p class="card__subtitle">Lo posible y lo imposible · Civilización material, economía y capitalismo, vol. 1</p>
+      <p class="card__author">Fernand Braudel</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1979 (ed. española, Alianza, 1984)</dd><dt>Editorial</dt><dd>Armand Colin, París</dd><dt>Materia</dt><dd>Historia social y económica · Historia de la vida material · Escuela de los Annales</dd></dl>
+      <p class="card__note">Primer volumen de la trilogía <em>Civilización material, economía y capitalismo, siglos XV–XVIII</em>, y una de las cumbres de la historiografía del siglo XX. Braudel desciende aquí al nivel más elemental de la vida económica —lo que llama «civilización material»— para reconstruir la vida cotidiana de los hombres y mujeres de la Europa preindustrial: el pan, el vestido, la vivienda, la energía, los metales, las técnicas, el dinero, las ciudades. Frente a la historia de los acontecimientos, Braudel practica la «larga duración» y muestra que las estructuras de lo cotidiano —lo posible y lo imposible para cada sociedad— condicionan la economía y el capitalismo. Una obra monumental que renovó por completo nuestra manera de entender la vida material y la historia social.</p>
+      <ul class="chips"><li>Civilización material</li><li>Vida cotidiana</li><li>Larga duración</li><li>Historia económica</li><li>Escuela de los Annales</li><li>Siglos XV–XVIII</li><li>Fernand Braudel</li></ul>
+    </article>
+
+    <!-- 046 Le Goff -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">046</span><span class="card__cat">Historia de las mentalidades · Edad Media</span></div>
+      <h3 class="card__title">El nacimiento del purgatorio</h3>
+      <p class="card__subtitle">La Naissance du purgatoire</p>
+      <p class="card__author">Jacques Le Goff</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1981 (ed. española, Taurus, 1981)</dd><dt>Editorial</dt><dd>Gallimard, París</dd><dt>Materia</dt><dd>Historia de las mentalidades · Edad Media · Historia de las religiones · Escuela de los Annales</dd></dl>
+      <p class="card__note">Obra cumbre de la antropología histórica medieval. Le Goff reconstruye la invención del purgatorio como un tercer lugar entre el cielo y el infierno, un espacio intermedio que no existía en la Biblia ni en los primeros Padres de la Iglesia y que emerge paulatinamente entre los siglos XII y XIII. A través de la teología, la literatura, el arte y las prácticas sociales, el autor muestra cómo la cristiandad medieval construyó un «más allá» administrado por la Iglesia.</p>
+      <ul class="chips"><li>Historia de las mentalidades</li><li>Edad Media</li><li>Purgatorio</li><li>Más allá</li><li>Iglesia medieval</li><li>Escuela de los Annales</li><li>Siglos XII–XIII</li></ul>
+    </article>
+
+    <!-- 047 Loraux -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">047</span><span class="card__cat">Historia antigua · Antropología histórica</span></div>
+      <h3 class="card__title">La ciudad dividida</h3>
+      <p class="card__subtitle">La cité divisée</p>
+      <p class="card__author">Nicole Loraux</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1981 (ed. española, Katz, 2008)</dd><dt>Editorial</dt><dd>Payot, París</dd><dt>Materia</dt><dd>Historia antigua · Antropología histórica · Grecia clásica · Memoria y olvido</dd></dl>
+      <p class="card__note">Obra capital de la escuela francesa de antropología histórica. Loraux parte de un episodio decisivo: tras la guerra civil de 404–403 a.C., los atenienses restauran la democracia y hacen jurar a los ciudadanos que «no recordarán los males del pasado». De ese pacto de olvido obligatorio, la autora extrae una reflexión sobre la stásis —la división interna— como núcleo mismo de lo político.</p>
+      <ul class="chips"><li>Antropología histórica</li><li>Atenas</li><li>Guerra civil</li><li>Memoria y olvido</li><li>Oración fúnebre</li><li>Stásis</li><li>Democracia griega</li></ul>
+    </article>
+
+    <!-- 048 Vidal-Naquet -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">048</span><span class="card__cat">Historia antigua · Antropología histórica</span></div>
+      <h3 class="card__title">El cazador negro</h3>
+      <p class="card__subtitle">Formas de pensamiento y formas de sociedad en el mundo griego · Le Chasseur noir</p>
+      <p class="card__author">Pierre Vidal-Naquet</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1981 (ed. española, Península, 1983)</dd><dt>Editorial</dt><dd>La Découverte, París</dd><dt>Materia</dt><dd>Historia antigua · Antropología histórica · Grecia clásica</dd></dl>
+      <p class="card__note">Uno de los libros fundamentales de la antropología histórica de la Grecia antigua. Vidal-Naquet reúne una serie de ensayos que exploran las formas de pensamiento y las estructuras sociales del mundo griego a través de figuras liminales y marginales: el cazador negro, el efebo, el hoplita, el extranjero, el esclavo. A partir del análisis de mitos, rituales, instituciones y textos literarios, muestra cómo la ciudad griega construyó su identidad mediante la exclusión y la integración de lo salvaje, lo femenino y lo bárbaro.</p>
+      <ul class="chips"><li>Grecia clásica</li><li>Cazador negro</li><li>Efebo</li><li>Ritual</li><li>Mito</li><li>Antropología histórica</li><li>Marginalidad</li><li>Pierre Vidal-Naquet</li></ul>
+    </article>
+
+    <!-- 049 Wolf -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">049</span><span class="card__cat">Antropología histórica · Historia global</span></div>
+      <h3 class="card__title">Europa y la gente sin historia</h3>
+      <p class="card__subtitle">Europe and the People Without History</p>
+      <p class="card__author">Eric R. Wolf</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1982</dd><dt>Editorial</dt><dd>University of California Press, Berkeley</dd><dt>Materia</dt><dd>Antropología histórica · Historia global · Marxismo · Colonialismo</dd></dl>
+      <p class="card__note">Obra fundamental de la antropología histórica y de la historia global del siglo XX. Eric Wolf se propone corregir la imagen tradicional según la cual los pueblos no europeos —los «pueblos sin historia» del título— vivían aislados y sin devenir propio. A través del análisis del comercio de pieles, el tráfico de esclavos, la expansión del capital mercantil y la formación del sistema mundial, demuestra que esos pueblos no solo tenían historia, sino que fueron actores activos en la construcción de la modernidad. Una obra esencial para comprender la relación entre antropología, historia y capitalismo.</p>
+      <ul class="chips"><li>Antropología histórica</li><li>Historia global</li><li>Capital mercantil</li><li>Colonialismo</li><li>Pueblos indígenas</li><li>Marxismo</li><li>Eric R. Wolf</li></ul>
+    </article>
+
+    <!-- 050 Yerushalmi -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">050</span><span class="card__cat">Historiografía judía · Memoria</span></div>
+      <h3 class="card__title">Zakhor: Jewish History and Jewish Memory</h3>
+      <p class="card__subtitle">Zakhor</p>
+      <p class="card__author">Yosef Hayim Yerushalmi</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1982</dd><dt>Editorial</dt><dd>University of Washington Press, Seattle</dd><dt>Materia</dt><dd>Historiografía judía · Memoria e historia · Judaísmo · Teoría de la historia</dd></dl>
+      <p class="card__note">Obra fundamental sobre la tensión entre memoria e historia en el judaísmo. Yerushalmi parte de una paradoja: el pueblo judío ha sido definido por su memoria —<em>zakhor</em>, «recuerda»—, pero la historiografía crítica judía solo nació en el siglo XIX, tras la Haskalá. A lo largo de cuatro conferencias, el autor recorre los modos de transmisión del pasado en la Biblia, el Talmud, la liturgia y la cadena de la tradición, y muestra cómo la irrupción de la historia moderna, con su mirada secular y crítica, rompió un vínculo milenario. Un clásico que interroga a la vez el oficio del historiador y la identidad colectiva.</p>
+      <ul class="chips"><li>Historiografía judía</li><li>Memoria e historia</li><li>Zakhor</li><li>Judaísmo</li><li>Haskalá</li><li>Teoría de la historia</li><li>Tradición</li></ul>
+    </article>
+
+    <!-- 051 Zemon Davis -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">051</span><span class="card__cat">Microhistoria · Historia cultural</span></div>
+      <h3 class="card__title">El regreso de Martín Guerre</h3>
+      <p class="card__subtitle">The Return of Martin Guerre</p>
+      <p class="card__author">Natalie Zemon Davis</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1983</dd><dt>Editorial</dt><dd>Harvard University Press, Cambridge (Mass.)</dd><dt>Materia</dt><dd>Microhistoria · Historia cultural · Antropología histórica · Siglo XVI francés</dd></dl>
+      <p class="card__note">Reconstrucción magistral de un caso real ocurrido en la aldea pirenaica de Artigat en el siglo XVI: Martin Guerre abandona a su mujer y desaparece; años después regresa un hombre que dice ser él. Davis —trabajando con los archivos judiciales del proceso— narra el impostor Arnaud du Tilh, el juicio de Rieux y el de Toulouse, y la sorprendente llegada del verdadero Martin Guerre. Pero su obra es mucho más que una intriga: es un ejercicio pionero de microhistoria que reconstruye las mentalidades campesinas, el honor, el matrimonio y la identidad en la Francia del Antiguo Régimen, y dialoga críticamente con la película de Daniel Vigne.</p>
+      <ul class="chips"><li>Microhistoria</li><li>Historia cultural</li><li>Antropología histórica</li><li>Impostura</li><li>Identidad</li><li>Siglo XVI</li><li>Francia</li></ul>
+    </article>
+
+    <!-- 052 Darnton -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">052</span><span class="card__cat">Historia cultural</span></div>
+      <h3 class="card__title">La gran matanza de gatos y otros episodios en la historia de la cultura francesa</h3>
+      <p class="card__subtitle">The Great Cat Massacre and Other Episodes in French Cultural History</p>
+      <p class="card__author">Robert Darnton</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1984 (ed. española, FCE, 1987)</dd><dt>Editorial</dt><dd>Basic Books, Nueva York</dd><dt>Materia</dt><dd>Historia cultural · Antropología histórica · Siglo XVIII francés</dd></dl>
+      <p class="card__note">Obra clave de la historia cultural de inspiración antropológica. Darnton se propone leer la Francia del Antiguo Régimen como si fuera una cultura ajena: interpreta la «gran matanza de gatos» de unos aprendices impresores en la rue Saint-Séverin, los cuentos campesinos, el catálogo de una biblioteca burguesa, el archivo de un inspector de policía y la <em>Encyclopédie</em> para descifrar los símbolos, rituales y cosmovisiones de la gente común.</p>
+      <ul class="chips"><li>Historia cultural</li><li>Antropología histórica</li><li>Antiguo Régimen</li><li>Francia</li><li>Siglo XVIII</li><li>Historia de las mentalidades</li></ul>
+    </article>
+
+    <!-- 053 Ariès/Duby -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">053</span><span class="card__cat">Historia social · Historia cultural</span></div>
+      <h3 class="card__title">Historia de la vida privada</h3>
+      <p class="card__subtitle">Histoire de la vie privée</p>
+      <p class="card__author">Philippe Ariès y Georges Duby (dirs.)</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1987–1989 (ed. española, 5 vols.)</dd><dt>Editorial</dt><dd>Taurus, Madrid</dd><dt>Materia</dt><dd>Historia social · Historia cultural · Historia de la vida cotidiana · Historia de las mentalidades</dd></dl>
+      <p class="card__note">Empresa colectiva monumental que renovó por completo la manera de entender la historia de la vida cotidiana. Dirigida por Philippe Ariès y Georges Duby, y con la colaboración de historiadores como Paul Veyne, Roger Chartier o Michelle Perrot, la obra recorre la esfera de lo privado en Occidente desde el Imperio romano hasta el siglo XX: la familia, la casa, la sexualidad, la infancia, la muerte, la intimidad y sus transformaciones. Cinco volúmenes que cartografían lo que durante milenios permaneció fuera de la historia oficial.</p>
+      <ul class="chips"><li>Historia social</li><li>Vida cotidiana</li><li>Historia de las mentalidades</li><li>Familia</li><li>Intimidad</li><li>Occidente</li></ul>
+    </article>
+
+    <!-- 054 Kennedy -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">054</span><span class="card__cat">Historia global · Geopolítica</span></div>
+      <h3 class="card__title">The Rise and Fall of the Great Powers</h3>
+      <p class="card__subtitle">Auge y caída de las grandes potencias · Economic Change and Military Conflict from 1500 to 2000</p>
+      <p class="card__author">Paul Kennedy</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1987</dd><dt>Editorial</dt><dd>Random House, Nueva York</dd><dt>Materia</dt><dd>Historia global · Geopolítica · Historia económica · Historia militar</dd></dl>
+      <p class="card__note">Una de las grandes obras de historia global del siglo XX. Paul Kennedy analiza quinientos años de historia para explicar por qué unas potencias ascendieron y otras declinaron, y sostiene que el destino de los grandes imperios depende de la relación entre su poder económico y sus compromisos militares. La «sobrecarga imperial» —el exceso de compromisos estratégicos respecto a los recursos disponibles— aparece como la causa profunda de la decadencia. Un clásico imprescindible, traducido a decenas de lenguas, que ha influido tanto en historiadores como en estadistas.</p>
+      <ul class="chips"><li>Grandes potencias</li><li>Geopolítica</li><li>Historia global</li><li>Sobrecarga imperial</li><li>Economía y guerra</li><li>Paul Kennedy</li></ul>
+    </article>
+
+    <!-- 055 Field -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">055</span><span class="card__cat">Historia contemporánea · Japón</span></div>
+      <h3 class="card__title">In the Realm of a Dying Emperor</h3>
+      <p class="card__subtitle">Japan at Century's End</p>
+      <p class="card__author">Norma Field</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1991</dd><dt>Editorial</dt><dd>Pantheon Books, Nueva York</dd><dt>Materia</dt><dd>Historia contemporánea · Japón · Antropología histórica · Memoria y política</dd></dl>
+      <p class="card__note">Un retrato profundo y conmovedor del Japón de la era Shōwa y su transición a la era Heisei, escrito a partir de tres episodios ocurridos en 1988–1989, tras la muerte del emperador Hirohito. Field —estadounidense de origen japonés, profesora en Chicago— examina la vida de tres personas que desafiaron la ortodoxia imperial: un tendero de Okinawa que quemó una bandera del sol naciente, un sacerdote sintoísta que se negó a oficiar ritos por el emperador, y una mujer que se suicidó tras la muerte de Hirohito. A partir de estas vidas, la autora despliega una meditación sobre la memoria, el duelo, la censura y la persistencia del sistema imperial en el Japón de posguerra.</p>
+      <ul class="chips"><li>Japón</li><li>Era Shōwa</li><li>Era Heisei</li><li>Emperador Hirohito</li><li>Okinawa</li><li>Memoria y política</li><li>Siglo XX</li></ul>
+    </article>
+
+    <!-- 056 Diamond -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">056</span><span class="card__cat">Historia global</span></div>
+      <h3 class="card__title">Guns, Germs, and Steel</h3>
+      <p class="card__subtitle">The Fates of Human Societies</p>
+      <p class="card__author">Jared Diamond</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1997</dd><dt>Editorial</dt><dd>W. W. Norton &amp; Company</dd><dt>Materia</dt><dd>Historia global · Geografía · Determinismo ambiental</dd></dl>
+      <p class="card__note">Un clásico de la macrohistoria que explica el desigual desarrollo de las sociedades humanas a partir de la geografía, la domesticación de plantas y animales, y la difusión de tecnologías y enfermedades.</p>
+      <ul class="chips"><li>Historia global</li><li>Macrohistoria</li><li>Geografía</li><li>Determinismo ambiental</li></ul>
+    </article>
+
+    <!-- 057 Gunder Frank -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">057</span><span class="card__cat">Historia económica · Historia global</span></div>
+      <h3 class="card__title">La economía global en la era asiática</h3>
+      <p class="card__subtitle">ReOrient: Global Economy in the Asian Age</p>
+      <p class="card__author">Andre Gunder Frank</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1998</dd><dt>Editorial</dt><dd>University of California Press, Berkeley</dd><dt>Materia</dt><dd>Historia económica · Historia global · Sistema-mundo · Asia</dd></dl>
+      <p class="card__note">Obra polémica y decisiva que anticipó el giro de la historia global hacia Asia. Andre Gunder Frank sostiene que, hasta alrededor de 1800, la economía mundial tenía su centro en Asia —sobre todo en China y la India—, y no en Europa. Frente al relato eurocéntrico de la modernidad, defiende la existencia de un único sistema económico mundial desde hace milenios, en el que Occidente fue periférico hasta fechas muy recientes. Un libro imprescindible para entender el debate sobre la «gran divergencia» y la obra posterior de Pomeranz.</p>
+      <ul class="chips"><li>Historia económica</li><li>Historia global</li><li>Sistema-mundo</li><li>Asia</li><li>China</li><li>Eurocentrismo</li><li>Andre Gunder Frank</li></ul>
+    </article>
+
+    <!-- 058 Ackroyd — Londres -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">058</span><span class="card__cat">Historia urbana · Historia cultural</span></div>
+      <h3 class="card__title">Londres, una biografía</h3>
+      <p class="card__subtitle">London: The Biography</p>
+      <p class="card__author">Peter Ackroyd</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2000</dd><dt>Editorial</dt><dd>Chatto &amp; Windus, Londres</dd><dt>Materia</dt><dd>Historia urbana · Historia cultural · Historia social · Londres</dd></dl>
+      <p class="card__note">Una biografía monumental de Londres, no una crónica cronológica sino un retrato orgánico de la ciudad como ser vivo. Ackroyd recorre dos mil años de historia londinense a través de sus calles, ríos, muertos, teatros, tabernas, olores, incendios y voces: desde la Londinium romana hasta la metrópoli contemporánea. Combina erudición histórica con imaginación literaria, psico-geografía y una prosa que ha hecho de este libro un clásico moderno del género.</p>
+      <ul class="chips"><li>Londres</li><li>Historia urbana</li><li>Historia cultural</li><li>Psicogeografía</li><li>Inglaterra</li><li>Peter Ackroyd</li></ul>
+    </article>
+
+    <!-- 059 Barzun -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">059</span><span class="card__cat">Historia cultural</span></div>
+      <h3 class="card__title">From Dawn to Decadence</h3>
+      <p class="card__subtitle">500 Years of Western Cultural Life, 1500 to the Present</p>
+      <p class="card__author">Jacques Barzun</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2000</dd><dt>Editorial</dt><dd>HarperCollins, Nueva York</dd><dt>Materia</dt><dd>Historia cultural · Historia de las ideas · Civilización occidental</dd></dl>
+      <p class="card__note">Recorrido monumental por cinco siglos de vida cultural occidental, desde 1500 hasta el presente. Barzun organiza el relato en torno a cuatro revoluciones —religiosa, monárquica, liberal y social— y a una constelación de temas y figuras que reaparecen a lo largo del libro. Erudito y personal, sostiene que Occidente ha entrado en una fase decadente, no de colapso, sino de agotamiento creativo.</p>
+      <ul class="chips"><li>Historia cultural</li><li>Historia de las ideas</li><li>Occidente</li><li>Decadencia</li><li>Humanismo</li></ul>
+    </article>
+
+    <!-- 060 Fontana -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">060</span><span class="card__cat">Historiografía</span></div>
+      <h3 class="card__title">La historia de los hombres</h3>
+      <p class="card__subtitle">Història dels homes</p>
+      <p class="card__author">Josep Fontana</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2001</dd><dt>Editorial</dt><dd>Crítica, Barcelona</dd><dt>Materia</dt><dd>Historiografía · Teoría de la historia · Historia social</dd></dl>
+      <p class="card__note">Balance crítico de la historiografía del siglo XX y defensa de una historia social comprometida con el presente. Fontana recorre las grandes corrientes —de la Escuela de los Annales al marxismo, de la microhistoria a la historia global— y advierte contra los usos ideológicos del pasado. Una reflexión lúcida sobre para qué sirve la historia y sobre la responsabilidad cívica del historiador.</p>
+      <ul class="chips"><li>Historiografía</li><li>Teoría de la historia</li><li>Historia social</li><li>Escuela de los Annales</li><li>Siglo XX</li></ul>
+    </article>
+
+    <!-- 061 Weatherford -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">061</span><span class="card__cat">Historia global</span></div>
+      <h3 class="card__title">Gengis Kan y la creación del mundo moderno</h3>
+      <p class="card__subtitle">Genghis Khan and the Making of the Modern World</p>
+      <p class="card__author">Jack Weatherford</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2004</dd><dt>Editorial</dt><dd>Crown Publishers, Nueva York</dd><dt>Materia</dt><dd>Historia global · Imperio mongol · Biografía</dd></dl>
+      <p class="card__note">Biografía del fundador del imperio más extenso de la historia y reivindicación de su papel en la creación del mundo moderno. Frente a la imagen del tirano sangriento, Weatherford —antropólogo y especialista en historia mongola— sostiene que Gengis Kan y sus sucesores no solo conquistaron, sino que conectaron Eurasia, impulsaron el comercio, la diplomacia, la tolerancia religiosa y la difusión de tecnologías como la imprenta, la pólvora y la brújula.</p>
+      <ul class="chips"><li>Historia global</li><li>Imperio mongol</li><li>Gengis Kan</li><li>Ruta de la Seda</li><li>Eurasia</li><li>Historia mundial</li></ul>
+    </article>
+
+    <!-- 062 Smith -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">062</span><span class="card__cat">Guerra y estrategia</span></div>
+      <h3 class="card__title">The Utility of Force</h3>
+      <p class="card__subtitle">The Art of War in the Modern World</p>
+      <p class="card__author">Rupert Smith</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2005</dd><dt>Editorial</dt><dd>Allen Lane</dd><dt>Materia</dt><dd>Teoría militar · Conflictos contemporáneos</dd></dl>
+      <p class="card__note">El general británico Rupert Smith sostiene que la guerra interestatal clásica ha dado paso a la «guerra entre el pueblo»: conflictos difusos donde la fuerza militar sola ya no basta para alcanzar un resultado político duradero.</p>
+      <ul class="chips"><li>Teoría militar</li><li>Guerra entre el pueblo</li><li>Estrategia</li><li>Conflictos contemporáneos</li></ul>
+    </article>
+
+    <!-- 063 Perdue — China Marches West -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">063</span><span class="card__cat">Historia de China · Historia global</span></div>
+      <h3 class="card__title">China Marches West</h3>
+      <p class="card__subtitle">The Qing Conquest of Central Eurasia</p>
+      <p class="card__author">Peter C. Perdue</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2005</dd><dt>Editorial</dt><dd>Belknap Press of Harvard University Press, Cambridge (Mass.)</dd><dt>Materia</dt><dd>Historia de China · Historia global · Imperio Qing · Asia Central</dd></dl>
+      <p class="card__note">
+        Obra fundamental sobre la expansión del imperio Qing hacia Asia Central
+        entre los siglos XVII y XVIII. Peter C. Perdue reconstruye la conquista
+        de la región por parte de la dinastía manchú, la derrota de los zunghars
+        y la incorporación de vastos territorios en la órbita china, y muestra
+        cómo esas campañas militares, diplomáticas y ecológicas transformaron
+        el equilibrio de poder en Eurasia. Frente a las narrativas
+        eurocéntricas, el autor sitúa a China en el centro de la historia
+        global moderna y explica cómo la creación de la China contemporánea
+        fue el resultado de esas conquistas fronterizas.
+      </p>
+      <ul class="chips">
+        <li>China</li>
+        <li>Imperio Qing</li>
+        <li>Asia Central</li>
+        <li>Zunghars</li>
+        <li>Eurasia</li>
+        <li>Historia global</li>
+        <li>Peter C. Perdue</li>
+      </ul>
+    </article>
+
+    <!-- 064 Elliott — Imperios del mundo atlántico -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">064</span><span class="card__cat">Historia comparada · Historia atlántica</span></div>
+      <h3 class="card__title">Imperios del mundo atlántico</h3>
+      <p class="card__subtitle">Empires of the Atlantic World</p>
+      <p class="card__author">J. H. Elliott</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2006</dd><dt>Editorial</dt><dd>Yale University Press, New Haven</dd><dt>Materia</dt><dd>Historia comparada · Historia atlántica · Imperios coloniales · América colonial</dd></dl>
+      <p class="card__note">La obra cumbre de la historia atlántica comparada. Elliott confronta los imperios español y británico en América desde el primer contacto en 1492 hasta las independencias de comienzos del siglo XIX, y muestra cómo dos potencias europeas construyeron —con materiales humanos, religiosos e institucionales muy distintos— dos mundos coloniales radicalmente diferentes. Frente al relato lineal que va del descubrimiento al imperio y a la independencia, el autor subraya la ocupación del territorio, el trato a los indígenas y a los esclavos, la misión religiosa, la administración de la justicia y la cultura política.</p>
+      <ul class="chips"><li>Historia comparada</li><li>Imperio español</li><li>Imperio británico</li><li>América colonial</li><li>Historia atlántica</li><li>Siglos XVI–XIX</li><li>Independencias</li></ul>
+    </article>
+
+    <!-- 065 Ferguson -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">065</span><span class="card__cat">Historia contemporánea · Siglo XX</span></div>
+      <h3 class="card__title">La guerra de los dos mundos</h3>
+      <p class="card__subtitle">The War of the World · Twentieth-Century Conflict and the Descent of the West</p>
+      <p class="card__author">Niall Ferguson</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2006</dd><dt>Editorial</dt><dd>Allen Lane, Londres</dd><dt>Materia</dt><dd>Historia contemporánea · Siglo XX · Guerras mundiales · Imperios</dd></dl>
+      <p class="card__note">Historia del siglo XX escrita como la crónica de un «siglo de odio». Ferguson sostiene que el siglo XX no fue simplemente el siglo de las guerras mundiales y del enfrentamiento ideológico entre Oriente y Occidente, sino una era de violencia étnica, imperial y racial que se prolongó desde la Primera Guerra Mundial hasta los años noventa, y que coincidió con el declive del poder de Occidente. Con una mirada polémica y una prosa absorbente, combina historia política, económica y militar con una reflexión sobre la fragilidad de las civilizaciones.</p>
+      <ul class="chips"><li>Siglo XX</li><li>Guerras mundiales</li><li>Violencia étnica</li><li>Imperios</li><li>Declive de Occidente</li><li>Niall Ferguson</li></ul>
+    </article>
+
+    <!-- 066 Pollard/Reid -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">066</span><span class="card__cat">Historia antigua</span></div>
+      <h3 class="card__title">The Rise and Fall of Alexandria</h3>
+      <p class="card__subtitle">Birthplace of the Modern Mind</p>
+      <p class="card__author">Justin Pollard y Howard Reid</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2006</dd><dt>Editorial</dt><dd>Viking, Nueva York</dd><dt>Materia</dt><dd>Historia antigua · Egipto · Alejandría · Historia de las ideas</dd></dl>
+      <p class="card__note">Historia de la ciudad de Alejandría desde su fundación por Alejandro Magno en el 331 a.C. hasta su declive en el siglo VII d.C. Pollard y Reid narran el esplendor de la biblioteca, el Museo, el Faro, y el papel de la ciudad como crisol del pensamiento antiguo: allí trabajaron Euclides, Eratóstenes, Hipatia, Filón, Orígenes y muchos otros. La obra sostiene que Alejandría fue el verdadero lugar de nacimiento de la mente moderna.</p>
+      <ul class="chips"><li>Historia antigua</li><li>Alejandría</li><li>Egipto</li><li>Biblioteca de Alejandría</li><li>Historia de las ideas</li><li>Mundo helenístico</li></ul>
+    </article>
+
+    <!-- 067 Kaplan -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">067</span><span class="card__cat">Geopolítica · Historia marítima</span></div>
+      <h3 class="card__title">Monsoon</h3>
+      <p class="card__subtitle">The Indian Ocean and the Future of American Power</p>
+      <p class="card__author">Robert D. Kaplan</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2010</dd><dt>Editorial</dt><dd>Random House, Nueva York</dd><dt>Materia</dt><dd>Geopolítica · Historia marítima · Océano Índico · Siglo XXI</dd></dl>
+      <p class="card__note">Un análisis geopolítico del océano Índico como centro neurálgico del siglo XXI. Kaplan sostiene que el «monzón» —el sistema de vientos que durante milenios articuló el comercio entre África, Arabia, India y China— vuelve a ser el eje de la historia mundial: por sus aguas circulan hoy las principales rutas energéticas y comerciales del planeta, y en sus orillas se libran las tensiones entre China, India, Estados Unidos y el mundo islámico. Combinando viajes, historia y análisis estratégico, el autor ofrece una lectura imprescindible para entender el desplazamiento del poder global hacia el Indo-Pacífico.</p>
+      <ul class="chips"><li>Geopolítica</li><li>Océano Índico</li><li>Historia marítima</li><li>China</li><li>India</li><li>Estados Unidos</li><li>Siglo XXI</li><li>Robert D. Kaplan</li></ul>
+    </article>
+
+    <!-- 068 MacGregor -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">068</span><span class="card__cat">Historia global · Historia material</span></div>
+      <h3 class="card__title">A History of the World in 100 Objects</h3>
+      <p class="card__subtitle">Historia del mundo en 100 objetos</p>
+      <p class="card__author">Neil MacGregor</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2010</dd><dt>Editorial</dt><dd>British Museum / BBC / Allen Lane</dd><dt>Materia</dt><dd>Historia global · Cultura material · Museología</dd></dl>
+      <p class="card__note">Basado en la célebre serie radiofónica de la BBC y en la colección del British Museum, este libro cuenta la historia del mundo a través de cien objetos: una vasija, una moneda, una piedra, un reloj, un fragmento de cerámica. MacGregor parte de la premisa de que las cosas —fabricadas, usadas, intercambiadas, conservadas— son testigos elocuentes de las sociedades que las produjeron, y que a través de ellas puede narrarse la historia de la humanidad desde los primeros utensilios de piedra hasta los objetos del mundo globalizado.</p>
+      <ul class="chips"><li>Historia global</li><li>Cultura material</li><li>Museos</li><li>British Museum</li><li>BBC</li><li>Neil MacGregor</li><li>Cien objetos</li></ul>
+    </article>
+
+    <!-- 069 Morris -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">069</span><span class="card__cat">Historia global</span></div>
+      <h3 class="card__title">Why the West Rules—for Now</h3>
+      <p class="card__subtitle">The Patterns of History, and What They Reveal About the Future</p>
+      <p class="card__author">Ian Morris</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2010</dd><dt>Editorial</dt><dd>Farrar, Straus and Giroux</dd><dt>Materia</dt><dd>Macrohistoria · Geografía social</dd></dl>
+      <p class="card__note">Una historia de la humanidad contada desde el desarrollo material y la «geografía social»: por qué el centro de gravedad del poder se desplazó de Oriente a Occidente, y qué cabe esperar del siglo que viene.</p>
+      <ul class="chips"><li>Historia global</li><li>Macrohistoria</li><li>Geografía social</li><li>Siglo XXI</li></ul>
+    </article>
+
+    <!-- 070 Ackroyd — The History of England (serie consolidada) -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">070</span><span class="card__cat">Historia de Inglaterra</span></div>
+      <h3 class="card__title">The History of England (serie)</h3>
+      <p class="card__subtitle">Foundation · Tudors · Civil War · Revolution · Dominion · Innovation · Seis volúmenes</p>
+      <p class="card__author">Peter Ackroyd</p>
+      <dl class="card__meta">
+        <dt>Año</dt><dd>2011–2021 (6 vols.)</dd>
+        <dt>Editorial</dt><dd>Macmillan / St. Martin's Press, Londres–Nueva York</dd>
+        <dt>Materia</dt><dd>Historia de Inglaterra · Historia política · Historia cultural</dd>
+      </dl>
+      <p class="card__note">
+        La monumental historia de Inglaterra de Peter Ackroyd, en seis volúmenes que
+        abarcan desde los primeros asentamientos humanos hace más de 15.000 años hasta
+        el final del siglo XX. <strong>Foundation</strong> (2011) llega hasta la muerte
+        de Enrique VII; <strong>Tudors</strong> (2012) cubre la era Tudor hasta Isabel I;
+        <strong>Civil War</strong> (2014) abarca de Jacobo I a la Revolución Gloriosa;
+        <strong>Revolution</strong> (2016) recorre el siglo XVIII y la Regencia;
+        <strong>Dominion</strong> (2018) narra la era victoriana y el auge imperial;
+        <strong>Innovation</strong> (2021) concluye con el siglo XX. Ackroyd combina
+        erudición y narrativa vívida —con atención al detalle, la atmósfera y los
+        personajes— para ofrecer una visión accesible y magistral de la historia inglesa.
+      </p>
+      <ul class="chips">
+        <li>Historia de Inglaterra</li>
+        <li>Prehistoria</li>
+        <li>Edad Media</li>
+        <li>Tudor</li>
+        <li>Guerra Civil</li>
+        <li>Revolución Gloriosa</li>
+        <li>Era victoriana</li>
+        <li>Siglo XX</li>
+        <li>Peter Ackroyd</li>
+      </ul>
+    </article>
+
+    <!-- 071 Brotton -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">071</span><span class="card__cat">Historia global · Historia cultural</span></div>
+      <h3 class="card__title">Historia del mundo en 12 mapas</h3>
+      <p class="card__subtitle">A History of the World in 12 Maps</p>
+      <p class="card__author">Jerry Brotton</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2012</dd><dt>Editorial</dt><dd>Allen Lane, Londres</dd><dt>Materia</dt><dd>Historia global · Historia cultural · Cartografía · Historia de las ideas</dd></dl>
+      <p class="card__note">Historia del mundo contada a través de doce mapas decisivos, desde la Geographia de Ptolomeo hasta el Google Earth. Brotton muestra que los mapas no son simples representaciones neutrales del territorio, sino artefactos culturales cargados de ideología, poder y visión del mundo: cada época ha proyectado en sus mapas sus ambiciones, sus miedos y sus jerarquías. Recorriendo la cartografía medieval, el portulano, el mapamundi renacentista, los mapas imperiales y los mapas digitales, el autor ofrece una historia original de la humanidad y de sus formas de imaginar el planeta.</p>
+      <ul class="chips"><li>Cartografía</li><li>Historia cultural</li><li>Historia global</li><li>Mapas</li><li>Ptolomeo</li><li>Google Earth</li><li>Jerry Brotton</li></ul>
+    </article>
+
+    <!-- 072 Paine -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">072</span><span class="card__cat">Historia global · Historia marítima</span></div>
+      <h3 class="card__title">El océano y la civilización</h3>
+      <p class="card__subtitle">The Sea and Civilization: A Maritime History of the World</p>
+      <p class="card__author">Lincoln Paine</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2013</dd><dt>Editorial</dt><dd>Knopf, Nueva York</dd><dt>Materia</dt><dd>Historia global · Historia marítima · Comercio · Navegación</dd></dl>
+      <p class="card__note">La gran historia marítima del mundo, una de las síntesis más ambiciosas de la historia global publicadas en las últimas décadas. Lincoln Paine sostiene que los océanos no han sido meros escenarios pasivos, sino auténticos motores de la historia humana: por ellos circularon mercancías, personas, ideas, religiones y tecnologías; en sus orillas nacieron ciudades, imperios y redes comerciales; sus rutas conectaron continentes y transformaron las sociedades. Desde la navegación polinesia y fenicia hasta el comercio transatlántico y los portacontenedores contemporáneos, el libro ofrece una mirada original a la historia de la humanidad desde el mar.</p>
+      <ul class="chips"><li>Historia marítima</li><li>Océanos</li><li>Historia global</li><li>Comercio</li><li>Navegación</li><li>Lincoln Paine</li></ul>
+    </article>
+
+    <!-- 073 Beckert -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">073</span><span class="card__cat">Historia económica · Historia global</span></div>
+      <h3 class="card__title">El imperio del algodón</h3>
+      <p class="card__subtitle">Empire of Cotton: A Global History</p>
+      <p class="card__author">Sven Beckert</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2014</dd><dt>Editorial</dt><dd>Knopf, Nueva York</dd><dt>Materia</dt><dd>Historia económica · Historia global · Capitalismo · Colonialismo</dd></dl>
+      <p class="card__note">Una historia global del capitalismo a través del algodón. Beckert sostiene que el «imperio del algodón» —la red mundial de plantaciones, fábricas, comerciantes y esclavos que se articuló desde el siglo XVIII— fue el motor del capitalismo industrial y del colonialismo europeo. Desde las plantaciones esclavistas del sur de Estados Unidos hasta las fábricas de Lancashire y los campos de la India, el algodón conectó continentes, alimentó el comercio mundial y modeló las relaciones de trabajo y de poder. Un clásico de la historia global reciente.</p>
+      <ul class="chips"><li>Algodón</li><li>Capitalismo</li><li>Esclavitud</li><li>Industrialización</li><li>Historia global</li><li>Sven Beckert</li></ul>
+    </article>
+
+    <!-- 074 Harper -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">074</span><span class="card__cat">Historia de Roma · Historia ambiental</span></div>
+      <h3 class="card__title">El destino de Roma</h3>
+      <p class="card__subtitle">Clima, enfermedad y el fin de un imperio · The Fate of Rome</p>
+      <p class="card__author">Kyle Harper</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2017</dd><dt>Editorial</dt><dd>Princeton University Press</dd><dt>Materia</dt><dd>Historia de Roma · Historia ambiental · Clima y enfermedad</dd></dl>
+      <p class="card__note">Una historia de la caída del Imperio romano desde la perspectiva de la ecología y la biología. Harper combina la historia del clima, la genética de patógenos y los registros históricos para mostrar que el fin de Roma no fue solo el resultado de sus fracasos políticos y militares, sino también de factores ambientales: las pandemias (la peste antonina y la peste de Cipriano), el cambio climático y la fragilidad ecológica de un imperio interconectado. Una obra que renueva radicalmente nuestra comprensión de la Antigüedad tardía.</p>
+      <ul class="chips"><li>Roma</li><li>Historia ambiental</li><li>Clima</li><li>Pandemias</li><li>Antigüedad tardía</li><li>Kyle Harper</li></ul>
+    </article>
+
+    <!-- 075 Scheidel -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">075</span><span class="card__cat">Historia económica</span></div>
+      <h3 class="card__title">The Great Leveler</h3>
+      <p class="card__subtitle">Violence and the History of Inequality from the Stone Age to the Twenty-First Century</p>
+      <p class="card__author">Walter Scheidel</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2017</dd><dt>Editorial</dt><dd>Princeton University Press</dd><dt>Materia</dt><dd>Historia económica · Desigualdad · Violencia y sociedad</dd></dl>
+      <p class="card__note">Una historia global de la desigualdad económica desde la Edad de Piedra hasta hoy, con una tesis incómoda: la desigualdad nunca se ha reducido de forma pacífica. Scheidel identifica los «cuatro jinetes» que han nivelado las sociedades —guerra total, revolución violenta, colapso estatal y pandemias letales— y muestra que solo estos cataclismos han logrado comprimir la riqueza. Un análisis demoledor que cuestiona las esperanzas de igualdad sin conflicto.</p>
+      <ul class="chips"><li>Historia económica</li><li>Desigualdad</li><li>Violencia</li><li>Cuatro jinetes</li><li>Historia global</li><li>Siglo XXI</li></ul>
+    </article>
+
+    <!-- 076 Rubin -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">076</span><span class="card__cat">Historia económica</span></div>
+      <h3 class="card__title">Rulers, Religion, and Riches</h3>
+      <p class="card__subtitle">Why the West Got Rich and the Middle East Did Not</p>
+      <p class="card__author">Jared Rubin</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2017</dd><dt>Editorial</dt><dd>Cambridge University Press</dd><dt>Materia</dt><dd>Historia económica · Religión y poder · Desarrollo comparado</dd></dl>
+      <p class="card__note">Un análisis de por qué el mundo islámico, que durante siglos estuvo a la vanguardia del saber y la economía, quedó rezagado respecto a Europa. Rubin sostiene que la clave no está en el contenido del islam ni en un supuesto despotismo oriental, sino en el papel de la legitimidad religiosa en la política. Mientras en la Europa cristiana los gobernantes pudieron limitar el poder de los clérigos como fuente de legitimación —cisma, Reforma, control de la imprenta—, en el Oriente Medio islámico los gobernantes siguieron dependiendo de los ulemas, y estos, defensores de verdades eternas, bloquearon la innovación institucional y tecnológica que hizo posible el despegue económico europeo.</p>
+      <ul class="chips"><li>Historia económica</li><li>Islam</li><li>Legitimidad religiosa</li><li>Occidente vs. Oriente Medio</li><li>Instituciones</li><li>Desarrollo económico</li></ul>
+    </article>
+
+    <!-- 077 Nelson -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">077</span><span class="card__cat">Biografía · Alta Edad Media</span></div>
+      <h3 class="card__title">King and Emperor</h3>
+      <p class="card__subtitle">A New Life of Charlemagne</p>
+      <p class="card__author">Janet L. Nelson</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2019</dd><dt>Editorial</dt><dd>University of California Press</dd><dt>Materia</dt><dd>Biografía · Alta Edad Media · Imperio carolingio</dd></dl>
+      <p class="card__note">La biografía definitiva de Carlomagno, fruto de décadas de investigación sobre las fuentes carolingias. Janet Nelson reconstruye la vida del emperador desde su juventud hasta su muerte en Aquisgrán, y examina cómo un rey franco llegó a convertirse en el primer emperador de Occidente desde la caída de Roma. Lejos del mito, la autora muestra a un gobernante pragmático, guerrero, legislador y promotor de la cultura, cuya figura transformó la historia de Europa.</p>
+      <ul class="chips"><li>Carlomagno</li><li>Imperio carolingio</li><li>Alta Edad Media</li><li>Biografía</li><li>Aquisgrán</li><li>Janet L. Nelson</li></ul>
+    </article>
+
+    <!-- 081 Peter Brown — Agustín de Hipona -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">081</span><span class="card__cat">Biografía · Cristianismo primitivo</span></div>
+      <h3 class="card__title">Agustín de Hipona</h3>
+      <p class="card__subtitle">A Biography · Una biografía</p>
+      <p class="card__author">Peter Brown</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1967</dd><dt>Editorial</dt><dd>Faber &amp; Faber, Londres</dd><dt>Materia</dt><dd>Biografía · Antigüedad tardía · Cristianismo primitivo · Patrística</dd></dl>
+      <p class="card__note">Biografía centrada en san Agustín y el choque entre el paganismo y el cristianismo de su época. Peter Brown, uno de los grandes historiadores de la Antigüedad tardía, reconstruye la vida del obispo de Hipona —su formación retórica, su conversión, su obra teológica y su labor pastoral— y la sitúa en el contexto de un mundo romano en transformación, donde el cristianismo se imponía sobre las tradiciones paganas y donde Agustín libró sus grandes batallas intelectuales contra el maniqueísmo, el donatismo y el pelagianismo. Una obra que renovó por completo la imagen del santo y de su tiempo.</p>
+      <ul class="chips"><li>Agustín de Hipona</li><li>Antigüedad tardía</li><li>Cristianismo primitivo</li><li>Paganismo</li><li>Patrística</li><li>Peter Brown</li></ul>
+    </article>
+
+    <!-- 082 Peter Brown — El mundo de la Antigüedad tardía -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">082</span><span class="card__cat">Historia de la Antigüedad tardía</span></div>
+      <h3 class="card__title">El mundo de la Antigüedad tardía</h3>
+      <p class="card__subtitle">De Marco Aurelio a Mahoma · The World of Late Antiquity</p>
+      <p class="card__author">Peter Brown</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1971</dd><dt>Editorial</dt><dd>Thames &amp; Hudson, Londres</dd><dt>Materia</dt><dd>Historia de la Antigüedad tardía · Historia cultural · Historia de las religiones</dd></dl>
+      <p class="card__note">Obra clave sobre las transformaciones culturales y religiosas desde el mundo romano tardío hasta la transición islámica. Peter Brown —el historiador que acuñó y dio carta de naturaleza al concepto mismo de «Antigüedad tardía»— traza un arco que va del reinado de Marco Aurelio (siglo II) a la irrupción de Mahoma y el islam (siglo VII), y muestra cómo en esos siglos se gestó un mundo nuevo: el cristianismo se expandió, el Imperio romano se desintegró, surgieron los reinos germánicos y Bizancio, y la religión transformó la cultura, la sociedad y la política. Una síntesis magistral que redefinió una época entera.</p>
+      <ul class="chips"><li>Antigüedad tardía</li><li>Marco Aurelio</li><li>Mahoma</li><li>Transformaciones culturales</li><li>Historia de las religiones</li><li>Peter Brown</li></ul>
+    </article>
+
+    <!-- 083 Peter Brown — El culto a los santos -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">083</span><span class="card__cat">Historia de las religiones · Antigüedad tardía</span></div>
+      <h3 class="card__title">El culto a los santos en la Antigüedad tardía</h3>
+      <p class="card__subtitle">The Cult of the Saints · Its Rise and Function in Latin Christianity</p>
+      <p class="card__author">Peter Brown</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1981</dd><dt>Editorial</dt><dd>University of Chicago Press, Chicago</dd><dt>Materia</dt><dd>Historia de las religiones · Antigüedad tardía · Cristianismo · Culto a los santos</dd></dl>
+      <p class="card__note">Estudio sobre el papel social y religioso del culto a los santos. Peter Brown analiza cómo, a partir del siglo III, las comunidades cristianas comenzaron a venerar las reliquias y las tumbas de los mártires y los santos, y cómo ese culto —con sus peregrinaciones, sus santuarios, sus milagros y sus festividades— se convirtió en una institución central del cristianismo medieval. Lejos de ser una desviación popular, el culto a los santos articuló el poder de los obispos, cohesionó a las comunidades locales y transformó la topografía sagrada del mundo tardorromano. Una obra fundamental para entender la religiosidad de la Antigüedad tardía y el nacimiento de la cristiandad medieval.</p>
+      <ul class="chips"><li>Culto a los santos</li><li>Antigüedad tardía</li><li>Cristianismo</li><li>Reliquias</li><li>Religiosidad popular</li><li>Hagiografía</li><li>Peter Brown</li></ul>
+    </article>
+
+    <!-- 084 Peter Brown — El cuerpo y la sociedad -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">084</span><span class="card__cat">Historia de las religiones · Antropología histórica</span></div>
+      <h3 class="card__title">El cuerpo y la sociedad</h3>
+      <p class="card__subtitle">El hombre, la mujer y la renuncia sexual en el cristianismo antiguo · The Body and Society</p>
+      <p class="card__author">Peter Brown</p>
+      <dl class="card__meta"><dt>Año</dt><dd>1988</dd><dt>Editorial</dt><dd>Columbia University Press, Nueva York</dd><dt>Materia</dt><dd>Historia de las religiones · Antropología histórica · Cristianismo antiguo · Sexualidad</dd></dl>
+      <p class="card__note">Análisis sobre el hombre, la mujer y la renuncia sexual en el cristianismo antiguo. Peter Brown examina cómo los primeros cristianos —desde los ascetas del desierto hasta los teólogos como Agustín o Jerónimo— construyeron una nueva relación con el cuerpo, el deseo y la sexualidad, y cómo la renuncia sexual se convirtió en un ideal central de la vida cristiana. A través de las fuentes patrísticas, las vidas de los santos y los tratados teológicos, el autor muestra que la sexualidad y su renuncia no fueron solo cuestiones morales, sino también formas de definir la identidad, el género y la pertenencia a la comunidad cristiana. Una obra pionera de la historia del cuerpo y de la sexualidad en la Antigüedad tardía.</p>
+      <ul class="chips"><li>Cuerpo y sociedad</li><li>Renuncia sexual</li><li>Cristianismo antiguo</li><li>Género</li><li>Antropología histórica</li><li>Agustín</li><li>Peter Brown</li></ul>
+    </article>
+
+    <!-- 085 Peter Brown — Por el ojo de una aguja -->
+    <article class="card">
+      <div class="card__top"><span class="card__num">085</span><span class="card__cat">Historia de la Antigüedad tardía · Historia económica</span></div>
+      <h3 class="card__title">Por el ojo de una aguja</h3>
+      <p class="card__subtitle">La riqueza, la caída de Roma y la construcción del cristianismo en Occidente (350-550 d. C.) · Through the Eye of a Needle</p>
+      <p class="card__author">Peter Brown</p>
+      <dl class="card__meta"><dt>Año</dt><dd>2012</dd><dt>Editorial</dt><dd>Princeton University Press, Princeton</dd><dt>Materia</dt><dd>Historia de la Antigüedad tardía · Historia económica · Cristianismo · Riqueza y pobreza</dd></dl>
+      <p class="card__note">Examen de la riqueza, la caída de Roma y la construcción del cristianismo en Occidente (350-550 d. C.). Peter Brown se pregunta qué ocurrió con las enormes fortunas de los senadores y aristócratas romanos cuando el Imperio se desmoronó, y cómo la Iglesia cristiana —que había predicado la pobreza y condenado la avaricia— se convirtió en la gran heredera de esa riqueza. A través de las fuentes patrísticas, las inscripciones y los textos legales, el autor muestra cómo los obispos y las comunidades cristianas gestionaron y redistribuyeron los bienes, y cómo la riqueza material se transformó en poder espiritual. Una obra fundamental que entrelaza historia económica, religiosa y social en el momento decisivo de la transición del mundo antiguo al medieval.</p>
+      <ul class="chips"><li>Riqueza</li><li>Caída de Roma</li><li>Cristianismo occidental</li><li>Antigüedad tardía</li><li>Pobreza</li><li>Obispos</li><li>Peter Brown</li></ul>
+    </article>
+
+  </div>
+
+</main>
+
+<footer>
+  <span class="fleuron" aria-hidden="true">❦</span>
+  Repositorio de Libros de Historia · Index bibliográfico
+</footer>
+
+</body>
+</html>
