@@ -8,6 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#061319">
 
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
@@ -200,6 +203,7 @@ h1 {
 .ficha__imagen {
   position: relative;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
   border-bottom: 1px solid var(--prusia);
   background: linear-gradient(140deg, #143845, #081b23);
 }
@@ -216,7 +220,12 @@ h1 {
 .recorte-bajo   { object-position: 50% 75%; }
 .recorte-abajo  { object-position: 50% 85%; }
 
-.ficha__estrella {
+/* La foto se ajusta siempre al marco 16:9, sea apaisada o vertical */
+.ficha__imagen img { position: absolute; inset: 0; }
+
+/* Estrella de las favoritas: basta con la clase .ficha--favorita */
+.ficha--favorita .ficha__imagen::after {
+  content: "★";
   position: absolute;
   top: 10px;
   right: 10px;
@@ -231,6 +240,38 @@ h1 {
   box-shadow: 0 0 0 1px rgba(224,187,106,.55);
   backdrop-filter: blur(3px);
 }
+
+/* Carga de fotos: fundido suave y marcador si falta la imagen */
+.ficha__imagen img { opacity: 0; transition: opacity .45s ease; }
+.ficha__imagen img.cargada { opacity: 1; }
+.ficha__imagen.sin-foto img { display: none; }
+.ficha__imagen.sin-foto::before {
+  content: "Fotografía pendiente";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bruma);
+  opacity: .6;
+}
+
+.ficha__credito {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 1px 7px;
+  font-size: .66rem;
+  color: var(--espuma);
+  text-decoration: none;
+  background: rgba(6,19,25,.6);
+  border-radius: 999px;
+  opacity: .75;
+  transition: opacity .2s;
+}
+.ficha__credito:hover { opacity: 1; text-decoration: underline; }
 
 .ficha__texto {
   display: flex;
@@ -280,6 +321,7 @@ h1 {
   .entradilla, .seccion__desc, .ficha__texto p:not(.ficha__lugar) { color: #333; }
   .ficha { background: #fff; border-color: #bbb; box-shadow: none; break-inside: avoid; content-visibility: visible; }
   .ficha__imagen { display: none; }
+  .ficha__imagen img { opacity: 1; }
   .ficha__lugar { color: #000; background: none; padding-inline: 0; }
 }
 </style>
@@ -311,7 +353,7 @@ h1 {
 <div class="rejilla">
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Kamchatka.jpg" alt="Kamchatka" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Kamchatka.jpg" alt="Kamchatka" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Kamchatka</h3>
     <p class="ficha__lugar">Extremo Oriente, Rusia</p>
@@ -321,7 +363,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Abruzzo.jpg" alt="Los Abruzos" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Abruzzo.jpg" alt="Los Abruzos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Los Abruzos</h3>
     <p class="ficha__lugar">Centro de Italia</p>
@@ -331,7 +373,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Somiedo.jpg" alt="Parque Natural de Somiedo" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Somiedo.jpg" alt="Parque Natural de Somiedo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parque Natural de Somiedo</h3>
     <p class="ficha__lugar">Asturias, España</p>
@@ -341,7 +383,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/LaVallFosca.jpg" alt="La Vall Fosca" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="LaVallFosca.jpg" alt="La Vall Fosca" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La Vall Fosca</h3>
     <p class="ficha__lugar">Pirineo catalán (Lleida)</p>
@@ -351,7 +393,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/IslaSkye.jpg" alt="Isla de Skye" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="IslaSkye.jpg" alt="Isla de Skye" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Isla de Skye</h3>
     <p class="ficha__lugar">Hébridas Interiores, Escocia</p>
@@ -361,7 +403,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Glencoe.jpg" alt="Glencoe" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Glencoe.webp" alt="Glencoe" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Glencoe, valle de las lágrimas</h3>
     <p class="ficha__lugar">Highlands, Escocia</p>
@@ -371,7 +413,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ArgyllHighlands.jpg" alt="Argyll Highlands" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="ArgyllHighlands.jpg" alt="Argyll Highlands" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Argyll Highlands</h3>
     <p class="ficha__lugar">Argyll and Bute, Escocia</p>
@@ -381,7 +423,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Terceira.jpg" alt="Isla Terceira" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Terceira.jpg" alt="Isla Terceira" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Isla Terceira</h3>
     <p class="ficha__lugar">Azores, Portugal</p>
@@ -391,7 +433,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Bozzhyra.jpg" alt="Cañón de Bozzhyra" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Bozzhyra.jpg" alt="Cañón de Bozzhyra" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cañón de Bozzhyra</h3>
     <p class="ficha__lugar">Mangystau, Kazajistán</p>
@@ -401,27 +443,27 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ZojiLa.jpg" alt="Paso de Zoji La" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="ZojiLa.jpg" alt="Paso de Zoji La" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Paso de Zoji La</h3>
-    <p class="ficha__lugar">Valle de Cachemira, India</p>
+    <p class="ficha__lugar">Entre Cachemira y Ladakh, India</p>
     <p>El paso de Zoji La, a más de 3.500 metros, comunica Cachemira con Ladakh a través de una de las carreteras más espectaculares y difíciles del Himalaya. Paredes verticales, glaciares colgantes y una pista de montaña marcan un territorio de alta montaña en estado puro.</p>
     <p>Es un destino para viajeros de aventura que buscan paisajes extremos y la sensación de cruzar una frontera natural entre dos mundos. La zona permanece cerrada por nieve gran parte del año, lo que refuerza su carácter remoto.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Antartida.jpg" alt="La Antártida" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Antartida.jpg" alt="La Antártida" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La Antártida</h3>
     <p class="ficha__lugar">Continente antártico</p>
     <p>La Antártida es el continente más remoto, frío y despoblado del planeta. Paisajes de hielo infinito, glaciares colosales, icebergs flotantes y una fauna salvaje —pingüinos, focas y ballenas— definen un territorio donde la naturaleza manda de forma absoluta.</p>
-    <p>Viajar a la Antártida es una expedición en el sentido más puro. Solo accesible en barco desde el sur de América, ofrece una experiencia de aislamiento total y una belleza primigenia que muy pocos lugares en la Tierra pueden igualar.</p>
+    <p>Viajar a la Antártida es una expedición en el sentido más puro. Accesible sobre todo en barco desde Ushuaia, en el extremo sur de Argentina, ofrece una experiencia de aislamiento total y una belleza primigenia que muy pocos lugares en la Tierra pueden igualar.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Sorvagsvatn.jpg" alt="Lago Sørvágsvatn sobre el océano" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Sorvagsvatn.jpg" alt="Lago Sørvágsvatn sobre el océano" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Lago Sørvágsvatn sobre el océano</h3>
     <p class="ficha__lugar">Islas Feroe, Dinamarca</p>
@@ -431,7 +473,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GunungMulu.jpg" alt="Parque Nacional de Gunung Mulu" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GunungMulu.jpg" alt="Parque Nacional de Gunung Mulu" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parque Nacional de Gunung Mulu</h3>
     <p class="ficha__lugar">Sarawak, Borneo, Malasia</p>
@@ -441,7 +483,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/InisMor.jpg" alt="Inis Mór" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="InisMor.jpg" alt="Inis Mór" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Inis Mór</h3>
     <p class="ficha__lugar">Islas Aran, Irlanda</p>
@@ -451,7 +493,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GrutaAzul.jpg" alt="Gruta Azul" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GrutaAzul.jpg" alt="Gruta Azul" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Gruta Azul</h3>
     <p class="ficha__lugar">Capri, Italia</p>
@@ -461,7 +503,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CanyonForgottenRivers.jpg" alt="Canyon of Forgotten Rivers" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CanyonForgottenRivers.jpg" alt="Canyon of Forgotten Rivers" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Canyon of Forgotten Rivers</h3>
     <p class="ficha__lugar">Asia Central</p>
@@ -471,7 +513,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Karakol.jpg" alt="Karakol" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Karakol.jpg" alt="Karakol" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Karakol</h3>
     <p class="ficha__lugar">Kirguistán</p>
@@ -481,17 +523,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GuoqiIsland.jpg" alt="Isla de Guoqi" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GuoqiIsland.jpg" alt="Isla de Gouqi" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
-    <h3>Isla de Guoqi</h3>
-    <p class="ficha__lugar">Zhejiang, China</p>
-    <p>Guoqi Island es una isla pesquera en la costa de Zhejiang, China, donde el tiempo parece haberse detenido. Sus pueblos de casas de piedra, sus terrazas colgadas sobre el mar y sus calas escondidas conservan un modo de vida tradicional ligado a la pesca.</p>
-    <p>Lejos del turismo masivo, la isla ofrece senderos costeros, acantilados y una atmósfera melancólica. Es un destino para quienes buscan autenticidad y paisajes marítimos poco alterados.</p>
+    <h3>Isla de Gouqi</h3>
+    <p class="ficha__lugar">Archipiélago de Shengsi, Zhejiang, China</p>
+    <p>Gouqi es una isla pesquera del archipiélago de Shengsi, frente a la costa de Zhejiang, donde el tiempo parece haberse detenido. Sus pueblos de casas de piedra, sus terrazas colgadas sobre el mar y sus calas escondidas conservan un modo de vida tradicional ligado a la pesca.</p>
+    <p>Su estampa más célebre es Houtouwan, una aldea de pescadores abandonada que la hiedra ha cubierto por completo. La isla ofrece además senderos costeros, acantilados y una atmósfera melancólica. Es un destino para quienes buscan autenticidad y paisajes marítimos poco alterados.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Zhangjiajie.jpg" alt="Parque Forestal Nacional de Zhangjiajie" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Zhangjiajie.jpg" alt="Parque Forestal Nacional de Zhangjiajie" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parque Forestal Nacional de Zhangjiajie</h3>
     <p class="ficha__lugar">Hunan, China</p>
@@ -501,7 +543,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/TorresDelPaine.jpg" alt="Torres del Paine" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="TorresDelPaine.jpg" alt="Torres del Paine" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Torres del Paine</h3>
     <p class="ficha__lugar">Patagonia, Chile</p>
@@ -511,7 +553,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Lofoten.jpg" alt="Islas Lofoten" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Lofoten.jpg" alt="Islas Lofoten" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Islas Lofoten</h3>
     <p class="ficha__lugar">Nordland, Noruega</p>
@@ -521,7 +563,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Zion.jpg" alt="Parque Nacional Zion" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Zion.jpg" alt="Parque Nacional Zion" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parque Nacional Zion</h3>
     <p class="ficha__lugar">Utah, Estados Unidos</p>
@@ -531,7 +573,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MilfordSound.jpg" alt="Milford Sound" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="MilfordSound.jpg" alt="Milford Sound" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Milford Sound</h3>
     <p class="ficha__lugar">Fiordland, Nueva Zelanda</p>
@@ -541,7 +583,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Wengen.jpg" alt="Wengen" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Wengen.jpg" alt="Wengen" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Wengen</h3>
     <p class="ficha__lugar">Berner Oberland, Suiza</p>
@@ -551,7 +593,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GranCanon.jpg" alt="El Gran Cañón" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="GranCanon.jpg" alt="El Gran Cañón" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>El Gran Cañón</h3>
     <p class="ficha__lugar">Arizona, Estados Unidos</p>
@@ -561,7 +603,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CradleMountain.jpg" alt="Cradle Mountain" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CradleMountain.jpg" alt="Cradle Mountain" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cradle Mountain</h3>
     <p class="ficha__lugar">Parque Nacional Cradle Mountain-Lake St Clair, Tasmania, Australia</p>
@@ -571,7 +613,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Banff.jpg" alt="Banff" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Banff.jpg" alt="Banff" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Banff</h3>
     <p class="ficha__lugar">Alberta, Canadá</p>
@@ -581,7 +623,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/FairyGlen.jpg" alt="Fairy Glen" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="FairyGlen.jpg" alt="Fairy Glen" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Fairy Glen</h3>
     <p class="ficha__lugar">Uig, Isla de Skye, Escocia</p>
@@ -591,7 +633,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/WistmansWood.jpg" alt="Wistman's Wood" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="WistmansWood.jpg" alt="Wistman's Wood" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Wistman's Wood</h3>
     <p class="ficha__lugar">Dartmoor, Devon, Inglaterra</p>
@@ -601,7 +643,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MontTremblant.jpg" alt="Mont-Tremblant" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MontTremblant.jpg" alt="Mont-Tremblant" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Mont-Tremblant</h3>
     <p class="ficha__lugar">Quebec, Canadá</p>
@@ -611,17 +653,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Ladakh.jpg" alt="Ladakh" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Ladakh.jpg" alt="Ladakh" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ladakh</h3>
-    <p class="ficha__lugar">Jammu y Cachemira, India</p>
+    <p class="ficha__lugar">Territorio de Ladakh, India</p>
     <p>Ladakh, al norte de la India, es un desierto de alta montaña rodeado por el Himalaya y el Karakórum. Sus valles áridos, lagos de un azul intenso como Pangong o Tso Moriri, y puertos de montaña como Khardung La crean un paisaje de una belleza austera y sobrecogedora.</p>
     <p>La región es un reducto de cultura budista tibetana, con monasterios encaramados en acantilados, banderas de oración y festivales tradicionales. Es un destino de aventura, espiritualidad y silencio, ideal para quienes buscan la India más remota y mística.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Torridon.jpg" alt="Región de Torridon" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Torridon.jpg" alt="Región de Torridon" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Región de Torridon</h3>
     <p class="ficha__lugar">Costa noroeste, Highlands, Escocia</p>
@@ -631,7 +673,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/XianggongMountain.jpg" alt="Monte Xianggong" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="XianggongMountain.jpg" alt="Monte Xianggong" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monte Xianggong</h3>
     <p class="ficha__lugar">Yangshuo, Guangxi, China</p>
@@ -641,7 +683,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SonDoong.jpg" alt="Gruta de Sơn Đoòng" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="SonDoong.jpg" alt="Gruta de Sơn Đoòng" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Gruta de Sơn Đoòng</h3>
     <p class="ficha__lugar">Parque Nacional Phong Nha-Kẻ Bàng, Vietnam</p>
@@ -651,7 +693,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/LaponiaFinlandesa.jpg" alt="Laponia finlandesa" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="LaponiaFinlandesa.jpg" alt="Laponia finlandesa" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Laponia finlandesa</h3>
     <p class="ficha__lugar">Norte de Finlandia</p>
@@ -661,17 +703,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/JinkouCanyon.jpg" alt="Gran Cañón de Jinkou" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="JinkouCanyon.jpg" alt="Gran Cañón de Jinkou" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Gran Cañón de Jinkou</h3>
     <p class="ficha__lugar">Sichuan, China</p>
-    <p>El Gran Cañón de Jinkou, en el suroeste de Sichuan, es una profunda garganta tallada por el río Jinkou entre montañas escarpadas y bosques subtropicales. Sus paredes verticales, cascadas y senderos colgantes forman un paisaje espectacular y poco conocido fuera de China.</p>
+    <p>El Gran Cañón de Jinkou, en el distrito de Jinkouhe (Leshan, Sichuan), es una profunda garganta tallada por el río Dadu entre montañas escarpadas y bosques subtropicales. Sus paredes verticales, cascadas y senderos colgantes forman un paisaje espectacular y poco conocido fuera de China.</p>
     <p>Es un destino para el senderismo y la exploración geológica, con miradores que se asoman a abismos de cientos de metros. La combinación de ríos, niebla y vegetación exuberante lo convierte en una alternativa remota a los cañones más turísticos de Asia.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/VintgarGorge.jpg" alt="Garganta de Vintgar" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="VintgarGorge.jpg" alt="Garganta de Vintgar" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Garganta de Vintgar</h3>
     <p class="ficha__lugar">Bled, Eslovenia</p>
@@ -681,17 +723,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BosqueBambuYibin.jpg" alt="Bosque de bambú de Yibin" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BosqueBambuYibin.jpg" alt="Bosque de bambú de Yibin" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bosque de bambú de Yibin</h3>
     <p class="ficha__lugar">Sichuan, China</p>
-    <p>El bosque de bambú de Yibin, también conocido como Bosque de Bambú del Mar del Sur, es uno de los paisajes verdes más impresionantes de China. Cubre colinas y montañas con millones de tallos de bambú, creando túneles vegetales, senderos sombreados y una atmósfera de calma infinita.</p>
+    <p>El bosque de bambú de Yibin, conocido en China como Shunan Zhuhai, el «mar de bambú del sur de Sichuan», es uno de los paisajes verdes más impresionantes de China. Cubre colinas y montañas con millones de tallos de bambú, creando túneles vegetales, senderos sombreados y una atmósfera de calma infinita.</p>
     <p>Es un destino ideal para pasear entre el susurro del bambú, descubrir cascadas, lagos y pueblos locales. La luz filtrada entre las cañas y el aire fresco hacen de este bosque un refugio natural único en la provincia de Sichuan.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Yangshuo.jpg" alt="Yangshuo" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Yangshuo.jpg" alt="Yangshuo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Yangshuo</h3>
     <p class="ficha__lugar">Guangxi, China</p>
@@ -701,7 +743,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Rosenlaui.jpg" alt="Rosenlaui" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Rosenlaui.jpg" alt="Rosenlaui" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Rosenlaui</h3>
     <p class="ficha__lugar">Berner Oberland, Suiza</p>
@@ -711,7 +753,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BoraBora.jpg" alt="Bora Bora" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BoraBora.jpg" alt="Bora Bora" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bora Bora</h3>
     <p class="ficha__lugar">Islas de la Sociedad, Polinesia Francesa</p>
@@ -721,7 +763,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Moorea.jpg" alt="Moorea" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Moorea.jpg" alt="Moorea" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Moorea</h3>
     <p class="ficha__lugar">Islas de la Sociedad, Polinesia Francesa</p>
@@ -731,7 +773,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Galapagos.jpg" alt="Islas Galápagos" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Galapagos.jpg" alt="Islas Galápagos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Islas Galápagos</h3>
     <p class="ficha__lugar">Océano Pacífico, Ecuador</p>
@@ -741,7 +783,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Antiparos.jpg" alt="Antiparos" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Antiparos.jpg" alt="Antiparos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Antiparos</h3>
     <p class="ficha__lugar">Cícladas, Grecia</p>
@@ -751,7 +793,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Gorbeia.jpg" alt="Bosques de Gorbeia" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Gorbeia.jpg" alt="Bosques de Gorbeia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bosques de Gorbeia</h3>
     <p class="ficha__lugar">Parque Natural de Gorbeia, País Vasco, España</p>
@@ -761,7 +803,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RioSucuri.jpg" alt="Río Sucuri" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="RioSucuri.jpg" alt="Río Sucuri" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Río Sucuri</h3>
     <p class="ficha__lugar">Bonito, Mato Grosso do Sul, Brasil</p>
@@ -771,7 +813,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Redwood.jpg" alt="Parque Nacional Redwood" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Redwood.jpg" alt="Parque Nacional Redwood" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parque Nacional Redwood</h3>
     <p class="ficha__lugar">California, Estados Unidos</p>
@@ -781,7 +823,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SalarUyuni.jpg" alt="Salar de Uyuni" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="SalarUyuni.jpg" alt="Salar de Uyuni" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Salar de Uyuni</h3>
     <p class="ficha__lugar">Potosí, Bolivia</p>
@@ -791,12 +833,32 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MilfordSound.jpg" alt="Milford Sound" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ValleDelJerte.jpg" alt="Valle del Jerte en flor" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
-    <h3>Milford Sound</h3>
-    <p class="ficha__lugar">Fiordland, Nueva Zelanda</p>
-    <p>Milford Sound es un fiordo espectacular en la costa suroeste de la Isla Sur de Nueva Zelanda. Paredes de granito cubiertas de selva tropical caen directamente sobre aguas oscuras, mientras cascadas como la Stirling o la Bowen se precipitan desde cientos de metros.</p>
-    <p>Es uno de los paisajes más emblemáticos del país, accesible por carretera o en crucero. La navegación entre delfines, focas y lluvia constante crea una atmósfera mística, con picos como Mitre Peak reflejados en el agua.</p>
+    <h3>Valle del Jerte</h3>
+    <p class="ficha__lugar">Cáceres, Extremadura, España</p>
+    <p>El valle del Jerte, en el norte de Cáceres, es un estrecho corredor entre la sierra de Tormantos y los montes de Traslasierra, escalonado en bancales de cerezos. A finales de marzo o principios de abril, más de un millón y medio de árboles florecen casi a la vez y blanquean las laderas, en un espectáculo que se celebra con la Fiesta del Cerezo en Flor.</p>
+    <p>El resto del año, el valle ofrece la Reserva Natural de la Garganta de los Infiernos, con pozas de granito pulido como Los Pilones, castañares, cascadas y pueblos de arquitectura serrana. En verano llega la recogida de la picota, la cereza sin rabo con denominación de origen que da fama a la comarca.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="Hoh.jpg" alt="Bosque lluvioso de Hoh" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Bosque lluvioso de Hoh</h3>
+    <p class="ficha__lugar">Parque Nacional Olympic, Washington, Estados Unidos</p>
+    <p>El Hoh Rain Forest, en la vertiente occidental de la península Olímpica, es uno de los mayores bosques templados lluviosos de Estados Unidos. Con más de tres metros y medio de lluvia al año, las píceas de Sitka, las tsugas y los arces de hoja grande se cubren de musgos y helechos hasta formar un mundo verde, húmedo y silencioso.</p>
+    <p>Senderos como el Hall of Mosses o el Spruce Nature Trail pasan junto a troncos caídos que sirven de nodriza a nuevos árboles, mientras los alces de Roosevelt pastan en el valle del río Hoh. El ecólogo acústico Gordon Hempton marcó aquí «One Square Inch of Silence», un punto simbólico considerado de los más silenciosos del país.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="MorningGloryClouds.avif" alt="Nubes Morning Glory" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Nubes Morning Glory</h3>
+    <p class="ficha__lugar">Golfo de Carpentaria, Queensland, Australia</p>
+    <p>La Morning Glory es una nube en rollo que aparece sobre el golfo de Carpentaria, en el norte de Australia, sobre todo entre septiembre y noviembre. Al amanecer, uno o varios cilindros de nube, de hasta mil kilómetros de longitud, avanzan desde el mar sobre la llanura a unos cincuenta o sesenta kilómetros por hora.</p>
+    <p>Su formación, ligada al choque de las brisas marinas de las dos costas de la península del Cabo York, todavía se estudia. El pequeño pueblo de Burketown se ha convertido en lugar de peregrinación para pilotos de planeador, que «surfean» la onda de la nube en uno de los fenómenos meteorológicos más extraños del planeta.</p>
   </div>
 </article>
 
@@ -813,7 +875,7 @@ h1 {
 <div class="rejilla">
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Butan.jpg" alt="Bután" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Butan.jpg" alt="Bután" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bután</h3>
     <p class="ficha__lugar">Asia (Himalaya)</p>
@@ -823,17 +885,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Svaneti.jpg" alt="Svaneti" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Svaneti.jpg" alt="Svaneti" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Svaneti</h3>
     <p class="ficha__lugar">Cáucaso, Georgia</p>
-    <p>En el Gran Cáucaso georgiano, Svaneti despliega un paisaje de cumbres superiores a los 5.000 metros y aldeas fortificadas con torres medievales de piedra. Estas torres, Patrimonio de la Humanidad, fueron refugio de clanes y avalanchas.</p>
+    <p>En el Gran Cáucaso georgiano, Svaneti despliega un paisaje de cumbres superiores a los 5.000 metros y aldeas fortificadas con torres medievales de piedra. Estas torres, Patrimonio de la Humanidad, protegían a los clanes de invasores, venganzas de sangre y avalanchas.</p>
     <p>El aislamiento secular preservó una lengua y rituales que mezclan cristianismo y paganismo. Visitar Svaneti es un viaje a la Edad Media viva, con una hospitalidad ruda y una montaña que impone respeto.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/IslaShikoku.jpg" alt="Isla de Shikoku" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="IslaShikoku.jpg" alt="Isla de Shikoku" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Isla de Shikoku</h3>
     <p class="ficha__lugar">Japón</p>
@@ -843,7 +905,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Toraja.jpg" alt="Tana Toraja" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Toraja.jpg" alt="Tana Toraja" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Tana Toraja</h3>
     <p class="ficha__lugar">Sulawesi, Indonesia</p>
@@ -853,7 +915,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Mustang.jpg" alt="Reino de Mustang" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Mustang.jpg" alt="Reino de Mustang" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Reino de Mustang</h3>
     <p class="ficha__lugar">Himalaya, Nepal</p>
@@ -863,7 +925,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Quebrada.jpg" alt="Quebrada de Humahuaca" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Quebrada.jpg" alt="Quebrada de Humahuaca" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Quebrada de Humahuaca</h3>
     <p class="ficha__lugar">Jujuy, Argentina</p>
@@ -873,7 +935,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/HighlandGamesBraemar.jpg" alt="Highland Games de Braemar" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="HighlandGamesBraemar.jpg" alt="Highland Games de Braemar" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Highland Games de Braemar</h3>
     <p class="ficha__lugar">Braemar, Escocia</p>
@@ -883,7 +945,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Ohrid.jpg" alt="Ohrid" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Ohrid.jpg" alt="Ohrid" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ohrid</h3>
     <p class="ficha__lugar">Lago Ohrid, Macedonia del Norte</p>
@@ -893,17 +955,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/DerryHalloween.jpg" alt="Derry en Halloween" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="DerryHalloween.jpg" alt="Derry en Halloween" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Derry en Halloween</h3>
     <p class="ficha__lugar">Derry, Irlanda del Norte</p>
-    <p>Derry celebra cada año el mayor festival de Halloween del mundo. Las murallas del siglo XVII, los desfiles, las luces y los disfraces transforman la ciudad en un escenario de raíces celtas y contemporáneas.</p>
+    <p>Derry celebra cada año el que presume de ser el mayor festival de Halloween de Europa. Las murallas del siglo XVII, los desfiles, las luces y los disfraces transforman la ciudad en un escenario de raíces celtas y contemporáneas.</p>
     <p>El vínculo con la antigua festividad de Samhain da profundidad al evento. Es una experiencia que combina historia, comunidad y cultura popular en Irlanda del Norte.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/FiestasFuegoPirineos.jpg" alt="Fiestas del fuego del solsticio de verano en los Pirineos" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="FiestasFuegoPirineos.jpg" alt="Fiestas del fuego del solsticio de verano en los Pirineos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Fiestas del fuego del solsticio de verano en los Pirineos</h3>
     <p class="ficha__lugar">Pirineos, España/Francia/Andorra</p>
@@ -913,7 +975,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CarnavalesCadiz.jpg" alt="Carnavales de Cádiz" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CarnavalesCadiz.jpg" alt="Carnavales de Cádiz" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Carnavales de Cádiz</h3>
     <p class="ficha__lugar">Cádiz, España</p>
@@ -923,7 +985,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Toscana.jpg" alt="Toscana" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Toscana.jpg" alt="Toscana" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Toscana</h3>
     <p class="ficha__lugar">Italia central</p>
@@ -933,7 +995,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ChisakuIn.jpg" alt="Jardín del templo Chishaku-in" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ChisakuIn.jpg" alt="Jardín del templo Chishaku-in" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Jardín del templo Chishaku-in</h3>
     <p class="ficha__lugar">Kioto, Japón</p>
@@ -943,7 +1005,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BatuCaves.jpg" alt="Cuevas de Batu" class="recorte-arriba" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BatuCaves.jpg" style="object-position: 50% 5%" alt="Cuevas de Batu" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cuevas de Batu</h3>
     <p class="ficha__lugar">Kuala Lumpur, Malasia</p>
@@ -953,7 +1015,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/HaishangqiaoVillage.jpg" alt="Aldea de Haishangqiao" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="HaishangqiaoVillage.jpg" alt="Aldea de Haishangqiao" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Aldea de Haishangqiao</h3>
     <p class="ficha__lugar">China</p>
@@ -963,17 +1025,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Uthirakosamangai.jpg" alt="Templo Uthirakosamangai" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Uthirakosamangai.jpg" alt="Templo Uthirakosamangai" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Templo Uthirakosamangai</h3>
     <p class="ficha__lugar">Ramanathapuram, Tamil Nadu, India</p>
-    <p>El templo de Uthirakosamangai es un antiguo santuario hindú dedicado a Shiva, considerado uno de los más viejos del sur de la India. Su mayor tesoro es un lingam de esmeralda que, según la tradición, no puede tocarse y permanece cubierto la mayor parte del año.</p>
+    <p>El templo de Uthirakosamangai es un antiguo santuario hindú dedicado a Shiva, considerado uno de los más viejos del sur de la India. Su mayor tesoro es una imagen de Nataraja tallada en esmeralda, que permanece cubierta de pasta de sándalo todo el año y solo se descubre durante la festividad de Arudra Darshan.</p>
     <p>El recinto conserva una arquitectura dravídica sobria, grandes mandapas y un ambiente de intensa devoción. Es un lugar de peregrinación poco visitado por el turismo, ideal para quienes buscan espiritualidad viva y tradición tamil auténtica.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MasjidAlHaram.jpg" alt="Gran Mezquita de La Meca" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="MasjidAlHaram.jpg" alt="Gran Mezquita de La Meca" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Gran Mezquita de La Meca</h3>
     <p class="ficha__lugar">La Meca, Arabia Saudita</p>
@@ -983,7 +1045,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Vermont.jpg" alt="Vermont" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Vermont.jpg" alt="Vermont" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Vermont</h3>
     <p class="ficha__lugar">Nueva Inglaterra, Estados Unidos</p>
@@ -993,7 +1055,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RioDeJaneiro.jpg" alt="Río de Janeiro" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="RioDeJaneiro.jpg" alt="Río de Janeiro" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Río de Janeiro</h3>
     <p class="ficha__lugar">Estado de Río de Janeiro, Brasil</p>
@@ -1003,7 +1065,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MonasteriosCenobiticosItalia.jpg" alt="Monasterios cenobíticos en Italia" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MonasteriosCenobiticosItalia.jpg" alt="Monasterios cenobíticos en Italia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monasterios cenobíticos en Italia</h3>
     <p class="ficha__lugar">Italia</p>
@@ -1013,7 +1075,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Ruta66.jpg" alt="Ruta 66 en Oklahoma" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Route66.webp" alt="Ruta 66 en Oklahoma" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ruta 66</h3>
     <p class="ficha__lugar">Oklahoma, Estados Unidos</p>
@@ -1023,7 +1085,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Yamagata.jpg" alt="Prefectura de Yamagata" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Yamagata.jpg" alt="Prefectura de Yamagata" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Prefectura de Yamagata</h3>
     <p class="ficha__lugar">Región de Tohoku, Japón</p>
@@ -1033,7 +1095,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Manila.jpg" alt="Manila" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Manila.jpg" alt="Manila" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Manila</h3>
     <p class="ficha__lugar">Metro Manila, Filipinas</p>
@@ -1043,17 +1105,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MuCangChai.jpg" alt="Arrozales en terrazas de Mù Cang Chải" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MuCangChai.jpg" alt="Arrozales en terrazas de Mù Cang Chải" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Arrozales en terrazas de Mù Cang Chải</h3>
-    <p class="ficha__lugar">Provincia de Yên Bái, Vietnam</p>
+    <p class="ficha__lugar">Provincia de Lào Cai (antes Yên Bái), Vietnam</p>
     <p>Mù Cang Chải, en el noroeste de Vietnam, es famoso por sus impresionantes terrazas de arroz que ascienden por las laderas como escaleras hacia el cielo. Esculpidas durante siglos por las minorías hmong y thai, crean un paisaje cambiante: espejo de agua en primavera, verde intenso en verano, dorado en cosecha.</p>
     <p>Es un destino para recorrer carreteras de montaña, hacer senderismo entre aldeas y conocer la vida agrícola tradicional. Los miradores de La Pán Tẩn o Chế Cu Nha ofrecen vistas espectaculares, especialmente al amanecer o al atardecer.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Panadura.jpg" alt="Panadura" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Panadura.jpg" alt="Panadura" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Panadura</h3>
     <p class="ficha__lugar">Provincia Occidental, Sri Lanka</p>
@@ -1063,7 +1125,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/WatPhraKaeo.jpg" alt="Wat Phra Kaeo" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="WatPhraKaeo.jpg" alt="Wat Phra Kaeo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Wat Phra Kaeo</h3>
     <p class="ficha__lugar">Bangkok, Tailandia</p>
@@ -1073,7 +1135,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MeenakshiTemple.jpg" alt="Templo Meenakshi Sundareswarar" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MeenakshiTemple.jpg" alt="Templo Meenakshi Sundareswarar" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Templo Meenakshi Sundareswarar</h3>
     <p class="ficha__lugar">Madurai, Tamil Nadu, India</p>
@@ -1083,7 +1145,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Sakaiminato.jpg" alt="Sakaiminato" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Sakaiminato.jpg" alt="Sakaiminato" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Sakaiminato</h3>
     <p class="ficha__lugar">Prefectura de Tottori, Japón</p>
@@ -1093,7 +1155,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MontanaLaojun.jpg" alt="Montaña Laojun" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MontanaLaojun.jpg" alt="Montaña Laojun" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Montaña Laojun</h3>
     <p class="ficha__lugar">Luoyang, Henan, China</p>
@@ -1103,7 +1165,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SedaSichuan.jpg" alt="Seda (Larung Gar)" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="SedaSichuan.jpg" alt="Seda (Larung Gar)" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Seda (Larung Gar)</h3>
     <p class="ficha__lugar">Prefectura de Garzê, Sichuan, China</p>
@@ -1113,7 +1175,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BaihabaVillage.jpg" alt="Aldea de Baihaba" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BaihabaVillage.jpg" alt="Aldea de Baihaba" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Aldea de Baihaba</h3>
     <p class="ficha__lugar">Altái, Xinjiang, China</p>
@@ -1123,7 +1185,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Gesar.jpg" alt="La tradición épica del Gesar" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Gesar.jpg" alt="La tradición épica del Gesar" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La tradición épica del Gesar</h3>
     <p class="ficha__lugar">Meseta tibetana, China</p>
@@ -1133,7 +1195,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BibliotecaChesterBeatty.jpg" alt="Biblioteca Chester Beatty en Dublín" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BibliotecaChesterBeatty.jpg" alt="Biblioteca Chester Beatty en Dublín" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Biblioteca Chester Beatty</h3>
     <p class="ficha__lugar">Dublín, Irlanda</p>
@@ -1143,7 +1205,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/KirguistanNomada.jpg" alt="Kirguistán nómada" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="KirguistanNomada.jpg" alt="Kirguistán nómada" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Kirguistán nómada</h3>
     <p class="ficha__lugar">Kirguistán, Asia Central</p>
@@ -1153,7 +1215,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Bretana.jpg" alt="Bretaña" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Bretana.jpg" alt="Bretaña" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bretaña</h3>
     <p class="ficha__lugar">Noroeste de Francia</p>
@@ -1163,12 +1225,32 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Kioto.jpg" alt="Kioto" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Kioto.jpg" alt="Kioto" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Kioto</h3>
     <p class="ficha__lugar">Kansai, Japón</p>
     <p>Kioto es la capital espiritual de Japón y guarda algunos de los paisajes más icónicos del país. El Santuario Fushimi Inari despliega miles de puertas torii rojas que serpentean por la montaña, creando túneles infinitos cargados de simbolismo y devoción. A pocos kilómetros, el Bosque de Bambú de Arashiyama envuelve al visitante en un murmullo verde y una luz filtrada que parece detener el tiempo.</p>
     <p>La combinación de ambos lugares transporta a una atmósfera mística difícil de igualar. El truco que repiten los viajeros más experimentados es madrugar, llegar a las seis de la mañana y recorrer los senderos en absoluta soledad, antes de que lleguen las multitudes y cuando la niebla aún se enreda entre los torii y las cañas de bambú.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="WorldNomadGames.jpg" alt="Juegos Mundiales Nómadas" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>World Nomad Games</h3>
+    <p class="ficha__lugar">Asia Central (Kirguistán, Kazajistán y otros países anfitriones)</p>
+    <p>Los Juegos Mundiales Nómadas son una celebración espectacular de las culturas ecuestres y nómadas de Asia Central y otras regiones. Reúnen a deportistas y artistas en competiciones como el kok-boru, la caza con águilas, tiro con arco a caballo, lucha libre y carreras de caballos, junto a exposiciones de yurtas, música y artesanía.</p>
+    <p>Nacidos en Kirguistán en 2014 para preservar y difundir el patrimonio nómada, los juegos se celebran cada dos años y congregan a delegaciones de decenas de países. Es una experiencia única que combina deporte, identidad cultural y memoria ancestral en un entorno de estepas y montañas.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="Jena.jpg" alt="Jena" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Jena</h3>
+    <p class="ficha__lugar">Turingia, Alemania</p>
+    <p>Jena, ciudad universitaria a orillas del Saale, fue a finales del siglo XVIII uno de los focos intelectuales de Europa. En su universidad enseñaron Schiller, Fichte, Schelling y Hegel, y hacia 1798 los hermanos Schlegel, Caroline Schlegel, Novalis y Tieck dieron forma aquí al primer romanticismo alemán, con Goethe muy presente desde la vecina Weimar.</p>
+    <p>La Romantikerhaus, antigua casa de Fichte, recuerda hoy aquel círculo. El legado científico de Carl Zeiss, Ernst Abbe y Otto Schott, fundadores de la óptica moderna, sigue vivo en sus museos y en el planetario Zeiss, el más antiguo del mundo en funcionamiento. Es una ciudad pequeña para pisar los lugares donde se pensó buena parte de la modernidad.</p>
   </div>
 </article>
 
@@ -1185,7 +1267,7 @@ h1 {
 <div class="rejilla">
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CasteloBranco.jpg" alt="Jardín del Palacio Episcopal de Castelo Branco" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="CasteloBranco.jpg" alt="Jardín del Palacio Episcopal de Castelo Branco" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castelo Branco: el jardín del obispo</h3>
     <p class="ficha__lugar">Interior de Portugal</p>
@@ -1195,17 +1277,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Wells.jpg" alt="Wells" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Wells.jpg" alt="Wells" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Wells</h3>
     <p class="ficha__lugar">Somerset, Inglaterra</p>
-    <p>Wells es la ciudad más pequeña de Inglaterra y conserva un conjunto medieval excepcional: la catedral gótica, el palacio episcopal y Vicars' Close, la calle residencial completa más antigua de Europa.</p>
+    <p>Wells es, tras la City de Londres, la ciudad más pequeña de Inglaterra y conserva un conjunto medieval excepcional: la catedral gótica, el palacio episcopal y Vicars' Close, la calle residencial completa más antigua de Europa.</p>
     <p>Sin estación de tren ni semáforos, Wells ofrece una pausa fuera del tiempo. Sus piedras doradas y su ambiente tranquilo invitan a pasear como en el siglo XV.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RibeiraSacra.jpg" alt="La Ribeira Sacra" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="RibeiraSacra.jpg" alt="La Ribeira Sacra" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La Ribeira Sacra</h3>
     <p class="ficha__lugar">Ourense y Lugo, España</p>
@@ -1215,7 +1297,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/PlazaImam.jpg" alt="Plaza del Imán y Mezquita del Shah" class="recorte-arriba" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="PlazaImam.jpg" alt="Plaza del Imán y Mezquita del Shah" class="recorte-arriba" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Plaza del Imán y Mezquita del Shah</h3>
     <p class="ficha__lugar">Isfahán, Irán</p>
@@ -1225,7 +1307,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/PuentesIsfahan.jpg" alt="Si-o-se Pol y Puente Khaju" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="PuentesIsfahan.jpg" alt="Si-o-se Pol y Puente Khaju" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Si-o-se Pol y Puente Khaju</h3>
     <p class="ficha__lugar">Isfahán, Irán</p>
@@ -1235,17 +1317,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Vardzia.jpg" alt="Ciudad cueva de Vardzia" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Vardzia.jpg" alt="Ciudad cueva de Vardzia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La ciudad cueva de Vardzia</h3>
     <p class="ficha__lugar">Samtskhe-Javakheti, Georgia</p>
     <p>Vardzia es una ciudad-monasterio excavada en la roca de un acantilado del sur de Georgia, construida en el siglo XII bajo el reinado de la reina Tamar. Originalmente contaba con miles de estancias, iglesias, túneles y sistemas de riego, extendiéndose por trece pisos.</p>
-    <p>El lugar fue un refugio espiritual y defensivo frente a las invasiones mongolas. Recorrer sus pasadizos, celdas y capillas excavadas es adentrarse en una de las obras rupestres más ambiciosas de la cristiandad oriental.</p>
+    <p>El lugar fue un refugio espiritual y defensivo frente a las incursiones de los turcos selyúcidas, hasta que un terremoto en 1283 derrumbó buena parte del acantilado. Recorrer sus pasadizos, celdas y capillas excavadas es adentrarse en una de las obras rupestres más ambiciosas de la cristiandad oriental.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CastillosAberdeenshire.jpg" alt="Castillos de Aberdeenshire" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="CastillosAberdeenshire.jpg" alt="Castillos de Aberdeenshire" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castillos de Aberdeenshire</h3>
     <p class="ficha__lugar">Aberdeenshire, Escocia</p>
@@ -1255,17 +1337,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Persepolis.jpg" alt="Persépolis" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Persepolis.jpg" alt="Persépolis" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Persépolis</h3>
     <p class="ficha__lugar">Fars, Irán</p>
-    <p>Persépolis, la capital ceremonial del Imperio aqueménida, es uno de los yacimientos arqueológicos más importantes del mundo. Sus palacios, relieves y escalinatas monumentales, construidos por Darío I y Jerjes, muestran el esplendor de Persia en el siglo V a.C.</p>
+    <p>Persépolis, la capital ceremonial del Imperio aqueménida, es uno de los yacimientos arqueológicos más importantes del mundo. Sus palacios, relieves y escalinatas monumentales, construidos por Darío I y Jerjes, muestran el esplendor de Persia entre los siglos VI y V a. C.</p>
     <p>La famosa Puerta de todas las Naciones y los relieves de la Apadana representan delegaciones de todo el imperio. Recorrer sus ruinas al atardecer permite imaginar la grandeza de una civilización que marcó la historia.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/OrheiulVechi.jpg" alt="Orheiul Vechi" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="OrheiulVechi.jpg" alt="Orheiul Vechi" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Orheiul Vechi</h3>
     <p class="ficha__lugar">Orhei, Moldavia</p>
@@ -1275,27 +1357,27 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Tighina.jpg" alt="Fortaleza de Tighina" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Tighina.jpg" alt="Fortaleza de Tighina" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Fortaleza de Tighina</h3>
-    <p class="ficha__lugar">Bender, Moldavia</p>
+    <p class="ficha__lugar">Bender, Transnistria (Moldavia)</p>
     <p>La fortaleza de Tighina, a orillas del Dniéster, es una de las construcciones defensivas más imponentes de Europa oriental. Con orígenes medievales y sucesivas reformas otomanas y rusas, conserva murallas, torres y un foso que hablan de siglos de disputas fronterizas.</p>
     <p>Hoy es un lugar de memoria y arquitectura militar, donde se cruzan la historia moldava, otomana y soviética. Recorrer sus baluartes permite entender la importancia estratégica del río y la compleja identidad de la región.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Soroca.jpg" alt="Soroca" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Soroca.jpg" alt="Soroca" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Soroca</h3>
     <p class="ficha__lugar">Ribera del Dniéster, Moldavia</p>
-    <p>Soroca es una pequeña ciudad moldava con una impresionante fortaleza medieval de planta circular, construida por Esteban el Grande en el siglo XV. Sus torres y murallas, perfectamente conservadas, dominan el río Dniéster y recuerdan la defensa de la frontera oriental de Moldavia.</p>
+    <p>Soroca es una pequeña ciudad moldava con una impresionante fortaleza medieval de planta circular, fundada por Esteban el Grande a finales del siglo XV y reconstruida en piedra a mediados del XVI. Sus torres y murallas, perfectamente conservadas, dominan el río Dniéster y recuerdan la defensa de la frontera oriental de Moldavia.</p>
     <p>Además de la fortaleza, Soroca es conocida por la llamada «colina de los gitanos», un barrio de mansiones extravagantes construidas por comunidades romaníes. Este contraste entre lo medieval y lo contemporáneo convierte a Soroca en un destino sorprendente.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MoldovaWineCellars.jpg" alt="Bodegas subterráneas de Moldavia" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="MoldovaWineCellars.jpg" alt="Bodegas subterráneas de Moldavia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bodegas subterráneas de Moldavia</h3>
     <p class="ficha__lugar">Cricova y Mileștii Mici, Moldavia</p>
@@ -1305,7 +1387,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Sintra.jpg" alt="Sintra" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Sintra.jpg" alt="Sintra" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Sintra</h3>
     <p class="ficha__lugar">Lisboa, Portugal</p>
@@ -1315,17 +1397,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/LedniceValtice.jpg" alt="Lednice–Valtice" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="LedniceValtice.jpg" alt="Lednice–Valtice" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Lednice–Valtice</h3>
     <p class="ficha__lugar">Moravia del Sur, Chequia</p>
-    <p>El paisaje cultural de Lednice–Valtice, declarado Patrimonio de la Humanidad, es una obra maestra del Romanticismo centroeuropeo. Entre los castillos neogóticos de Lednice y Valtice se extiende un jardín inglés salpicado de pabellones, lagos y columnatas.</p>
+    <p>El paisaje cultural de Lednice–Valtice, declarado Patrimonio de la Humanidad, es una obra maestra del Romanticismo centroeuropeo. Entre el castillo neogótico de Lednice y el palacio barroco de Valtice se extiende un jardín inglés salpicado de pabellones, lagos y columnatas.</p>
     <p>Fue modelado por la familia Liechtenstein durante siglos como un gran escenario de placer y poder. Recorrerlo a pie o en bicicleta permite disfrutar de una naturaleza domesticada y una arquitectura fantástica única en Europa.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Ronda.jpg" alt="Ronda" class="recorte-alto" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Ronda.jpg" alt="Ronda" class="recorte-alto" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ronda</h3>
     <p class="ficha__lugar">Málaga, España</p>
@@ -1335,7 +1417,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Praga.jpg" alt="Praga" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Praga.jpg" alt="Praga" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Praga</h3>
     <p class="ficha__lugar">Bohemia, Chequia</p>
@@ -1345,7 +1427,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SantuarioVirgenEsperanza.jpg" alt="Santuario de la Virgen de la Esperanza" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="SantuarioVirgenEsperanza.jpg" alt="Santuario de la Virgen de la Esperanza" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Santuario de la Virgen de la Esperanza</h3>
     <p class="ficha__lugar">Calasparra, Región de Murcia, España</p>
@@ -1355,7 +1437,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/StMichaelsMount.jpg" alt="St Michael's Mount" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="StMichaelsMount.jpg" alt="St Michael's Mount" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>St Michael's Mount</h3>
     <p class="ficha__lugar">Marazion, Cornualles, Inglaterra</p>
@@ -1365,7 +1447,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/PatioNeoarabeElPaso.jpg" alt="Patio neoárabe de la Finca El Paso" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="PatioNeoarabeElPaso.jpg" alt="Patio neoárabe de la Finca El Paso" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Patio neoárabe de la Finca El Paso</h3>
     <p class="ficha__lugar">Caudete, Albacete, España</p>
@@ -1375,17 +1457,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BibliotecaEscuelasPias.jpg" alt="Biblioteca de las Escuelas Pías" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BibliotecaEscuelasPias.jpg" alt="Biblioteca de las Escuelas Pías" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Biblioteca de las Escuelas Pías</h3>
-    <p class="ficha__lugar">Madrid, España</p>
-    <p>La Biblioteca de las Escuelas Pías, situada en el antiguo convento de San Fernando, es un espacio cargado de historia y memoria. Su sala de lectura conserva una atmósfera solemne, con estanterías de madera, techos altos y una luz que invita al estudio y la contemplación.</p>
-    <p>El edificio, con origen en el siglo XVIII, ha sido testigo de los vaivenes de la ciudad y hoy alberga fondos de gran valor. Es un rincón poco frecuentado por el turismo, ideal para quienes buscan patrimonio, silencio y cultura en pleno Madrid.</p>
+    <p class="ficha__lugar">Lavapiés, Madrid, España</p>
+    <p>La Biblioteca de las Escuelas Pías ocupa las ruinas de la iglesia de las Escuelas Pías de San Fernando, levantada en el siglo XVIII e incendiada en 1936. El arquitecto José Ignacio Linazasoro la convirtió a comienzos del siglo XXI en biblioteca de la UNED, conservando los muros y arcos heridos por el fuego bajo una cubierta nueva.</p>
+    <p>El resultado es una sala de lectura de una solemnidad casi arqueológica, donde la ruina y el estudio conviven. Es un rincón poco frecuentado por el turismo, ideal para quienes buscan patrimonio, silencio y cultura en pleno Madrid.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Venecia.jpg" alt="Venecia" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Venecia.jpg" alt="Venecia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Venecia</h3>
     <p class="ficha__lugar">Véneto, Italia</p>
@@ -1395,7 +1477,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MonteSaintMichel.jpg" alt="Monte Saint-Michel" class="recorte-alto" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MonteSaintMichel.jpg" alt="Monte Saint-Michel" class="recorte-alto" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monte Saint-Michel</h3>
     <p class="ficha__lugar">Normandía, Francia</p>
@@ -1405,7 +1487,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Edimburgo.jpg" alt="Edimburgo" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Edimburgo.jpg" alt="Edimburgo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Edimburgo</h3>
     <p class="ficha__lugar">Escocia, Reino Unido</p>
@@ -1415,7 +1497,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SinagogaSubotica.jpg" alt="Sinagoga de Subotica" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="SinagogaSubotica.jpg" alt="Sinagoga de Subotica" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Sinagoga de Subotica</h3>
     <p class="ficha__lugar">Subotica, Serbia</p>
@@ -1425,17 +1507,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/PlazaEspanaSevilla.jpg" alt="Plaza de España en Sevilla" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="PlazaEspanaSevilla.jpg" alt="Plaza de España en Sevilla" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Plaza de España en Sevilla</h3>
     <p class="ficha__lugar">Sevilla, España</p>
-    <p>La Plaza España de Sevilla es una de las obras maestras del regionalismo andaluz. Construida para la Exposición Iberoamericana de 1929, combina ladrillo, cerámica y hierro forjado en una plaza semicircular con canales y puentes.</p>
+    <p>La Plaza de España de Sevilla es una de las obras maestras del regionalismo andaluz. Construida para la Exposición Iberoamericana de 1929, combina ladrillo, cerámica y hierro forjado en una plaza semicircular con canales y puentes.</p>
     <p>Sus bancos dedicados a cada provincia española, sus torres y su ambiente monumental la han convertido en uno de los espacios públicos más espectaculares de España y en escenario de cine.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/AlcazarSevilla.jpg" alt="Alcázar de Sevilla" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="AlcazarSevilla.jpg" alt="Alcázar de Sevilla" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Alcázar de Sevilla</h3>
     <p class="ficha__lugar">Sevilla, España</p>
@@ -1445,7 +1527,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Alhambra.jpg" alt="Alhambra" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Alhambra.jpg" alt="Alhambra" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Alhambra</h3>
     <p class="ficha__lugar">Granada, España</p>
@@ -1455,7 +1537,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/PlowmanCosmos.jpg" alt="El labrador del cosmos" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="PlowmanCosmos.jpg" alt="El labrador del cosmos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>El labrador del cosmos</h3>
     <p class="ficha__lugar">Chișinău, Moldavia</p>
@@ -1465,7 +1547,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GinzanOnsen.jpg" alt="Ginzan Onsen" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GinzanOnsen.jpg" alt="Ginzan Onsen" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ginzan Onsen</h3>
     <p class="ficha__lugar">Prefectura de Yamagata, Japón</p>
@@ -1475,7 +1557,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/YuciOldCityTower.jpg" alt="Torre de la ciudad vieja de Yuci" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="YuciOldCityTower.jpg" style="object-position: 50% 25%" alt="Torre de la ciudad vieja de Yuci" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Torre de la ciudad vieja de Yuci</h3>
     <p class="ficha__lugar">Yuci, Shanxi, China</p>
@@ -1485,7 +1567,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Niza.jpg" alt="Niza" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Niza.jpg" alt="Niza" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Niza</h3>
     <p class="ficha__lugar">Costa Azul, Francia</p>
@@ -1495,7 +1577,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/MachuPicchu.jpg" alt="Machu Picchu" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="MachuPicchu.jpg" alt="Machu Picchu" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Machu Picchu</h3>
     <p class="ficha__lugar">Andes, Perú</p>
@@ -1505,7 +1587,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/IglesiaSanPabloValladolid.jpg" alt="Iglesia de San Pablo en Valladolid" class="recorte-arriba" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="IglesiaSanPabloValladolid.jpg" style="object-position: 50% 12%" alt="Iglesia de San Pablo en Valladolid" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Iglesia de San Pablo en Valladolid</h3>
     <p class="ficha__lugar">Valladolid, España</p>
@@ -1515,17 +1597,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RoyalGreenhousesLaeken.jpg" alt="Invernaderos Reales de Laeken" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="RoyalGreenhousesLaeken.jpg" alt="Invernaderos Reales de Laeken" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Invernaderos Reales de Laeken</h3>
     <p class="ficha__lugar">Bruselas, Bélgica</p>
-    <p>Los Invernaderos Reales de Laeken son un conjunto de cúpulas y pabellones de vidrio y hierro construidos en el siglo XIX, ligados al castillo real belga. Su arquitectura art nouveau, con columnas, escaleras y detalles florales, alberga una colección botánica excepcional.</p>
+    <p>Los Invernaderos Reales de Laeken son un conjunto de cúpulas y pabellones de vidrio y hierro construidos entre 1874 y 1895 por Alphonse Balat para Leopoldo II, junto al castillo real. Su arquitectura de hierro y vidrio, en la que trabajó un joven Victor Horta, anticipa el art nouveau y alberga una colección botánica excepcional.</p>
     <p>Abren al público solo unas semanas al año, lo que los convierte en una visita efímera y codiciada. Pasear entre palmeras, camelias y estructuras luminosas es sumergirse en el lujo hortícola de la monarquía belga.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Kelenfold.jpg" alt="Sala de control de la central eléctrica de Kelenföld" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Kelenfold.jpg" alt="Sala de control de la central eléctrica de Kelenföld" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Sala de control de la central eléctrica de Kelenföld</h3>
     <p class="ficha__lugar">Budapest, Hungría</p>
@@ -1535,7 +1617,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Eze.jpg" alt="Èze" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Eze.jpg" alt="Èze" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Èze</h3>
     <p class="ficha__lugar">Costa Azul, Francia</p>
@@ -1545,7 +1627,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SantaMariaNaranco.jpg" alt="Santa María del Naranco" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="SantaMariaNaranco.jpg" alt="Santa María del Naranco" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Santa María del Naranco</h3>
     <p class="ficha__lugar">Oviedo, Asturias, España</p>
@@ -1555,7 +1637,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/DazuRockCarvings.jpg" alt="Tallas rupestres de Dazu" class="recorte-alto" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="DazuRockCarvings.jpg" alt="Tallas rupestres de Dazu" class="recorte-alto" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Tallas rupestres de Dazu</h3>
     <p class="ficha__lugar">Chongqing, China</p>
@@ -1565,7 +1647,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BancoTbilisi1903.jpg" alt="Interior del banco de 1903 en Tbilisi" class="recorte-arriba" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BancoTbilisi1903.jpg" alt="Interior del banco de 1903 en Tbilisi" class="recorte-arriba" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Interior del banco de 1903 en Tbilisi</h3>
     <p class="ficha__lugar">Tiflis, Georgia</p>
@@ -1575,7 +1657,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GeorgeTownPenang.jpg" alt="George Town, Penang" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GeorgeTownPenang.jpg" alt="George Town, Penang" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>George Town</h3>
     <p class="ficha__lugar">Penang, Malasia</p>
@@ -1585,7 +1667,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Valdedios.jpg" alt="Monasterio de Santa María de Valdediós" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Valdedios.jpg" alt="Monasterio de Santa María de Valdediós" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monasterio de Santa María de Valdediós</h3>
     <p class="ficha__lugar">Villaviciosa, Asturias, España</p>
@@ -1595,7 +1677,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Cardona.jpg" alt="Cardona" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Cardona.jpg" alt="Cardona" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cardona, el pueblo que encandiló a Orson Welles</h3>
     <p class="ficha__lugar">Barcelona, Cataluña, España</p>
@@ -1605,7 +1687,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/DhumarLena.jpg" alt="Dhumar Lena, cueva 29 de Ellora" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="DhumarLena.jpg" alt="Dhumar Lena, cueva 29 de Ellora" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Dhumar Lena (cueva 29)</h3>
     <p class="ficha__lugar">Ellora, Maharashtra, India</p>
@@ -1615,7 +1697,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/KailasaEllora.jpg" alt="Templo Kailasa, cueva 16 de Ellora" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="KailasaEllora.jpg" alt="Templo Kailasa, cueva 16 de Ellora" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Templo Kailasa (cueva 16)</h3>
     <p class="ficha__lugar">Ellora, Maharashtra, India</p>
@@ -1625,7 +1707,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/IndraSabha.jpg" alt="Indra Sabha, cueva 32 de Ellora" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="IndraSabha.jpg" alt="Indra Sabha, cueva 32 de Ellora" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Indra Sabha (cueva 32)</h3>
     <p class="ficha__lugar">Ellora, Maharashtra, India</p>
@@ -1635,7 +1717,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RegistanSamarcanda.jpg" alt="Plaza Registán en Samarcanda" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="RegistanSamarcanda.jpg" alt="Plaza Registán en Samarcanda" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Plaza Registán en Samarcanda</h3>
     <p class="ficha__lugar">Samarcanda, Uzbekistán</p>
@@ -1645,7 +1727,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SheikhZayedMosque.jpg" alt="Gran Mezquita Sheikh Zayed" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="SheikhZayedMosque.jpg" style="object-position: 0% 50%; transform: scale(1.1); transform-origin: 0% 50%" alt="Gran Mezquita Sheikh Zayed" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Gran Mezquita Sheikh Zayed</h3>
     <p class="ficha__lugar">Abu Dabi, Emiratos Árabes Unidos</p>
@@ -1655,7 +1737,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Breslavia.jpg" alt="Breslavia y su división en islas" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Breslavia.jpg" alt="Breslavia y su división en islas" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Breslavia y su división en islas</h3>
     <p class="ficha__lugar">Breslavia, Polonia</p>
@@ -1665,7 +1747,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CapillasMediceas.jpg" alt="Conjunto funerario de los Medici en Florencia" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="CapillasMediceas.jpg" alt="Conjunto funerario de los Medici en Florencia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Conjunto funerario de los Medici</h3>
     <p class="ficha__lugar">Florencia, Italia</p>
@@ -1675,7 +1757,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ViaductoGlenfinnan.jpg" alt="Viaducto de Glenfinnan" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ViaductoGlenfinnan.jpg" alt="Viaducto de Glenfinnan" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Viaducto de Glenfinnan</h3>
     <p class="ficha__lugar">Highlands, Escocia</p>
@@ -1685,7 +1767,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Brasov.jpg" alt="Brașov" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Brasov.jpg" alt="Brașov" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Brașov</h3>
     <p class="ficha__lugar">Transilvania, Rumanía</p>
@@ -1695,7 +1777,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Guimaraes.jpg" alt="Guimarães" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Guimaraes.jpg" alt="Guimarães" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Guimarães</h3>
     <p class="ficha__lugar">Minho, Portugal</p>
@@ -1705,17 +1787,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Hull.jpg" alt="Hull, Yorkshire" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Hull.jpg" alt="Hull, Yorkshire" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Hull</h3>
     <p class="ficha__lugar">Yorkshire, Inglaterra</p>
-    <p>Hull, en la costa del mar del Norte, está culminando un ambicioso proyecto de 53 millones de dólares para poner en valor sus 800 años de historia marítima. El renovado Hull Maritime Museum, el centro de visitantes del North End Shipyard y dos barcos museo —el arrastrero Arctic Corsair y el buque faro Spurn— abrirán por fases hasta el verano de 2026.</p>
+    <p>Hull, en la costa del mar del Norte, ha emprendido un ambicioso proyecto de 53 millones de dólares para poner en valor sus 800 años de historia marítima. El renovado Hull Maritime Museum, el centro de visitantes del North End Shipyard y dos barcos museo —el arrastrero Arctic Corsair y el buque faro Spurn— tenían prevista una apertura por fases hasta el verano de 2026.</p>
     <p>Antiguo gran puerto ballenero y pesquero, la ciudad ha renacido en la última década. El antiguo Fruit Market junto a Humber Street es hoy un animado barrio de bares, restaurantes y galerías, mientras que el acuario The Deep y el nuevo Maritime Heritage Trail conectan el casco antiguo georgiano con la memoria de la esclavitud y la cultura marinera.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ParlamentoBucarest.jpg" alt="Parlamento de Bucarest" class="recorte-bajo" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="ParlamentoBucarest.jpg" alt="Parlamento de Bucarest" class="recorte-bajo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parlamento de Bucarest</h3>
     <p class="ficha__lugar">Bucarest, Rumanía</p>
@@ -1725,17 +1807,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/EstatuaMadrePatria.jpg" alt="Estatua de la Madre Patria" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="EstatuaMadrePatria.jpg" alt="La Madre Patria llama, en Volgogrado" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
-    <h3>Estatua de la Madre Patria</h3>
-    <p class="ficha__lugar">Kyiv, Ucrania</p>
-    <p>La Estatua de la Madre Patria, en Kyiv, es una colosal escultura de acero inoxidable de 102 metros que domina el museo nacional de la Segunda Guerra Mundial. Originalmente portaba el emblema soviético, pero fue sustituido por el tridente ucraniano tras la independencia.</p>
-    <p>Además de su imponente silueta, el complejo ofrece miradores, exposiciones y una profunda carga histórica. Es un símbolo de la memoria y la identidad ucraniana, visible desde buena parte de la ciudad.</p>
+    <h3>La Madre Patria llama</h3>
+    <p class="ficha__lugar">Mamáyev Kurgán, Volgogrado, Rusia</p>
+    <p>«¡La Madre Patria llama!» es la figura colosal que corona el Mamáyev Kurgán, la colina de Volgogrado —la antigua Stalingrado— donde se libraron algunos de los combates más encarnizados de la batalla de Stalingrado. Obra del escultor Yevgueni Vuchétich y del ingeniero Nikolái Nikitin, la mujer de hormigón que avanza con la espada en alto mide 52 metros y alcanza 85 hasta la punta de la espada; al inaugurarse, el 15 de octubre de 1967, era la estatua más alta del mundo.</p>
+    <p>Doscientos escalones, uno por cada día de la batalla, suben desde el pie de la colina hasta el monumento, a través de un recorrido de plazas, relieves y estanques que culmina en la Sala de la Gloria Militar, con su llama eterna. Es una de las cumbres de la escultura monumental soviética y un lugar de memoria abrumador por su escala, sobre todo de noche, cuando la figura iluminada domina el horizonte del Volga.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Pompeya.jpg" alt="Pompeya" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Pompeya.jpg" alt="Pompeya" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Pompeya</h3>
     <p class="ficha__lugar">Campania, Italia</p>
@@ -1745,7 +1827,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/UnderwaterBaia.jpg" alt="Parque arqueológico submarino de Baia" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="UnderwaterBaia.jpg" alt="Parque arqueológico submarino de Baia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Parque arqueológico submarino de Baia</h3>
     <p class="ficha__lugar">Golfo de Pozzuoli, Italia</p>
@@ -1755,7 +1837,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ShiCheng.jpg" alt="Shi Cheng" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ShiCheng.jpg" alt="Shi Cheng" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Shi Cheng</h3>
     <p class="ficha__lugar">Lago Qiandao, Zhejiang, China</p>
@@ -1765,7 +1847,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SanMiguelFay.jpg" alt="Monasterio de San Miguel de Fay" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="SanMiguelFay.jpg" alt="Monasterio de San Miguel de Fay" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monasterio de San Miguel de Fay</h3>
     <p class="ficha__lugar">Cingles de Bertí, Barcelona, España</p>
@@ -1775,7 +1857,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Neuschwanstein.jpg" alt="Castillo de Neuschwanstein" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Neuschwanstein.jpg" alt="Castillo de Neuschwanstein" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castillo de Neuschwanstein</h3>
     <p class="ficha__lugar">Baviera, Alemania</p>
@@ -1785,17 +1867,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/TourlitisLighthouse.jpg" alt="Faro de Tourlitis, Andros" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="TourlitisLighthouse.jpg" style="object-position: 50% 15%" alt="Faro de Tourlitis, Andros" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Faro de Tourlitis</h3>
     <p class="ficha__lugar">Andros, Grecia</p>
     <p>El faro de Tourlitis, en la isla griega de Andros, es uno de los faros más singulares y fotogénicos del Mediterráneo. Se alza sobre una aguja de roca erosionada por el mar, unido a tierra por una escalera tallada en la piedra.</p>
-    <p>Construido en el siglo XIX y restaurado tras la Segunda Guerra Mundial, parece flotar sobre el Egeo. Es un lugar ideal para contemplar el atardecer, entre acantilados, espuma y la silueta de un faro que desafía al mar.</p>
+    <p>Levantado en 1897, destruido en la Segunda Guerra Mundial y reconstruido en 1994, parece flotar sobre el Egeo. Es un lugar ideal para contemplar el atardecer, entre acantilados, espuma y la silueta de un faro que desafía al mar.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Linderhof.jpg" alt="Palacio Linderhof" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Linderhof.jpg" alt="Palacio Linderhof" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Palacio Linderhof</h3>
     <p class="ficha__lugar">Baviera, Alemania</p>
@@ -1805,7 +1887,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ForbiddenCity.jpg" alt="La Ciudad Prohibida" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="ForbiddenCity.jpg" alt="La Ciudad Prohibida" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La Ciudad Prohibida</h3>
     <p class="ficha__lugar">Pekín, China</p>
@@ -1815,7 +1897,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Eurotunel.jpg" alt="Eurotúnel" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Eurotunel.jpg" alt="Eurotúnel" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Eurotúnel</h3>
     <p class="ficha__lugar">Canal de la Mancha, Francia/Reino Unido</p>
@@ -1825,7 +1907,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CalellaPalafrugell.jpg" alt="Calella de Palafrugell" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CalellaPalafrugell.jpg" alt="Calella de Palafrugell" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Calella de Palafrugell</h3>
     <p class="ficha__lugar">Girona, Cataluña, España</p>
@@ -1835,7 +1917,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Cadaques.jpg" alt="Cadaqués" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Cadaques.jpg" alt="Cadaqués" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cadaqués</h3>
     <p class="ficha__lugar">Girona, Cataluña, España</p>
@@ -1845,7 +1927,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Albarracin.jpg" alt="Albarracín" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Albarracin.jpg" alt="Albarracín" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Albarracín</h3>
     <p class="ficha__lugar">Teruel, Aragón, España</p>
@@ -1855,7 +1937,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CastilloCorvin.jpg" alt="Castillo de Corvin" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CastilloCorvin.jpg" alt="Castillo de Corvin" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castillo de Corvin</h3>
     <p class="ficha__lugar">Hunedoara, Transilvania, Rumanía</p>
@@ -1865,7 +1947,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BanskaStiavnica.jpg" alt="Banská Štiavnica" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BanskaStiavnica.jpg" alt="Banská Štiavnica" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Banská Štiavnica</h3>
     <p class="ficha__lugar">Región de Banská Bystrica, Eslovaquia</p>
@@ -1875,7 +1957,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Sighisoara.jpg" alt="Sighișoara" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Sighisoara.jpg" alt="Sighișoara" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Sighișoara</h3>
     <p class="ficha__lugar">Transilvania, Rumanía</p>
@@ -1885,7 +1967,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BranCastle.jpg" alt="Castillo de Bran" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BranCastle.jpg" alt="Castillo de Bran" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castillo de Bran</h3>
     <p class="ficha__lugar">Bran, Transilvania, Rumanía</p>
@@ -1895,7 +1977,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/HighclereCastle.jpg" alt="Castillo de Highclere" class="recorte-abajo" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="HighclereCastle.jpg" alt="Castillo de Highclere" class="recorte-abajo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castillo de Highclere</h3>
     <p class="ficha__lugar">Hampshire, Inglaterra</p>
@@ -1905,7 +1987,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CastilloCantacuzino.jpg" alt="Castillo de Cantacuzino" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="CastilloCantacuzino.jpg" alt="Castillo de Cantacuzino" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Castillo de Cantacuzino</h3>
     <p class="ficha__lugar">Bușteni, Prahova, Rumanía</p>
@@ -1915,7 +1997,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/AitBenhaddou.jpg" alt="Aït Benhaddou" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="AitBenhaddou.jpg" alt="Aït Benhaddou" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Aït Benhaddou</h3>
     <p class="ficha__lugar">Ouarzazate, Marruecos</p>
@@ -1925,7 +2007,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/LaPedrera.jpg" alt="La Pedrera" class="recorte-alto" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="LaPedrera.jpg" alt="La Pedrera" class="recorte-alto" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>La Pedrera (Casa Milà)</h3>
     <p class="ficha__lugar">Barcelona, Cataluña, España</p>
@@ -1935,7 +2017,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/AngkorWat.jpg" alt="Angkor Wat" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="AngkorWat.jpg" alt="Angkor Wat" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Angkor Wat</h3>
     <p class="ficha__lugar">Siem Reap, Camboya</p>
@@ -1945,7 +2027,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CasaBatllo.jpg" alt="Casa Batlló" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CasaBatllo.jpg" alt="Casa Batlló" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Casa Batlló</h3>
     <p class="ficha__lugar">Barcelona, Cataluña, España</p>
@@ -1955,7 +2037,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Borobudur.jpg" alt="Borobudur" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Borobudur.jpg" alt="Borobudur" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Borobudur</h3>
     <p class="ficha__lugar">Java Central, Indonesia</p>
@@ -1965,7 +2047,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/IstanaNurulIman.jpg" alt="Istana Nurul Iman" class="recorte-bajo" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="IstanaNurulIman.jpg" alt="Istana Nurul Iman" class="recorte-bajo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Istana Nurul Iman</h3>
     <p class="ficha__lugar">Bandar Seri Begawan, Brunéi</p>
@@ -1975,7 +2057,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Prambanan.jpg" alt="Prambanan" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Prambanan.jpg" alt="Prambanan" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Prambanan</h3>
     <p class="ficha__lugar">Java Central, Indonesia</p>
@@ -1985,17 +2067,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SainteChapelle.jpg" alt="Sainte-Chapelle" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="SainteChapelle.jpg" alt="Sainte-Chapelle" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Sainte-Chapelle</h3>
     <p class="ficha__lugar">París, Francia</p>
-    <p>La Sainte-Chapelle, en la Île de la Cité de París, es una obra maestra del gótico radiante. Fue construida en el siglo XIII por encargo de San Luis para custodiar reliquias de la Pasión de Cristo, y su interior deslumbra con más de mil metros cuadrados de vidrieras medievales.</p>
-    <p>Las vidrieras, que narran escenas bíblicas desde el Génesis hasta la Resurrección, sumergen el espacio en una luz azul y roja hipnótica. Es uno de los conjuntos de vitrales más bellos del mundo y una visita imprescindible en París.</p>
+    <p>La Sainte-Chapelle, en la Île de la Cité de París, es una obra maestra del gótico radiante. Fue construida en el siglo XIII por encargo de San Luis para custodiar reliquias de la Pasión de Cristo, y su interior deslumbra con unos seiscientos metros cuadrados de vidrieras, en su mayoría originales del siglo XIII.</p>
+    <p>Sus más de mil cien escenas, del Génesis al Apocalipsis del rosetón, sumergen el espacio en una luz azul y roja hipnótica. Es uno de los conjuntos de vitrales más bellos del mundo y una visita imprescindible en París.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Bagan.jpg" alt="Bagan" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Bagan.jpg" alt="Bagan" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bagan</h3>
     <p class="ficha__lugar">Mandalay, Myanmar</p>
@@ -2005,7 +2087,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Fenghuang.jpg" alt="Fenghuang" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Fenghuang.jpg" alt="Fenghuang" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Fenghuang</h3>
     <p class="ficha__lugar">Hunan, China</p>
@@ -2015,7 +2097,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CristoOtero.jpg" alt="Cristo del Otero en Palencia" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CristoOtero.jpg" style="object-position: 50% 0%" alt="Cristo del Otero en Palencia" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cristo del Otero</h3>
     <p class="ficha__lugar">Palencia, Castilla y León, España</p>
@@ -2025,7 +2107,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RajgadFort.jpg" alt="Fuerte de Rajgad" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="RajgadFort.jpg" alt="Fuerte de Rajgad" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Fuerte de Rajgad</h3>
     <p class="ficha__lugar">Maharashtra, India</p>
@@ -2035,27 +2117,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/TaqIKisra.jpg" alt="Taq-i Kisra" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="TaqIKisra.jpg" alt="Taq-i Kisra" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Taq-i Kisra</h3>
     <p class="ficha__lugar">Ctesifonte, Irak</p>
     <p>Taq-i Kisra, el Gran Arco de Ctesifonte, es el vestigio más imponente del palacio sasánida de la antigua Persia. Su bóveda de ladrillo, una de las mayores de la antigüedad, se alza sobre la llanura mesopotámica como un eco de la grandeza imperial persa.</p>
-    <p>Construido entre los siglos III y VI, fue símbolo del poder de los reyes sasánidas y una de las maravillas de la arquitectura mundial. Hoy es un lugar de memoria, cargado de historia y melancolía, que recuerda el esplendor de la Persia preislámica.</p>
+    <p>Construido probablemente en el siglo VI, bajo Cosroes I, fue símbolo del poder de los reyes sasánidas y una de las maravillas de la arquitectura mundial. Hoy es un lugar de memoria, cargado de historia y melancolía, que recuerda el esplendor de la Persia preislámica.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/WorldNomadGames.jpg" alt="Juegos Mundiales Nómadas" loading="lazy" decoding="async"></div>
-  <div class="ficha__texto">
-    <h3>World Nomad Games</h3>
-    <p class="ficha__lugar">Asia Central (Kirguistán, Kazajistán y otros países anfitriones)</p>
-    <p>Los Juegos Mundiales Nómadas son una celebración espectacular de las culturas ecuestres y nómadas de Asia Central y otras regiones. Reúnen a deportistas y artistas en competiciones como el kok-boru, la caza con águilas, tiro con arco a caballo, lucha libre y carreras de caballos, junto a exposiciones de yurtas, música y artesanía.</p>
-    <p>Nacidos en Kirguistán en 2014 para preservar y difundir el patrimonio nómada, los juegos se celebran cada dos años y congregan a delegaciones de decenas de países. Es una experiencia única que combina deporte, identidad cultural y memoria ancestral en un entorno de estepas y montañas.</p>
-  </div>
-</article>
-
-<article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/JalMahal.jpg" alt="Jal Mahal" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="JalMahal.jpg" alt="Jal Mahal" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Jal Mahal</h3>
     <p class="ficha__lugar">Jaipur, Rajastán, India</p>
@@ -2065,7 +2137,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ShahIZinda.jpg" alt="Shah-i-Zinda en Samarcanda" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ShahIZinda.jpg" alt="Shah-i-Zinda en Samarcanda" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Shah-i-Zinda (El Rey Viviente)</h3>
     <p class="ficha__lugar">Samarcanda, Uzbekistán</p>
@@ -2075,7 +2147,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Hallgrimskirkja.jpg" alt="Hallgrímskirkja" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Hallgrimskirkja.jpg" style="object-position: 50% 12%" alt="Hallgrímskirkja" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Hallgrímskirkja</h3>
     <p class="ficha__lugar">Reikiavik, Islandia</p>
@@ -2085,7 +2157,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Bagdad.jpg" alt="Bagdad" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Bagdad.jpg" alt="Bagdad" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bagdad</h3>
     <p class="ficha__lugar">Irak</p>
@@ -2095,27 +2167,27 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GoticoEdimburgo.jpg" alt="Arquitectura gótica de Edimburgo" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GoticoEdimburgo.jpg" alt="Arquitectura gótica de Edimburgo" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Arquitectura gótica de Edimburgo</h3>
     <p class="ficha__lugar">Edimburgo, Escocia</p>
-    <p>Edimburgo conserva un extraordinario patrimonio gótico que define su silueta medieval. La catedral de St Giles, con su corona de agujas y vidrieras, domina la Royal Mile, mientras que la iglesia de St Margaret, dentro del castillo, es una de las joyas más antiguas de la ciudad.</p>
+    <p>Edimburgo conserva un extraordinario patrimonio gótico que define su silueta medieval. La catedral de St Giles, con su corona de agujas y vidrieras, domina la Royal Mile, mientras que, dentro del castillo, la capilla de St Margaret —románica, del siglo XII— es el edificio más antiguo de la ciudad.</p>
     <p>El estilo gótico escocés se aprecia también en capillas, monumentos y fachadas victorianas que reinterpretan el medievo con piedra oscura y detalles ornamentales. Recorrer Edimburgo es sumergirse en un paisaje urbano donde el gótico sigue vivo en cada aguja y cada arco apuntado.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Stellenbosch.jpg" alt="Stellenbosch" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Stellenbosch.jpg" alt="Stellenbosch" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Stellenbosch</h3>
     <p class="ficha__lugar">Provincia del Cabo Occidental, Sudáfrica</p>
-    <p>Los cielos del sur de África son sencillamente especiales: vastos, limpios y de una belleza difícil de explicar. Y si entre todos los paisajes del sur del continente hay que elegir un lugar pastoral perfecto, Stellenbosch es la respuesta. Sus colinas cubiertas de viñedos, sus acantilados al fondo y su núcleo colonial neerlandés crean una armonía única.</p>
-    <p>La ciudad combina la serenidad del campo vinícola con una arquitectura colonial bien conservada, calles arboladas y una cultura del vino de fama mundial. Es el destino ideal para disfrutar del paisaje, la gastronomía y la calma luminosa del Cabo.</p>
+    <p>Stellenbosch, a unos cincuenta kilómetros de Ciudad del Cabo, es el corazón de la región vinícola sudafricana. Sus colinas de viñedos, las montañas que la rodean y un núcleo histórico de casas blancas de estilo Cape Dutch componen un paisaje pastoral bajo los cielos limpios del sur de África.</p>
+    <p>La ciudad combina la serenidad del campo con calles arboladas de robles, una vida universitaria activa y una cultura del vino de fama mundial. Es el destino ideal para disfrutar del paisaje, la gastronomía y la calma luminosa del Cabo.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/DaLat.jpg" alt="Da Lat" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="DaLat.jpg" alt="Da Lat" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Da Lat</h3>
     <p class="ficha__lugar">Lâm Đồng, Vietnam</p>
@@ -2125,7 +2197,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Santorini.jpg" alt="Santorini" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Santorini.jpg" alt="Santorini" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Santorini</h3>
     <p class="ficha__lugar">Cícladas, Grecia</p>
@@ -2135,27 +2207,27 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Tbilisi.jpg" alt="Tiflis" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Tbilisi.jpg" alt="Tiflis" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Tiflis</h3>
-    <p class="ficha__lugar">Tbilisi, Georgia</p>
+    <p class="ficha__lugar">Capital de Georgia</p>
     <p>Tiflis, la capital de Georgia, es una ciudad de capas superpuestas: casas con balcones de madera junto a baños termales abovedados, iglesias ortodoxas sobre colinas, sinagogas y mezquitas que conviven desde hace siglos. Su casco antiguo, bajo la fortaleza de Narikala, conserva el trazado irregular de la antigua ruta de la seda.</p>
     <p>Junto a ese patrimonio, Tiflis muestra una arquitectura contemporánea audaz, con puentes de cristal y edificios escultóricos junto al río Kurá. Su vida nocturna es una de las más vibrantes de la región: clubes como Bassiani o Khidi, en antiguos edificios industriales, han convertido la ciudad en un referente mundial del techno underground. A ello se suman bares ocultos, cafés bohemios y una escena artística que se despliega hasta el amanecer.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/BogdanBogdanovic.jpg" alt="Monumentos de Bogdan Bogdanović" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="BogdanBogdanovic.jpg" alt="Monumentos de Bogdan Bogdanović" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monumentos de Bogdan Bogdanović</h3>
     <p class="ficha__lugar">Antigua Yugoslavia (Serbia, Croacia, Bosnia, etc.)</p>
     <p>Bogdan Bogdanović fue arquitecto, escultor y alcalde de Belgrado, y dejó una de las obras conmemorativas más singulares del siglo XX. Sus monumentos abstractos, repartidos por pueblos y bosques de la antigua Yugoslavia, no representan héroes ni batallas: son paisajes simbólicos de piedra, túmulos, puertas y senderos que invitan al recogimiento y a la memoria.</p>
-    <p>Obras como el Monumento a las Víctimas de Jasenovac, el Parque Conmemorativo de Dudik o el de Šumarice combinan arquitectura, escultura y naturaleza con una fuerza poética que trasciende ideologías. Recorrer sus monumentos es adentrarse en una arqueología de la memoria, en un lenguaje formal único que sigue conmoviendo por su silencio y su escala.</p>
+    <p>Obras como la Flor de Piedra de Jasenovac, el Parque Conmemorativo de Dudik, en Vukovar, o el Cementerio Partisano de Mostar combinan arquitectura, escultura y naturaleza con una fuerza poética que trasciende ideologías. Recorrer sus monumentos es adentrarse en una arqueología de la memoria, en un lenguaje formal único que sigue conmoviendo por su silencio y su escala.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/EsnaTemple.jpg" alt="Templo de Esna" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="EsnaTemple.jpg" alt="Templo de Esna" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Templo de Esna</h3>
     <p class="ficha__lugar">Esna, Egipto</p>
@@ -2165,7 +2237,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ElEscorial.jpg" alt="Monasterio de El Escorial" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ElEscorial.jpg" alt="Monasterio de El Escorial" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Monasterio de El Escorial</h3>
     <p class="ficha__lugar">San Lorenzo de El Escorial, Madrid, España</p>
@@ -2175,17 +2247,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/SantuarioVerdad.jpg" alt="Santuario de la Verdad en Pattaya" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="SantuarioVerdad.jpg" alt="Santuario de la Verdad en Pattaya" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Santuario de la Verdad</h3>
     <p class="ficha__lugar">Pattaya, Tailandia</p>
     <p>El Santuario de la Verdad es una obra monumental enteramente tallada en madera, sin un solo clavo metálico, que se alza a orillas del golfo de Tailandia. Concebido por el empresario y mecenas Lek Viriyaphant en 1981, sigue en construcción, por lo que se ha convertido en un museo vivo donde los artesanos continúan esculpiendo cada superficie con motivos de las tradiciones tailandesa, jemer, china e hindú.</p>
-    <p>Su estructura de 105 metros de altura combina las cuatro grandes iconografías religiosas de Asia en un solo edificio: hinduismo, budismo, confucianismo y tradiciones locales. Declarado uno de los grandes hitos artísticos del sudeste asiático, el santuario es a la vez templo, museo, taller y escenario de danzas y artes marciales tailandesas.</p>
+    <p>Su estructura de 105 metros de altura combina las cuatro grandes iconografías religiosas de Asia en un solo edificio: hinduismo, budismo, confucianismo y tradiciones locales. Considerado uno de los grandes hitos artísticos del sudeste asiático, el santuario es a la vez templo, museo, taller y escenario de danzas y artes marciales tailandesas.</p>
   </div>
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/TemploBlanco.jpg" alt="Templo Blanco (Wat Rong Khun)" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="TemploBlanco.jpg" alt="Templo Blanco (Wat Rong Khun)" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Templo Blanco (Wat Rong Khun)</h3>
     <p class="ficha__lugar">Chiang Rai, Tailandia</p>
@@ -2194,23 +2266,183 @@ h1 {
   </div>
 </article>
 
-<article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Hualinyuan.jpg" alt="Hualinyuan" loading="lazy" decoding="async"></div>
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="Hualinyuan.jpg" alt="Hualinyuan" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Hualinyuan</h3>
     <p class="ficha__lugar">Dezhou, Shandong, China</p>
-    <p>Hualinyuan es un ambicioso proyecto cultural que reconstruye a escala real algunos de los edificios más emblemáticos de la historia de China, desde la dinastía Wei del Norte hasta la dinastía Song. El resultado es un parque monumental donde se levantan réplicas exactas del Templo de Yongning, el Palacio de Verano del emperador Ming, el Salón Daqing de la dinastía Song o el Salón Zongzhang de la dinastía Tang, entre otros[reference:0].</p>
-    <p>Además de la arquitectura, el recinto alberga veintiún museos temáticos dedicados al arte, la historia y la cultura, con colecciones de porcelana, tallas de madera y objetos históricos. Su oferta se completa con espectáculos nocturnos de gran formato que combinan teatro, música y efectos visuales para narrar episodios de la historia china[reference:1].</p>
+    <p>Hualinyuan es un ambicioso proyecto cultural que reconstruye a escala real algunos de los edificios más emblemáticos de la historia de China, desde la dinastía Wei del Norte hasta la dinastía Song. El resultado es un parque monumental donde se levantan réplicas exactas del Templo de Yongning, el Palacio de Verano del emperador Ming, el Salón Daqing de la dinastía Song o el Salón Zongzhang de la dinastía Tang, entre otros.</p>
+    <p>Además de la arquitectura, el recinto alberga veintiún museos temáticos dedicados al arte, la historia y la cultura, con colecciones de porcelana, tallas de madera y objetos históricos. Su oferta se completa con espectáculos nocturnos de gran formato que combinan teatro, música y efectos visuales para narrar episodios de la historia china.</p>
   </div>
 </article>
 
-<article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Petra.jpg" alt="Petra" loading="lazy" decoding="async"></div>
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="Petra.jpg" alt="Petra" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Petra</h3>
     <p class="ficha__lugar">Ma'an, Jordania</p>
     <p>Petra, la antigua capital del reino nabateo, es una de las maravillas arqueológicas del mundo. Sus fachadas monumentales, talladas directamente en la arenisca rosa de los acantilados, emergen tras un desfiladero estrecho llamado el Siq, que culmina ante el Tesoro (Al-Khazneh), el edificio más icónico de la ciudad.</p>
     <p>Más allá del Tesoro, Petra despliega teatros romanos, tumbas reales, calles pavimentadas, templos y el monasterio (Ad-Deir), al que se asciende por cientos de escalones. Declarada Patrimonio de la Humanidad y una de las nuevas siete maravillas, es un destino sobrecogedor que combina historia, ingeniería hidráulica y desierto, y que sigue asombrando a quien la recorre al amanecer o al atardecer, cuando la piedra cambia de color.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="SanDemetrioVladimir.jpg" style="object-position: 50% 40%" alt="Catedral de San Demetrio de Vladímir" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Catedral de San Demetrio de Vladímir</h3>
+    <p class="ficha__lugar">Vladímir, Rusia</p>
+    <p>La catedral de San Demetrio, levantada entre 1194 y 1197 por el gran príncipe Vsévolod III, es una de las joyas de la arquitectura de piedra blanca de la antigua Rus de Vladímir-Súzdal. Su volumen cúbico, coronado por una única cúpula dorada, es de una sobriedad casi perfecta.</p>
+    <p>Su singularidad está en las fachadas: cerca de seiscientos relieves tallados en caliza —el rey David con el salterio, leones, grifos, santos, animales fantásticos y la ascensión de Alejandro Magno— cubren los muros como un tapiz de piedra. Forma parte, con los monumentos blancos de Súzdal, del Patrimonio de la Humanidad.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="Bujara.jpg" alt="Conjunto Po-i-Kalyan en Bujará" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Ciudad de Bujará</h3>
+    <p class="ficha__lugar">Bujará, Uzbekistán</p>
+    <p>Bujará fue durante siglos uno de los grandes centros de la Ruta de la Seda y del saber islámico en Asia Central, y su centro histórico, Patrimonio de la Humanidad, conserva un tejido casi intacto de madrasas, mezquitas, caravasares y cúpulas comerciales. Su emblema es el minarete Kalyan, de 1127 y unos 47 metros, que según la tradición impresionó tanto a Gengis Kan que ordenó respetarlo.</p>
+    <p>Cerca, el mausoleo de los Samánidas, del siglo X, es una obra maestra temprana del ladrillo decorativo, y la fortaleza del Ark recuerda el poder de los emires. Al atardecer, la vida se concentra en torno al estanque de Lyabi-Hauz, a la sombra de moreras centenarias.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="Kromeriz.jpg" style="object-position: 50% 62%" alt="Castillo arzobispal de Kroměříž" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Castillo arzobispal de Kroměříž</h3>
+    <p class="ficha__lugar">Moravia, Chequia</p>
+    <p>El castillo arzobispal de Kroměříž, residencia de verano de los obispos y arzobispos de Olomouc, es un gran conjunto barroco reconstruido tras la guerra de los Treinta Años. Con sus dos jardines —el Jardín de Flores, con su rotonda y una columnata de 244 metros, y el jardín paisajista bajo el castillo— está declarado Patrimonio de la Humanidad.</p>
+    <p>Su interior guarda una de las mejores pinacotecas de Centroeuropa, con el Desollamiento de Marsias de Tiziano como pieza capital, un archivo musical excepcional y una biblioteca histórica. La rococó Sala de la Asamblea sirvió de escenario a «Amadeus», de Miloš Forman.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="BomJesusBraga.jpg" alt="Santuario del Bom Jesus do Monte" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Santuario del Bom Jesus do Monte</h3>
+    <p class="ficha__lugar">Braga, Portugal</p>
+    <p>El santuario del Bom Jesus do Monte, en una colina boscosa a las afueras de Braga, es uno de los grandes escenarios del barroco europeo. Su escalinata en zigzag, con capillas del Vía Crucis y fuentes dedicadas a los cinco sentidos y a las tres virtudes teologales, convierte la subida en un ascenso simbólico hacia la iglesia neoclásica de la cima.</p>
+    <p>Declarado Patrimonio de la Humanidad en 2019, puede subirse a pie o en el funicular de 1882, movido por contrapeso de agua y considerado el más antiguo de su tipo todavía en servicio. Arriba esperan jardines, un pequeño lago y vistas sobre Braga y el valle del Cávado.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="CatedralMallorca.jpg" alt="Catedral de Mallorca" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Catedral de Mallorca</h3>
+    <p class="ficha__lugar">Palma, Mallorca, España</p>
+    <p>La Seu de Palma, iniciada tras la conquista cristiana de la isla por Jaime I, es una de las grandes catedrales del gótico mediterráneo. Su nave central, de unos 44 metros de altura, está entre las más altas del gótico, y su rosetón mayor, de casi catorce metros de diámetro, es uno de los más grandes del mundo.</p>
+    <p>Gaudí intervino en ella entre 1904 y 1914, con el baldaquino y una nueva iluminación del presbiterio, y Miquel Barceló revistió la capilla del Santísimo con un mural cerámico entre 2001 y 2006. Cada 2 de febrero y 11 de noviembre, el sol proyecta el rosetón mayor bajo el de la fachada opuesta, en la llamada fiesta de la luz.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="GlastonburyAbbey.jpg" alt="Abadía de Glastonbury" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Abadía de Glastonbury</h3>
+    <p class="ficha__lugar">Somerset, Inglaterra</p>
+    <p>Glastonbury Abbey fue uno de los monasterios más antiguos y ricos de Inglaterra, y sus ruinas se alzan hoy entre prados en el corazón de Somerset. La leyenda la vincula a José de Arimatea y al Grial, y en 1191 los monjes anunciaron haber hallado allí la tumba del rey Arturo y Ginebra, lo que la identificó para siempre con la Ávalon artúrica.</p>
+    <p>Con la disolución de los monasterios, en 1539, su último abad, Richard Whiting, fue ahorcado en la cima del cercano Glastonbury Tor. De aquel esplendor quedan los muros de la capilla de la Virgen, los arcos de la gran iglesia y la cocina del abad, del siglo XIV, intacta.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="Cnosos.jpg" alt="Palacio de Cnosos" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Cnosos, el palacio-laberinto</h3>
+    <p class="ficha__lugar">Heraclión, Creta, Grecia</p>
+    <p>Cnosos fue el mayor centro palacial de la civilización minoica, habitado y reconstruido una y otra vez durante el segundo milenio antes de Cristo. Su trama de patios, almacenes, escaleras y corredores, de una complejidad desconcertante, está en el origen del mito del laberinto de Dédalo y el Minotauro.</p>
+    <p>Arthur Evans lo excavó a partir de 1900 y reconstruyó parte del palacio en hormigón, con las célebres columnas rojas que se estrechan hacia la base, una intervención hoy muy discutida. Los frescos originales —el Príncipe de los Lirios, los delfines, el salto del toro— se conservan en el Museo Arqueológico de Heraclión; desde 2025, el yacimiento es Patrimonio de la Humanidad junto con los demás centros palaciales minoicos.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="DayrAlAhmar.jpg" alt="Pintura mural del Monasterio Rojo" class="recorte-alto" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Pinturas murales de Dayr al-Ahmar</h3>
+    <p class="ficha__lugar">Sohag, Alto Egipto</p>
+    <p>Dayr al-Ahmar, el Monasterio Rojo, debe su nombre al ladrillo cocido de su iglesia, levantada en el siglo V cerca de Sohag. Su santuario de planta trebolada conserva uno de los conjuntos de pintura mural de la Antigüedad tardía más completos del Mediterráneo, con santos, profetas, monjes y ornamentos que cubren columnas, nichos y bóvedas.</p>
+    <p>Durante siglos el hollín y la cal los ocultaron, hasta que una restauración dirigida por el American Research Center in Egypt, entre 2002 y 2015, recuperó sus colores originales. Se la ha llamado la «Capilla Sixtina» del arte copto, y sigue al margen de los grandes circuitos turísticos de Egipto.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="PalaisIdeal.webp" alt="Palacio Ideal del cartero Cheval" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Palacio Ideal del cartero Cheval</h3>
+    <p class="ficha__lugar">Hauterives, Drôme, Francia</p>
+    <p>Ferdinand Cheval, cartero rural, tropezó en 1879 con una piedra de forma extraña durante su ronda y decidió construir con piedras como aquella el palacio que había soñado. Durante treinta y tres años, casi siempre solo y después de su jornada, levantó una fantasía de grutas, torres, templos y figuras inspirada en las postales y revistas ilustradas que repartía.</p>
+    <p>Admirado por los surrealistas, de André Breton a Max Ernst, el Palacio Ideal es una obra maestra del arte naíf y la arquitectura visionaria. André Malraux lo hizo declarar monumento histórico en 1969, y Cheval construyó también su propia tumba, en el mismo estilo, en el cementerio del pueblo.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="AdrianoMausoleo.webp" alt="Castillo de Sant'Angelo" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Castillo del Ángel (Mausoleo de Adriano)</h3>
+    <p class="ficha__lugar">Roma, Italia</p>
+    <p>El castillo de Sant'Angelo nació entre los años 123 y 139 como mausoleo del emperador Adriano y su familia, junto al Tíber. Con los siglos se convirtió en fortaleza, cárcel y refugio de los papas, unido al Vaticano por el Passetto di Borgo, el corredor elevado por el que Clemente VII huyó durante el saco de Roma de 1527.</p>
+    <p>Su nombre procede de la visión del papa Gregorio Magno, que en 590 vio a san Miguel envainar la espada sobre el mausoleo como señal del fin de la peste; un ángel de bronce corona hoy la terraza. Desde ella se arroja Tosca en el último acto de la ópera de Puccini, y sus vistas sobre Roma y San Pedro están entre las mejores de la ciudad.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="https://upload.wikimedia.org/wikipedia/commons/9/9b/Carcassonne_Cite.jpg" style="object-position: 2% 50%" alt="Ciudad fortificada de Carcasona" loading="lazy" decoding="async"><a class="ficha__credito" href="https://commons.wikimedia.org/wiki/File:Carcassonne_Cite.jpg" target="_blank" rel="noopener">Foto: Benh Lieu Song · Wikimedia Commons</a></div>
+  <div class="ficha__texto">
+    <h3>Carcasona</h3>
+    <p class="ficha__lugar">Aude, Occitania, Francia</p>
+    <p>La Cité de Carcasona es una de las mayores ciudades fortificadas medievales de Europa: un recinto de doble muralla de unos tres kilómetros, con 52 torres, barbacanas y un castillo condal. Fue uno de los escenarios de la cruzada contra los cátaros, que la tomó en 1209.</p>
+    <p>Su aspecto actual se debe en buena parte a Eugène Viollet-le-Duc, que la restauró desde 1853 con licencias célebres, como los tejados cónicos de pizarra, más propios del norte de Francia. Declarada Patrimonio de la Humanidad en 1997, es especialmente evocadora de noche o fuera de temporada, cuando sus calles recuperan el silencio.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="https://upload.wikimedia.org/wikipedia/commons/d/d6/Monster_in_Parco_dei_Mostri_%28Bomarzo%29.jpg" alt="Sacro Bosco de Bomarzo" loading="lazy" decoding="async"><a class="ficha__credito" href="https://commons.wikimedia.org/wiki/File:Monster_in_Parco_dei_Mostri_(Bomarzo).jpg" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></div>
+  <div class="ficha__texto">
+    <h3>Sacro Bosco de Bomarzo</h3>
+    <p class="ficha__lugar">Viterbo, Lacio, Italia</p>
+    <p>El Sacro Bosco, también llamado Parque de los Monstruos, es un jardín manierista que el príncipe Pier Francesco «Vicino» Orsini empezó hacia 1552 y dedicó después a la memoria de su esposa, Giulia Farnese. Entre la vegetación surgen esculturas colosales talladas en la roca volcánica del lugar: un ogro de boca abierta, un elefante que aplasta a un soldado, una tortuga gigante, sirenas, dragones y una casa inclinada que desorienta al visitante.</p>
+    <p>Olvidado durante siglos, fue redescubierto en el XX: Salvador Dalí lo visitó y filmó en 1948, y Manuel Mujica Láinez lo convirtió en escenario de su novela «Bomarzo» (1962), que Alberto Ginastera llevó a la ópera. Es un lugar de enigma y extrañeza, donde cada inscripción invita a perderse.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="Sobrellano.jpg" style="object-position: 50% 20%" alt="Capilla-Panteón del Palacio de Sobrellano" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Capilla-Panteón del Palacio de Sobrellano</h3>
+    <p class="ficha__lugar">Comillas, Cantabria, España</p>
+    <p>La capilla-panteón de Sobrellano, levantada por Joan Martorell entre 1878 y 1881 junto al palacio de los marqueses de Comillas, es una de las cumbres del neogótico español. Concebida como panteón de la familia de Antonio López y López, primer marqués de Comillas, combina una silueta de agujas y pináculos con un interior de gran riqueza ornamental.</p>
+    <p>En su mobiliario intervino un joven Antoni Gaudí, que diseñó bancos y reclinatorios, y los sepulcros reúnen un notable conjunto de escultura funeraria catalana de la época. Con el palacio y El Capricho de Gaudí, forma parte del conjunto historicista y modernista que hace de Comillas un caso único en el norte de España.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="Conques.webp" alt="Abadía de Sainte-Foy de Conques" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Conques</h3>
+    <p class="ficha__lugar">Aveyron, Occitania, Francia</p>
+    <p>Conques es un pueblo medieval de piedra y pizarra encajado en una ladera sobre el valle del Dourdou, etapa histórica del Camino de Santiago por la Via Podiensis. Su abadía de Sainte-Foy es una obra cumbre del románico: el tímpano de la portada occidental, del siglo XII, despliega un Juicio Final de más de cien figuras de una expresividad extraordinaria.</p>
+    <p>El tesoro guarda la Majestad de Santa Fe, un relicario de oro y gemas de los siglos IX y X, una de las piezas de orfebrería más singulares de la Europa altomedieval. En contraste, las 104 vidrieras de Pierre Soulages, instaladas entre 1987 y 1994, bañan el interior con una luz blanca y cambiante.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="https://upload.wikimedia.org/wikipedia/commons/4/46/Pointe_Saint_Mathieu_-_Phare.jpg" style="object-position: 50% 40%" alt="Faro y abadía de la Pointe Saint-Mathieu" loading="lazy" decoding="async"><a class="ficha__credito" href="https://commons.wikimedia.org/wiki/File:Pointe_Saint_Mathieu_-_Phare.jpg" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></div>
+  <div class="ficha__texto">
+    <h3>Faro de la Pointe Saint-Mathieu</h3>
+    <p class="ficha__lugar">Plougonvelin, Finisterre, Bretaña, Francia</p>
+    <p>En el extremo occidental de Bretaña, sobre acantilados batidos por el Atlántico, el faro de Saint-Mathieu se alza junto a las ruinas de una abadía benedictina medieval. El faro, de 1835 y 37 metros de altura, convive con los arcos góticos de la iglesia abandonada en una de las estampas más insólitas de la costa francesa.</p>
+    <p>El lugar acoge también el memorial nacional a los marinos muertos por Francia, y desde el sendero costero GR 34 se domina la entrada a la rada de Brest. Al anochecer, cuando el haz del faro empieza a girar sobre las ruinas, el paisaje adquiere una intensidad casi romántica.</p>
+  </div>
+</article>
+
+<article class="ficha">
+  <div class="ficha__imagen"><img data-foto="https://upload.wikimedia.org/wikipedia/commons/f/f1/Courtyard_of_Wazir_Khan_Mosque%2C_Lahore_19.jpg" style="object-position: 50% 40%" alt="Patio de la mezquita de Wazir Khan" loading="lazy" decoding="async"><a class="ficha__credito" href="https://commons.wikimedia.org/wiki/File:Courtyard_of_Wazir_Khan_Mosque,_Lahore_19.jpg" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></div>
+  <div class="ficha__texto">
+    <h3>Mezquita de Wazir Khan</h3>
+    <p class="ficha__lugar">Ciudad amurallada de Lahore, Pakistán</p>
+    <p>La mezquita de Wazir Khan fue encargada en 1634 por Hakim Ilm-ud-din Ansari, gobernador de Lahore bajo el emperador Shah Jahan y conocido por el título de Wazir Khan, y es la más ornamentada de las mezquitas mogolas de la ciudad. Se levantó para albergar la tumba del santo sufí Miran Badshah, que todavía ocupa su patio, y pronto sustituyó a la mezquita de Maryam Zamani como principal mezquita del viernes de Lahore.</p>
+    <p>Su fama se debe al kashi-kari, el mosaico de azulejo vidriado en azules, ocres y verdes que recubre portales, nichos y minaretes con motivos florales y caligrafía coránica, junto a unos frescos interiores de gran delicadeza. Alzada sobre una plataforma en pleno bazar, con su portal abierto a la plaza de Wazir Khan y cuatro minaretes en las esquinas del patio, es la mejor puerta de entrada a la ciudad vieja de Lahore.</p>
   </div>
 </article>
 
@@ -2227,7 +2459,7 @@ h1 {
 <div class="rejilla">
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Bassiani.jpg" alt="Bassiani en Tbilisi" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Bassiani.jpg" alt="Bassiani en Tbilisi" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Bassiani en Tbilisi</h3>
     <p class="ficha__lugar">Tiflis, Georgia</p>
@@ -2237,7 +2469,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/PalaceFriendshipPeoplesTashkent.jpg" alt="Palacio de la Amistad de los Pueblos" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="PalaceFriendshipPeoplesTashkent.jpg" alt="Palacio de la Amistad de los Pueblos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Palacio de la Amistad de los Pueblos</h3>
     <p class="ficha__lugar">Taskent, Uzbekistán</p>
@@ -2247,7 +2479,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/HuevoColonSevilla.jpg" alt="Huevo de Colón de Zurab Tsereteli en Sevilla" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="HuevoColonSevilla.jpg" alt="Huevo de Colón de Zurab Tsereteli en Sevilla" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Huevo de Colón</h3>
     <p class="ficha__lugar">Sevilla, España</p>
@@ -2257,7 +2489,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Batumi.jpg" alt="Batumi" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Batumi.jpg" alt="Batumi" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Batumi</h3>
     <p class="ficha__lugar">Adjara, Georgia</p>
@@ -2267,7 +2499,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Tokyo.jpg" alt="Tokio" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Tokyo.jpg" alt="Tokio" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Tokio</h3>
     <p class="ficha__lugar">Japón</p>
@@ -2277,7 +2509,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Beirut.jpg" alt="Beirut" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="Beirut.jpg" alt="Beirut" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Beirut</h3>
     <p class="ficha__lugar">Líbano</p>
@@ -2287,7 +2519,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Pristina.jpg" alt="Pristina" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Pristina.jpg" alt="Pristina" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Pristina</h3>
     <p class="ficha__lugar">Kosovo</p>
@@ -2297,7 +2529,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/XinxiangCulturalTourismCenter.jpg" alt="Xinxiang Cultural Tourism Center" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="XinxiangCulturalTourismCenter.jpg" alt="Xinxiang Cultural Tourism Center" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Xinxiang Cultural Tourism Center</h3>
     <p class="ficha__lugar">Xinxiang, China</p>
@@ -2307,7 +2539,7 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/EarthshipsTaos.jpg" alt="Comunidades de Earthships en Taos" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="EarthshipsTaos.jpg" alt="Comunidades de Earthships en Taos" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Comunidades de Earthships (Naves Tierra) en Taos</h3>
     <p class="ficha__lugar">Nuevo México, Estados Unidos</p>
@@ -2317,7 +2549,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/EscenaUndergroundTeheran.jpg" alt="Escena underground de Teherán" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="EscenaUndergroundTeheran.jpg" alt="Escena underground de Teherán" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Escena underground de Teherán</h3>
     <p class="ficha__lugar">Teherán, Irán</p>
@@ -2327,7 +2559,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Cork.jpg" alt="Cork" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Cork.jpg" alt="Cork" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Cork</h3>
     <p class="ficha__lugar">Irlanda</p>
@@ -2337,7 +2569,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/EasternOrientalExpress.jpg" alt="Eastern &amp; Oriental Express" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="EasternOrientalExpress.jpg" alt="Eastern &amp; Oriental Express" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Eastern &amp; Oriental Express</h3>
     <p class="ficha__lugar">Malasia / Singapur</p>
@@ -2347,7 +2579,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/RuinBarsBudapest.jpg" alt="Ruin bars en Budapest" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="RuinBarsBudapest.jpg" alt="Ruin bars en Budapest" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ruin bars en Budapest</h3>
     <p class="ficha__lugar">Barrio judío, Budapest, Hungría</p>
@@ -2357,17 +2589,17 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/HarbinOperaHouse.jpg" alt="Ópera de Harbin" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="HarbinOperaHouse.jpg" alt="Ópera de Harbin" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Ópera de Harbin</h3>
     <p class="ficha__lugar">Harbin, Heilongjiang, China</p>
-    <p>La Ópera de Harbin, diseñada por el estudio MAD Architects, es una obra maestra de la arquitecatura contemporánea inspirada en el paisaje nevado del norte de China. Sus curvas fluidas de aluminio y vidrio emergen del terreno como dunas de nieve, difuminando los límites entre edificio y naturaleza.</p>
+    <p>La Ópera de Harbin, diseñada por el estudio MAD Architects, es una obra maestra de la arquitectura contemporánea inspirada en el paisaje nevado del norte de China. Sus curvas fluidas de aluminio y vidrio emergen del terreno como dunas de nieve, difuminando los límites entre edificio y naturaleza.</p>
     <p>El interior alberga dos salas de conciertos con acabados en madera y formas escultóricas. Inaugurada en 2015, se ha convertido en un icono cultural y arquitectónico, especialmente bello en invierno, cuando su silueta se funde con la nieve de la ciudad.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/HongKong.jpg" alt="Hong Kong" loading="lazy" decoding="async"><span class="ficha__estrella" role="img" aria-label="Destino favorito">★</span></div>
+  <div class="ficha__imagen"><img data-foto="HongKong.jpg" alt="Hong Kong" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Hong Kong</h3>
     <p class="ficha__lugar">Región Administrativa Especial, China</p>
@@ -2377,7 +2609,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Rotterdam.jpg" alt="Róterdam" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Rotterdam.jpg" alt="Róterdam" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Róterdam</h3>
     <p class="ficha__lugar">Países Bajos</p>
@@ -2387,7 +2619,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/GardensByTheBay.jpg" alt="Gardens by the Bay" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="GardensByTheBay.jpg" alt="Gardens by the Bay" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Gardens by the Bay</h3>
     <p class="ficha__lugar">Singapur</p>
@@ -2397,7 +2629,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/DDP.jpg" alt="Dongdaemun Design Plaza (DDP)" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="DDP.jpg" alt="Dongdaemun Design Plaza (DDP)" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Dongdaemun Design Plaza (DDP)</h3>
     <p class="ficha__lugar">Seúl, Corea del Sur</p>
@@ -2407,7 +2639,7 @@ h1 {
 </article>
 
 <article class="ficha">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Detroit.jpg" alt="Detroit" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Detroit.jpg" alt="Detroit" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Detroit</h3>
     <p class="ficha__lugar">Míchigan, Estados Unidos</p>
@@ -2417,17 +2649,17 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/CapillaRothko.jpg" alt="Capilla Rothko" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="CapillaRothko.jpg" alt="Capilla Rothko" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Capilla Rothko</h3>
     <p class="ficha__lugar">Houston, Texas, Estados Unidos</p>
-    <p>La Capilla Rothko es un espacio espiritual y artístico único, creado por Mark Rothko y el arquitecto Philip Johnson en 1971. En su interior octogonal, catorce lienzos oscuros del artista envuelven al visitante en una atmósfera de silencio, contemplación y recogimiento, más allá de credos o religiones.</p>
+    <p>La Capilla Rothko es un espacio espiritual y artístico único, inaugurado en 1971. Rothko lo concibió junto a Philip Johnson, aunque el edificio lo terminaron Howard Barnstone y Eugene Aubry. En su interior octogonal, catorce lienzos oscuros del artista envuelven al visitante en una atmósfera de silencio, contemplación y recogimiento, más allá de credos o religiones.</p>
     <p>Concebida como un lugar de meditación, derechos humanos y diálogo, la capilla recibe a personas de todo el mundo. La luz tenue, los tonos profundos y la calma radical hacen de esta obra una experiencia profundamente conmovedora y contemporánea.</p>
   </div>
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/ISS.jpg" alt="Estación Espacial Internacional" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="ISS.jpg" alt="Estación Espacial Internacional" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Estación Espacial Internacional</h3>
     <p class="ficha__lugar">Órbita terrestre baja</p>
@@ -2437,12 +2669,32 @@ h1 {
 </article>
 
 <article class="ficha ficha--favorita">
-  <div class="ficha__imagen"><img src="Fotos%20sitios/Tiangong.jpg" alt="Estación Espacial Tiangong" loading="lazy" decoding="async"></div>
+  <div class="ficha__imagen"><img data-foto="Tiangong.jpg" alt="Estación Espacial Tiangong" loading="lazy" decoding="async"></div>
   <div class="ficha__texto">
     <h3>Estación Espacial Tiangong</h3>
     <p class="ficha__lugar">Órbita terrestre baja</p>
     <p>La Estación Espacial Tiangong, cuyo nombre significa «Palacio Celestial», es la estación espacial permanente de China. En órbita desde 2021, ha sido ensamblada por módulos como el Tianhe, el Wentian y el Mengtian, y acoge a tripulaciones de taikonautas que realizan experimentos científicos y misiones de larga duración.</p>
     <p>Es el símbolo del ambicioso programa espacial chino y un nuevo capítulo en la exploración humana del espacio. Su presencia en la órbita baja terrestre representa la consolidación de una capacidad autónoma de habitar y trabajar fuera del planeta, lejos de toda frontera terrestre.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="CiudadDestruida.jpg" style="object-position: 50% 0%" alt="La ciudad destruida, de Ossip Zadkine" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>La ciudad destruida, de Ossip Zadkine</h3>
+    <p class="ficha__lugar">Róterdam, Países Bajos</p>
+    <p>«De Verwoeste Stad», la ciudad destruida, es la escultura de bronce con la que Ossip Zadkine dio forma al bombardeo alemán que arrasó el centro de Róterdam el 14 de mayo de 1940. Inaugurada en 1953 junto al muelle de Leuvehaven, representa una figura que alza los brazos al cielo con el pecho atravesado por un hueco: el corazón arrancado de la ciudad.</p>
+    <p>Su lenguaje entre cubista y expresionista convierte el dolor en grito y torsión, y la obra se cuenta entre los monumentos bélicos más poderosos del siglo XX. Verla entre los edificios nuevos de Róterdam resume la historia de una ciudad que decidió reconstruirse mirando al futuro.</p>
+  </div>
+</article>
+
+<article class="ficha ficha--favorita">
+  <div class="ficha__imagen"><img data-foto="/capilla-rosario-vence-matisse-lamina-10.jpg" alt="Interior de la Capilla del Rosario de Vence" loading="lazy" decoding="async"></div>
+  <div class="ficha__texto">
+    <h3>Capilla del Rosario de Vence</h3>
+    <p class="ficha__lugar">Vence, Costa Azul, Francia</p>
+    <p>La capilla del Rosario es la obra total de Henri Matisse: entre 1948 y 1951 diseñó para las dominicas de Vence el espacio interior, las vidrieras, los murales cerámicos, el altar, los candelabros y hasta las casullas. Nació de su amistad con la hermana Jacques-Marie, que lo había cuidado como enfermera y le había servido de modelo.</p>
+    <p>En el interior blanco, las vidrieras azules, verdes y amarillas del Árbol de la Vida derraman color sobre los murales de trazo negro: santo Domingo, la Virgen con el Niño y un Vía Crucis de dibujo casi violento. Matisse la consideró la culminación de toda una vida de trabajo.</p>
   </div>
 </article>
 
@@ -2453,5 +2705,51 @@ h1 {
 </main>
 </div>
 
+<script>
+/* Fotos: se guardan en el repositorio y se sirven reducidas.
+   En cada ficha basta con data-foto="Nombre.jpg" (carpeta «Fotos sitios»),
+   data-foto="/ruta/desde/la/raiz.jpg" para otra carpeta del repositorio
+   o data-foto="https://…" para una imagen externa (p. ej. Wikimedia Commons).
+   El encuadre se ajusta con style="object-position: X% Y%" en la etiqueta <img>
+   (X = horizontal, Y = vertical; 50% 50% es el centro, 50% 0% pega la foto arriba).
+   MODO 'proxy': wsrv.nl redimensiona y convierte a WebP al vuelo (sin tocar el repositorio).
+   MODO 'repo' : usa las miniaturas subidas a «Fotos sitios/min/» (mismo nombre, extensión .webp).
+   Si la versión reducida falla, se carga el original; si también falla, aparece «Fotografía pendiente». */
+(() => {
+  const MODO = 'proxy';
+  const CALIDAD = 82;
+  const REPO = 'https://raw.githubusercontent.com/amcr95d-debug/biblioteca-personal/HEAD/';
+  const CARPETA = 'Fotos%20sitios/';
+
+  const externa = f => /^https?:\/\//.test(f);
+  const original = f => externa(f) ? f : REPO + (f.startsWith('/') ? f.slice(1) : CARPETA + f);
+  // Cada versión cubre un marco 16:9 de w píxeles de ancho, como el recuadro de la ficha
+  // (vale igual para fotos verticales y para panorámicas), sin ampliar nunca el original.
+  const proxy = (f, w) => 'https://wsrv.nl/?url=' + encodeURIComponent(original(f)) +
+                          `&w=${w}&h=${Math.round(w * 9 / 16)}&fit=outside&we&output=webp&q=${CALIDAD}`;
+  const mini = f => REPO + CARPETA + 'min/' + f.split('/').pop().replace(/\.[^.]+$/, '.webp');
+
+  document.querySelectorAll('img[data-foto]').forEach(img => {
+    const f = img.dataset.foto;
+    img.addEventListener('load', () => img.classList.add('cargada'));
+    img.addEventListener('error', () => {
+      if (img.dataset.intento !== 'original') {
+        img.dataset.intento = 'original';
+        img.removeAttribute('srcset');
+        img.src = original(f);
+      } else {
+        img.closest('.ficha__imagen').classList.add('sin-foto');
+      }
+    });
+    if (MODO === 'repo' && !externa(f)) {
+      img.src = mini(f);
+    } else {
+      img.sizes = '(max-width: 720px) 92vw, 600px';
+      img.srcset = [800, 1200, 1800].map(w => `${proxy(f, w)} ${w}w`).join(', ');
+      img.src = proxy(f, 1200);
+    }
+  });
+})();
+</script>
 </body>
 </html>
