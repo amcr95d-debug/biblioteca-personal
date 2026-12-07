@@ -346,6 +346,38 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
 .tira-boton[aria-current="true"] .tira-marco { outline: 2px solid var(--rojo); }
 .tira-boton[aria-current="true"] .tira-etq { color: var(--claro); }
 
+/* vídeos («videos»): miniatura que carga el reproductor al pulsarla */
+.videos-obra { max-width: min(100% - 2.5rem, 46rem); margin: clamp(2.5rem, 5vw, 4rem) auto 0; }
+.videos-rot { display: block; color: var(--claro-2); margin-bottom: 1rem; }
+.video-obra { margin: 0; }
+.video-obra + .video-obra { margin-top: 2.2rem; }
+.video-marco { position: relative; aspect-ratio: 16 / 9; background: #000;
+  box-shadow: 0 2rem 4rem -2rem rgba(0,0,0,.9); }
+.video-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-boton { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0;
+  background: #000; cursor: pointer; display: block; overflow: hidden; }
+.video-boton img { width: 100%; height: 100%; object-fit: cover; opacity: .82;
+  transition: opacity .25s var(--paso); }
+.video-boton:hover img, .video-boton:focus-visible img { opacity: 1; }
+.video-play { position: absolute; top: 50%; left: 50%; width: 4.2rem; height: 4.2rem;
+  transform: translate(-50%, -50%); border-radius: 50%; background: rgba(23,22,19,.78);
+  border: 1px solid rgba(236,232,222,.45); transition: background .25s var(--paso); }
+.video-play::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: .7rem 0 .7rem 1.15rem;
+  border-color: transparent transparent transparent var(--claro); }
+.video-boton:hover .video-play, .video-boton:focus-visible .video-play { background: var(--rojo); }
+.video-dur { position: absolute; right: .6rem; bottom: .6rem; padding: .1rem .4rem;
+  background: rgba(0,0,0,.75); color: var(--claro); font-family: var(--rotulo);
+  font-size: .72rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.video-obra figcaption { margin-top: .9rem; font-size: .9rem; line-height: 1.5; color: var(--claro-2); }
+.video-tit { display: block; color: var(--claro); }
+.video-datos { display: block; font-family: var(--rotulo); font-size: .74rem; letter-spacing: .06em; margin-top: .2rem; }
+.video-obra figcaption a { display: inline-block; margin-top: .35rem; font-family: var(--rotulo);
+  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--claro-2);
+  border-bottom: 1px solid rgba(236,232,222,.3); }
+.video-obra figcaption a:hover { color: #d9745d; border-bottom-color: #d9745d; }
+.video-nota { display: block; margin-top: .5rem; font-size: .84rem; color: var(--claro-2); opacity: .9; text-wrap: pretty; }
+
 /* cabecera de la ficha */
 .obra-cab { padding: clamp(2.5rem, 5vw, 4rem) 0 0; }
 .obra-num { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1; display: block; margin-bottom: .6rem; }
@@ -482,6 +514,8 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
   .mandos, .barra, .escala, .paso-obras, .salto, .sumario { display: none !important; }
   .lamina img { max-height: 11cm; box-shadow: none; }
   .tira-marco { background: none !important; }
+  .video-marco { display: none !important; }
+  .video-obra figcaption, .video-tit { color: #444 !important; }
   .lamina figcaption, .pieza-aut, .escala-nota { color: #444 !important; }
   .seccion { break-inside: avoid; border-top: .5pt solid #999; }
   .entrada { break-inside: avoid; }
@@ -32764,6 +32798,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
           }
         ]
       }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "BsQaUyJ9XVg",
+        "titulo": "清 石濤 遊張公洞圖卷 - 狀物傳神，筆墨恣肆，縱橫排闥",
+        "canal": "書畫大觀園",
+        "anio": "2026",
+        "duracion": "2:05",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «紙本設色 46.8cm×923.8cm 大都會藝術博物館藏». No lo he visto. La longitud es mucho mayor que los 286,4 cm de la pintura; quizá cuenta también los textos del rollo. Dura solo dos minutos."
+      }
     ]
   },
   {
@@ -33514,6 +33559,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
           }
         ]
       }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "s4rqv7xOAv0",
+        "titulo": "東晉 顧愷之 女史箴圖（唐摹本）- 描繪精微，設色典雅，形象生動",
+        "canal": "書畫大觀園",
+        "anio": "2022",
+        "duracion": "8:27",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «絹本設色 26.5cm×663cm 大英博物館藏». No lo he visto. La longitud es mayor que la de esta ficha; quizá cuenta también los textos del rollo."
+      }
     ]
   },
   {
@@ -33544,17 +33600,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
       },
       {
         "clave": "Láminas",
-        "valor": "Los cinco bueyes, uno a uno, de izquierda a derecha, en las imágenes de patricksiu.org que me pasaste"
+        "valor": "Los cinco bueyes, uno a uno, de izquierda a derecha, en las imágenes de patricksiu.org que me pasaste; al final, el rollo entero"
       },
       {
         "clave": "Imagen",
-        "valor": "Portada: el rollo entero, archivo de Commons «Five Oxen.jpg» (12.558 × 500 píxeles), puesto por mí porque la imagen de la Chinese Fine Art Gallery no cargaba y en tu repositorio no hay portada de esta ficha. Las láminas, de patricksiu.org, ya van desde tu GitHub. Desde aquí no he podido ver ninguna"
+        "valor": "Portada: la imagen de la Chinese Fine Art Gallery, como pediste en diciembre de 2026. La antigua portada, el rollo entero de Commons («Five Oxen.jpg»), pasa a ser la última lámina. Las láminas de los bueyes, de patricksiu.org, van desde tu GitHub. Desde aquí no he podido ver la nueva portada; en una tanda anterior no cargaba, así que si no se ve, dímelo"
       }
     ],
     "img": {
       "drive": null,
-      "commons": "Five Oxen.jpg",
-      "url": null
+      "commons": null,
+      "url": "https://admin.chinesefineartgallery.org/public/storage/uploads/20231003/4d62b46e8240af218f2e07a252e63193.jpg"
     },
     "laminas": [
       {
@@ -33591,6 +33647,13 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
         "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/cinco-bueyes-han-huang-lamina-5.jpeg",
         "pie": "Buey 5 de izquierda a derecha (patricksiu.org).",
         "alt": "Detalle de los «Cinco bueyes»: buey 5"
+      },
+      {
+        "drive": null,
+        "commons": "Five Oxen.jpg",
+        "url": null,
+        "pie": "El rollo entero (archivo de Commons «Five Oxen.jpg», 12.558 × 500 píxeles); era la portada hasta diciembre de 2026.",
+        "alt": "El rollo entero de los «Cinco bueyes»"
       }
     ],
     "description": null,
@@ -33611,11 +33674,11 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "nota": "Datos, historia y fama."
           },
           {
-            "ref": "Chinese Fine Art Gallery. La imagen que me pasaste",
+            "ref": "Chinese Fine Art Gallery. La imagen de portada que me pasaste",
             "url": "https://admin.chinesefineartgallery.org/public/storage/uploads/20231003/4d62b46e8240af218f2e07a252e63193.jpg",
             "estado": "sin consultar",
             "acceso": "acceso abierto",
-            "nota": "No he podido verla desde aquí."
+            "nota": "Portada desde diciembre de 2026. No he podido verla desde aquí."
           },
           {
             "ref": "patricksiu.org. Las cinco imágenes de detalle que me pasaste",
@@ -33625,6 +33688,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "nota": "No he podido verlas desde aquí."
           }
         ]
+      }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "j79Bhyl18do",
+        "titulo": "唐 韓滉 五牛圖 北京故宮博物院｜Five Bulls (Tang Dynasty, Han Huang) - 高清國畫鑒賞",
+        "canal": "書畫大觀園",
+        "anio": "2020",
+        "duracion": "8:45",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «唐 韓滉 五牛圖 黃麻紙設色 20.8cm×139.8cm 北京故宮博物院藏». No lo he visto."
       }
     ]
   },
@@ -33734,6 +33808,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
           }
         ]
       }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "pEmUOh5PIpI",
+        "titulo": "北宋 王希孟 千里江山圖 北京故宮博物院｜A Panorama of Rivers and Mountains (Northern Song, Wang Ximeng) - 高清國畫鑒賞",
+        "canal": "書畫大觀園",
+        "anio": "2020",
+        "duracion": "23:03",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «北宋 王希孟 千里江山圖 絹本設色 51.5cm×1191.5cm 北京故宮博物院藏». No lo he visto. El mismo canal tiene una versión más corta, de 2026 (8:15)."
+      }
     ]
   },
   {
@@ -33802,6 +33887,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "nota": "Tu imagen; no he podido abrir la página."
           }
         ]
+      }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "P4NFLRn0L34",
+        "titulo": "北宋 張擇端 清明上河圖 - 北宋都城汴京的繁華寫照",
+        "canal": "書畫大觀園",
+        "anio": "2022",
+        "duracion": "12:47",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «絹本設色 24.8cm×528.7cm 北京故宮博物院藏». No lo he visto."
       }
     ]
   },
@@ -33886,6 +33982,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "nota": "La exposición del museo."
           }
         ]
+      }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "qCxanKk773k",
+        "titulo": "清 郎世寧 百駿圖 - 色彩濃麗，構圖繁複，形象逼肖",
+        "canal": "書畫大觀園",
+        "anio": "2020",
+        "duracion": "15:45",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «清 郎世寧 百駿圖 絹本設色 94.5cm×776.2cm 台北故宮博物院藏». No lo he visto."
       }
     ]
   },
@@ -37683,7 +37790,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
       },
       {
         "clave": "Imágenes",
-        "valor": "Quité las cuatro fotos de la web de Vence, como me dijiste, y he puesto las que me pasaste: las diez del artículo de Tessuti sobre su visita a la capilla y otras siete. La portada es la del interior con las vidrieras y los azulejos, que estaba en el artículo y volviste a pasarme aparte. Al final quedan las tres maquetas del Centre Pompidou. Las descripciones de las fotos de Tessuti son las de su web"
+        "valor": "Quité las cuatro fotos de la web de Vence, como me dijiste, y he puesto las que me pasaste: las diez del artículo de Tessuti sobre su visita a la capilla y otras siete. En diciembre de 2026 me pediste otra portada: ahora es la del altar, con las vidrieras y su luz azul y amarilla sobre el suelo de mármol (Tessuti), y la antigua, la del interior con las vidrieras y los azulejos, pasa a ser la primera lámina. La he elegido por la descripción de Tessuti, sin verla. Al final quedan las tres maquetas del Centre Pompidou. Las descripciones de las fotos de Tessuti son las de su web"
       },
       {
         "clave": "En el catálogo",
@@ -37697,9 +37804,16 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
     "img": {
       "drive": null,
       "commons": null,
-      "url": "https://cdn.sanity.io/images/rmv1ns40/production/6651e1da89baa02c622826d1f7c824d610ecbb24-3024x4032.webp?w=1600"
+      "url": "https://cdn.sanity.io/images/rmv1ns40/production/80e2f623efd30dee2221c25caa737b495bea8009-3024x4032.webp?w=1600"
     },
     "laminas": [
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://cdn.sanity.io/images/rmv1ns40/production/6651e1da89baa02c622826d1f7c824d610ecbb24-3024x4032.webp?w=1600",
+        "pie": "El interior, con las vidrieras y los azulejos (Tessuti). Era la portada hasta diciembre de 2026.",
+        "alt": "Interior de la capilla"
+      },
       {
         "drive": null,
         "commons": null,
@@ -37713,13 +37827,6 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
         "url": "https://cdn.sanity.io/images/rmv1ns40/production/d7f135367be285072555501dbee4de3b7fcc88f4-2000x3006.webp?w=1600",
         "pie": "El exterior: un edificio blanco con un emblema circular azul y figuras en la fachada; en el tejado, una pieza de hierro forjado con una media luna (Tessuti).",
         "alt": "Exterior de la capilla"
-      },
-      {
-        "drive": null,
-        "commons": null,
-        "url": "https://cdn.sanity.io/images/rmv1ns40/production/80e2f623efd30dee2221c25caa737b495bea8009-3024x4032.webp?w=1600",
-        "pie": "El altar, con las vidrieras y su luz azul y amarilla sobre el suelo de mármol (Tessuti).",
-        "alt": "El altar de la capilla"
       },
       {
         "drive": null,
@@ -38026,7 +38133,8 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
           }
         ]
       }
-    ]
+    ],
+    "imgPie": "El altar, con las vidrieras y su luz azul y amarilla sobre el suelo de mármol (Tessuti)."
   },
   {
     "slug": "tristeza-rey-matisse",
@@ -44927,6 +45035,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
           }
         ]
       }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "ZGAYRWP6bb8",
+        "titulo": "唐 周昉 揮扇仕女圖 北京故宮博物院｜Court Ladies Waving Fans (Tang Dynasty, Zhou Fang) - 高清書畫欣賞",
+        "canal": "書畫大觀園",
+        "anio": "2021",
+        "duracion": "5:35",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «唐 周昉 揮扇仕女圖 絹本設色 33.7cm×204.8cm 北京故宮博物院藏». No lo he visto."
+      }
     ]
   },
   {
@@ -45107,6 +45226,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "nota": "No he podido verla desde aquí."
           }
         ]
+      }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "XXKhwyzb6UI",
+        "titulo": "南宋 米友仁 雲山圖 美國大都會博物館｜Cloudy Mountains (Southern Song, Mi Youren) - 高清國畫欣賞",
+        "canal": "書畫大觀園",
+        "anio": "2021",
+        "duracion": "4:53",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «南宋 米友仁 雲山圖 紙本水墨 28.4cm×58.6cm 美國大都會藝術博物館藏». No lo he visto."
       }
     ]
   },
@@ -46103,6 +46233,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
           }
         ]
       }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "mZ3ndRHrkNc",
+        "titulo": "五代 黃筌 寫生珍禽圖卷 北京故宮博物院｜Birds, Insects and Turtles (The Five Dynasties, Huang Quan) - 高清國畫鑒賞",
+        "canal": "書畫大觀園",
+        "anio": "2021",
+        "duracion": "4:45",
+        "nota": "Del canal 書畫大觀園, que pasa los rollos de derecha a izquierda (lo he comprobado en el de Xia Gui). Su descripción dice: «五代 黃筌 寫生珍禽圖卷 絹本設色 41.5cm×70.8cm 北京故宮博物院藏». No lo he visto."
+      }
     ]
   },
   {
@@ -46186,6 +46327,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "nota": "No he podido verla desde aquí."
           }
         ]
+      }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "sg39yGEjAUk",
+        "titulo": "北京故宫馆藏 晋代顾恺之 洛神赋图 宋代摹本（北京甲本) Masterpiece of Chinese Painting: Nymph of the Luo River, Beijing copy A",
+        "canal": "无故事王国",
+        "anio": "2026",
+        "duracion": "7:55",
+        "nota": "De un canal pequeño. El título dice que es la copia «北京甲本» (Beijing copy A), la de 27,1 × 572,8 cm, que es la de esta ficha. He visto dos fotogramas: el rollo pasa a toda altura, pero con un rótulo arriba y una figurita superpuesta a la derecha. No lo he visto entero. El canal 書畫大觀園 tiene otro vídeo de un «洛神賦圖» del Museo del Palacio, pero de 51,2 × 1157 cm: no es esta copia."
       }
     ]
   },
@@ -49072,6 +49224,2619 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
             "estado": "verificado",
             "acceso": "acceso abierto",
             "nota": "Un dibujo de Topor de esos años en lápiz de color y tinta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "vista-remota-arroyos-montanas-xia-gui",
+    "title": "Una vista remota y pura de arroyos y montañas («Xishan qingyuan tu», 溪山清遠圖) · dinastía Song del Sur",
+    "artist": "Xia Gui (夏珪)",
+    "year": "Principios del siglo XIII (fecha aproximada; el museo no la da)",
+    "anio": 1210,
+    "tipo": "Rollo horizontal",
+    "technique": "Tinta sobre papel",
+    "dimensions": "46,5 × 889,1 cm (la pintura); la cola con los colofones, 46,5 × 467 cm",
+    "alto": 46.5,
+    "ancho": 889.1,
+    "movement": "Pintura china (dinastía Song del Sur)",
+    "location": "Museo Nacional del Palacio, Taipéi (中畫000009N000000000)",
+    "ficha": [
+      {
+        "clave": "Datos",
+        "valor": "Museo Nacional del Palacio, Taipéi, n.º 中畫000009N000000000. Pintura de 46,5 × 889,1 cm, tinta sobre papel; detrás va una cola de papel con colofones, de 46,5 × 467 cm. El museo no da fecha: pongo «principios del siglo XIII», como Britannica, por los años en que trabajó Xia Gui"
+      },
+      {
+        "clave": "El título",
+        "valor": "El tuyo, «Una vista remota y pura de arroyos y montañas», es el del vídeo de SUZURI. En chino, 溪山清遠 (Xishan qingyuan: «arroyos y montañas, claros y lejanos»). El museo lo traduce al inglés de dos maneras: «Pure and Remote Mountains and Streams» y «Pure Distance of Mountains and Streams»"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "Xia Gui (夏珪, también escrito 夏圭), nombre de cortesía Yuyu, de Qiantang (hoy Hangzhou). Según el museo, entró como pintor de la corte a finales del reinado de Xiaozong y trabajó con Ningzong (1195–1224) y Lizong. Se le emparejaba con Ma Yuan: «Ma-Xia»"
+      },
+      {
+        "clave": "La firma que falta",
+        "valor": "Según Britannica, el rollo estuvo firmado y ha perdido el tramo final, donde iba la firma. El emperador Qianlong, en el poema que escribió en la pintura en 1767, dice que no hay que lamentar que al recortarlo se perdiera el nombre"
+      },
+      {
+        "clave": "El papel",
+        "valor": "Diez pliegos unidos: el primero, de 25 cm; los demás, de unos 96 cm (China Online Museum; no lo he visto en la web del museo)"
+      },
+      {
+        "clave": "Lo que dice el museo",
+        "valor": "De derecha a izquierda se alternan montañas y agua, unas veces densas y otras vacías, con un ritmo muy marcado. Las rocas están hechas con el trazo «de hacha» (斧劈皴), pero con más agua, de modo que la tinta queda húmeda y llena de matices; las copas de los árboles, con un trazo tembloroso que da la impresión de viento"
+      },
+      {
+        "clave": "Copias",
+        "valor": "Shen Zhou lo copió en 1493; su copia también está en el Museo del Palacio Nacional. El Metropolitan tiene un rollo de época Ming, «Ten Thousand Li of the Yangzi River», que según el museo se basa en parte en este, y dice que las copias de gran tamaño que se conservan del siglo XV muestran lo popular que fue"
+      },
+      {
+        "clave": "Las láminas",
+        "valor": "Diecisiete tramos del rollo, de derecha a izquierda, sacados de las fotos del museo, que las ofrece con licencia CC BY 4.0. Los he recortado para quitar la carta de color de abajo; «Archivo completo» abre la foto entera, de 3058 × 2289 píxeles. Los tramos se solapan un poco. Los pies describen lo que yo veo en cada uno. La última lámina es el rollo entero en una sola imagen, de Commons. El museo tiene además otra serie de fotos del rollo, en diecinueve tramos, y fotos de los colofones; no las he puesto"
+      },
+      {
+        "clave": "Rejilla",
+        "valor": "En el catálogo se ve el tramo 14, el de los picos; al abrir la ficha se empieza por el tramo 1"
+      },
+      {
+        "clave": "Vídeos",
+        "valor": "Debajo de las láminas: el tuyo y otro del canal 書畫大觀園. Si abres el catálogo desde tu GitHub, el vídeo se reproduce en la página al pulsar la miniatura; si abres el HTML como archivo en tu ordenador, YouTube no deja reproducirlo dentro y se abre en YouTube"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": null,
+      "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAA",
+      "region": "pct:0,0,100,94"
+    },
+    "imgPie": "Tramo 1 de 17. Descripción mía: el principio del rollo, a la derecha: rocas y árboles al pie de una ladera y, a la derecha, el papel del montaje.",
+    "imgCorto": "1",
+    "miniatura": {
+      "drive": null,
+      "commons": null,
+      "url": null,
+      "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAN",
+      "region": "pct:0,0,100,94"
+    },
+    "laminasVista": "rejilla",
+    "laminas": [
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAB",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 2 de 17. Descripción mía: un pino retorcido sobre una roca y, detrás, una llanura entre la niebla.",
+        "alt": "Tramo 2 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "2"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAC",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 3 de 17. Descripción mía: un bosque espeso de pinos con edificios entre los árboles y unas figuras abajo; arriba a la izquierda empieza el poema de Qianlong.",
+        "alt": "Tramo 3 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "3"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAD",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 4 de 17. Descripción mía: el final del poema, con sus sellos; un pino sobre un promontorio, un edificio entre los árboles y barcas de vela en el agua.",
+        "alt": "Tramo 4 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "4"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAE",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 5 de 17. Descripción mía: una colina entre la niebla, con árboles en la orilla.",
+        "alt": "Tramo 5 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "5"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAF",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 6 de 17. Descripción mía: casi todo agua y niebla; a lo lejos, una orilla baja.",
+        "alt": "Tramo 6 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "6"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAG",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 7 de 17. Descripción mía: barcas pequeñas a lo lejos y cañas en primer término; arriba, un sello grande.",
+        "alt": "Tramo 7 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "7"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAH",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 8 de 17. Descripción mía: un acantilado enorme con árboles en lo alto y unas figuras diminutas al pie.",
+        "alt": "Tramo 8 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "8"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAI",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 9 de 17. Descripción mía: picos con pinos y, al fondo, un pico afilado.",
+        "alt": "Tramo 9 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "9"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAJ",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 10 de 17. Descripción mía: un puente cubierto, con un pabellón en medio, entre dos grupos de árboles.",
+        "alt": "Tramo 10 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "10"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAK",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 11 de 17. Descripción mía: montañas que se alzan detrás de una arboleda.",
+        "alt": "Tramo 11 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "11"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAL",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 12 de 17. Descripción mía: laderas suaves entre la niebla; arriba, un sello grande.",
+        "alt": "Tramo 12 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "12"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAM",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 13 de 17. Descripción mía: riscos a la izquierda y un pinar espeso con edificios; arriba a la derecha, un sello.",
+        "alt": "Tramo 13 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "13"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAN",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 14 de 17. Descripción mía: picos altos y verticales entre la niebla.",
+        "alt": "Tramo 14 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "14"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAO",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 15 de 17. Descripción mía: rocas y pinos en primer término; montañas detrás.",
+        "alt": "Tramo 15 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "15"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAP",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 16 de 17. Descripción mía: montañas lejanas entre la niebla y, abajo, una roca y una cerca junto a la orilla.",
+        "alt": "Tramo 16 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "16"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": null,
+        "iiif": "https://iiifod.npm.gov.tw/iiif/2/C2A%2FC2A000009N000000000PAQ",
+        "region": "pct:0,0,100,94",
+        "pie": "Tramo 17 de 17. Descripción mía: el final del rollo, a la izquierda: árboles junto a una cerca, varios sellos y, después, el papel del montaje.",
+        "alt": "Tramo 17 de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "17"
+      },
+      {
+        "drive": null,
+        "commons": "溪山清远图.jpg",
+        "url": null,
+        "pie": "El rollo entero en una sola imagen (Commons, 24.557 × 1.210 píxeles). Aquí se ve como una franja muy fina: «Archivo completo» la abre a tamaño real. La ficha de Commons la saca de una web china de documentos compartidos y la describe mal, como «hanging scroll» (rollo vertical) y «设色» (en color).",
+        "alt": "El rollo entero de «Una vista remota y pura de arroyos y montañas», de Xia Gui",
+        "corto": "Entero"
+      }
+    ],
+    "videosTitulo": "El rollo entero, en vídeo",
+    "videos": [
+      {
+        "youtube": "a90r7AbYyGw",
+        "titulo": "Práctica de Meditación con una Pintura de Xia Gui (夏圭), Dinastía Song (zen art for meditation).",
+        "canal": "SUZURI Escuela de pintura japonesa zen, sumi-e",
+        "anio": "2023",
+        "duracion": "21:33",
+        "nota": "El que me pasaste. Según tu mensaje, recorre el rollo entero de derecha a izquierda; yo no lo he visto entero. De su descripción sale el título en español de esta ficha."
+      },
+      {
+        "youtube": "-_czdB4jM34",
+        "titulo": "南宋 夏圭 溪山清遠圖 - 蒼茫浩渺，空靈毓秀，筆致犀利清潤",
+        "canal": "書畫大觀園",
+        "anio": "2022",
+        "duracion": "14:22",
+        "nota": "Otro recorrido del rollo. He visto un fotograma al medio minuto: el principio del rollo, a toda altura y sin rótulos. No lo he visto entero."
+      }
+    ],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [
+      {
+        "author": "El emperador Qianlong",
+        "year": "1767",
+        "source": "Poema escrito en la propia pintura; transcripción del Museo del Palacio Nacional. La traducción es mía y aproximada",
+        "url": "https://digitalarchive.npm.gov.tw/Painting/Content?pid=30&Dept=P",
+        "text": "焦墨踈皴有古風。\n夏家家法撫吟中。\n神情自是清而遠。\n骨格兼饒秀且雄。\n僧寺幾區心與净。\n客帆千里目難窮。\n漫嫌割截失名氏。\n慘淡經營孰解同。\n丁亥仲春月御題。",
+        "lang": "zh",
+        "verso": true,
+        "trad": "Tinta seca, trazos ralos: tiene el aire de los antiguos.\nRepaso, recitando, el método de la casa de Xia.\nSu espíritu es de por sí puro y lejano;\nsu osamenta, fina y a la vez vigorosa.\nUnos cuantos monasterios: el corazón se limpia con ellos;\nvelas de viajeros a mil li: la vista no alcanza su fin.\nNo lamentes que, al recortarlo, se perdiera el nombre:\nuna composición tan trabajada, ¿quién sabría hacer otra igual?\nEscrito por el emperador a mediados de la primavera del año dinghai [1767]."
+      }
+    ],
+    "notas": "**La obra**\nUn rollo de casi nueve metros, en tinta sobre papel, en el que se suceden montañas, bosques, templos, puentes y grandes extensiones de agua y niebla. Es la obra más conocida de Xia Gui y está en el Museo del Palacio Nacional de Taipéi.\n\n**Lo que no he podido comprobar**\n- La fecha: el museo no la da.\n- Los diez pliegos de papel: el dato sale de China Online Museum.\n- El orden de las láminas: sigo la numeración de las fotos del museo (1 a 17). Coincide con el orden del rollo por los solapes entre fotos y por el montaje que se ve al principio y al final.\n- Los vídeos: no los he visto enteros.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Museo Nacional del Palacio, Taipéi. «宋夏珪溪山清遠 卷» (中畫000009N000000000)",
+            "url": "https://digitalarchive.npm.gov.tw/Painting/Content?pid=30&Dept=P",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Número, medidas de la pintura y de la cola, papel, poema de Qianlong, textos del museo en chino, inglés y japonés y su bibliografía. No da fecha."
+          },
+          {
+            "ref": "Museo Nacional del Palacio. Manifiesto IIIF del rollo",
+            "url": "https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=30&dept=P",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Las 48 fotos del rollo y de los colofones, en dos series. De aquí salen las láminas."
+          },
+          {
+            "ref": "Museo Nacional del Palacio, Open Data. «宋夏珪溪山清遠 卷»",
+            "url": "https://theme.npm.edu.tw/opendata/DigitImageSets.aspx?sNo=04015194",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La licencia CC BY 4.0 de las fotos. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "Britannica. «Xia Gui»",
+            "url": "https://www.britannica.com/biography/Xia-Gui",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Que el rollo estuvo firmado y ha perdido el tramo final con la firma, y la fecha de principios del siglo XIII. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "China Online Museum. «Remote View of Streams and Hills»",
+            "url": "https://www.chinaonlinemuseum.com/painting-xia-gui-streams-and-hills.php",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Los diez pliegos de papel y sus medidas."
+          },
+          {
+            "ref": "Wikimedia Commons. «溪山清远图.jpg» (visto en una copia de la página)",
+            "url": "https://commons.wikimedia.org/wiki/File:%E6%BA%AA%E5%B1%B1%E6%B8%85%E8%BF%9C%E5%9B%BE.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El rollo entero en una imagen, de 24.557 × 1.210 píxeles."
+          },
+          {
+            "ref": "SUZURI Escuela de pintura japonesa zen, sumi-e. «Práctica de Meditación con una Pintura de Xia Gui (夏圭), Dinastía Song» (vídeo, 2023)",
+            "url": "https://www.youtube.com/watch?v=a90r7AbYyGw",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "El vídeo que me pasaste. He leído el título y la descripción; no lo he visto entero."
+          }
+        ]
+      },
+      {
+        "seccion": "Para leer más",
+        "entradas": [
+          {
+            "ref": "Metropolitan Museum of Art. «Second half of Ten Thousand Li of the Yangzi River»",
+            "url": "https://www.metmuseum.org/art/collection/search/45674",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Un rollo Ming basado en parte en el de Xia Gui; habla de las copias de gran tamaño del siglo XV. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "Museo Nacional del Palacio (catálogo de Archivos Digitales de Taiwán). Shen Zhou, copia del rollo de Xia Gui (1493)",
+            "url": "https://catalog.digitalarchives.tw/item/00/10/8d/fc.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La copia de Shen Zhou, con el texto del museo."
+          },
+          {
+            "ref": "譚旦冏, «夏珪溪山清遠的筆法和章法», 東吳大學中國藝術史集刊 4 (1975), pp. 1–31",
+            "url": null,
+            "estado": "de segunda mano",
+            "acceso": "sin digitalizar",
+            "nota": "El trazo y la composición del rollo. Está en la bibliografía del museo."
+          },
+          {
+            "ref": "施純琳, «夏珪《溪山清遠》圖卷研究», tesis de máster, Instituto de Historia del Arte de la Universidad Nacional de Taiwán, 1997",
+            "url": null,
+            "estado": "de segunda mano",
+            "acceso": "sin digitalizar",
+            "nota": "Un estudio entero del rollo. Está en la bibliografía del museo."
+          },
+          {
+            "ref": "何傳馨, «宋夏珪溪山清遠 卷», en «文藝紹興：南宋藝術與文化‧書畫卷», Taipéi, Museo Nacional del Palacio, 2010, pp. 220–226 y 367",
+            "url": null,
+            "estado": "de segunda mano",
+            "acceso": "sin digitalizar",
+            "nota": "La ficha del catálogo de la gran exposición del museo sobre los Song del Sur. Está en la bibliografía del museo."
+          },
+          {
+            "ref": "李玉珉, «宋夏圭溪山清遠», 故宮文物月刊 300 (marzo de 2008), pp. 26–27",
+            "url": null,
+            "estado": "de segunda mano",
+            "acceso": "sin confirmar",
+            "nota": "Artículo breve del museo. Está en su bibliografía; no sé si está en línea."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "banpo-miaodigou-ceramica-yangshao",
+    "title": "Banpo y Miaodigou: cerámica pintada de la cultura de Yangshao (半坡與廟底溝)",
+    "artist": "Alfareros anónimos de la cultura de Yangshao (tipos Banpo y Miaodigou)",
+    "year": "Entre el V y el IV milenio a. C. (fecha aproximada)",
+    "anio": -4500,
+    "tipo": "Ficha conjunta (cerámicas de varios yacimientos)",
+    "technique": "Cerámica pintada (barro rojo con decoración en negro y otros pigmentos), sin comprobar pieza a pieza",
+    "dimensions": "Botella 3: 29 cm de alto (He Chuan); las otras, sin comprobar",
+    "alto": null,
+    "ancho": null,
+    "movement": "Neolítico chino (cultura de Yangshao)",
+    "location": "Botella 2: Museo de Historia de Shaanxi, Xi'an (según Commons). Botella 3: Museo de Banpo, Xi'an (según He Chuan). Botella 1: quizá Museo de Historia de Shaanxi (sin confirmar). Las demás piezas del texto, sin comprobar",
+    "ficha": [
+      {
+        "clave": "Qué es",
+        "valor": "Una ficha conjunta, como pediste, a partir del texto en chino que me pasaste: cerámica pintada de dos yacimientos neolíticos de la cultura de Yangshao, Banpo (Xi'an, Shaanxi) y Miaodigou (distrito de Shan, Henan)"
+      },
+      {
+        "clave": "Las imágenes",
+        "valor": "Las tres botellas de Jiangzhai ya están, con las siete imágenes que has subido a tu GitHub, agrupadas por botella: la 1 tiene medias lunas, la 2 es el búho que guiña y la 3 tiene varias cabezas de pájaro. La portada es la botella 2, como pediste, y por eso su grupo va el primero; detrás van la 1 y la 3. En el grupo de la 2 he añadido la foto de Commons «Shijia hu.jpg» que me pasaste. Las he visto y las descripciones son mías. Siguen faltando las demás piezas de las que habla el texto: el cuenco con ciervos y el motivo geométrico de Banpo; los motivos vegetales, los de tejido y los parecidos a los de Dawenkou, de Miaodigou. La imagen del blog de Foxy-Wolff que iba de portada la he quitado"
+      },
+      {
+        "clave": "Las fechas de tu texto",
+        "valor": "Banpo: la fecha de carbono más antigua, 6065 ± 110 años antes del presente; Miaodigou: 5230 ± 100. No las he comprobado. Una revista de Shanghái (Xinmin Weekly, 2021) da para piezas de Jiangzhai del Museo de Banpo «4800–3600 a. C.»"
+      },
+      {
+        "clave": "Las tres botellas de Jiangzhai",
+        "valor": "Las tres son de Jiangzhai, en Lintong, cerca de Xi'an. Jiangzhai lo excavó el Museo de Banpo en once campañas, entre 1972 y 1979 (Nanfang wenwu, 2022). El Museo de Arte de Harvard da las botellas de calabaza pintadas de Jiangzhai como de la fase de Shijia, excavadas en 1975 y guardadas en el Museo de Historia de Shaanxi"
+      },
+      {
+        "clave": "Botella 1: la de las medias lunas",
+        "valor": "No la he identificado. No tiene forma de calabaza: tiene la boca ancha y plana y el cuerpo ovoide, sin asas a la vista, así que lo de «葫蘆瓶» de tu texto no le va del todo. En Commons hay otra foto, «Shijia pot with animal face or mask.1975.jpg»: una vasija (hu) de 27,8 cm, de la fase de Shijia, excavada en 1975 en Jiangzhai y guardada en el Museo de Historia de Shaanxi, con una decoración que se lee como máscara o cabeza de animal (la ficha cita el libro de Li Zhiyan, Virginia L. Bower y He Li, «Chinese Ceramics», Yale, 2010, p. 55). Podría ser esta; tampoco he podido ver esa foto"
+      },
+      {
+        "clave": "Botella 2: el búho que guiña",
+        "valor": "Según me dices, es la de la foto de Wikimedia Commons «Shijia hu.jpg». Commons la describe como una vasija (hu) de la fase de Shijia, con el cuello en forma de vasija pequeña, dos asas perforadas y una decoración que quizá sea una máscara; dice que «probablemente» se excavó en Jiangzhai y que está en el Museo de Historia de Shaanxi, en Xi'an. No da medidas ni número de inventario, y yo no he podido abrir la foto desde aquí"
+      },
+      {
+        "clave": "Botella 3: la de las cabezas de pájaro",
+        "valor": "Es la única que he podido identificar con cierta seguridad. Es la que la bibliografía china llama «botella de calabaza con pájaros y peces» (鸟鱼纹彩陶葫芦瓶). Según He Chuan (2018), apareció en 1972 en un hoyo de desechos de Jiangzhai, rota pero restaurable, con el número ZHT14H467:1: 29 cm de alto, 3,5 cm de boca, 14,5 cm de panza y 6,5 cm de base, de barro rojo fino, con dos asas perforadas. Está en el Museo de Banpo. El informe de excavación dice que lleva la boca pintada de negro, un pájaro en cada cara y, en los costados, un pez en uno y un motivo geométrico en el otro. He Chuan lee las dos caras como una cara humana: los tres triángulos de arriba son un tocado, los ojos son rectangulares con una raya por pupila, la nariz es una cabeza de pájaro con el pico hacia arriba y las asas hacen de orejas; debajo se repite el motivo al revés. Por eso propone llamarla «botella de calabaza con cara humana, pájaros y peces». Lo que se ve en tus fotos (los tres triángulos, las franjas, la cabeza de pájaro, las grietas de la restauración) encaja con esa descripción. Una web oficial china da para una «botella de calabaza con peces y pájaros» de Jiangzhai 25 cm de alto; no sé si es la misma"
+      },
+      {
+        "clave": "¿Banpo o Shijia?",
+        "valor": "Tu texto dice que las tres son del tipo Banpo, y Harvard y He Chuan, de la fase de Shijia. No es exactamente un error: los excavadores de Jiangzhai consideraron al principio los enterramientos de tipo Shijia como la «fase tardía del tipo Banpo» (Nanfang wenwu, 2022). Hoy se suele tratar Shijia como un tipo propio, posterior a Banpo y anterior a Miaodigou; He Chuan lo fecha hace 6300–6000 años, es decir, hacia 4300–4000 a. C."
+      },
+      {
+        "clave": "El texto inglés",
+        "valor": "El de Foxy-Wolff habla de tu segunda botella. Tiene dos errores que te señalo sin tocarlo. El primero es «Yangshoo» por «Yangshao». El segundo, que llama a la pieza «Banshan Yangshoo or Gansu Jar»: Banshan es una fase de la cultura de Majiayao, en Gansu, posterior; Jiangzhai está en Shaanxi y es de los tipos Banpo y Shijia (lo de Majiayao lo digo de memoria). Su fecha, «del IV al III milenio a. C.», es demasiado tardía para una botella de Shijia. Lo de la «forma bulbosa» y las «asas pequeñas» sí le va a tu botella 2. No sé si la imagen de su blog es la misma pieza"
+      },
+      {
+        "clave": "Mejor que la ficha",
+        "valor": "Sigue siendo una ficha temporal: faltan las imágenes de las demás piezas del texto y la identificación segura de las botellas 1 y 2"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija222.jpg"
+    },
+    "laminas": [
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija2.jpg",
+        "pie": "Botella 2, escaneo antiguo (vasija2.jpg). La misma pieza y la misma cara que la foto de museo; aquí los colores salen más saturados.",
+        "alt": "Botella 2 de Jiangzhai, escaneo antiguo",
+        "corto": "Escaneo",
+        "grupo": "Botella 2 · el búho que guiña"
+      },
+      {
+        "drive": null,
+        "commons": "Shijia hu.jpg",
+        "url": null,
+        "pie": "Botella 2, la foto de Wikimedia Commons «Shijia hu.jpg» que me pasaste. Commons la describe como una botella de la fase de Shijia con el cuello en forma de vasija pequeña, dos asas perforadas y decoración de máscara, «probablemente» de Jiangzhai, en el Museo de Historia de Shaanxi. Desde aquí no he podido verla; si es la misma foto que la de museo (vasija222), sobra una de las dos.",
+        "alt": "Botella 2 de Jiangzhai en Wikimedia Commons",
+        "corto": "Commons",
+        "grupo": "Botella 2 · el búho que guiña"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija11.jpg",
+        "pie": "Botella 1, foto de catálogo (vasija11.jpg). Descripción mía: boca ancha y plana; en el cuerpo, dos óvalos con dos círculos con punto, como dos pares de ojos, uno arriba y otro abajo; entre ellos, tres bandas en V; a los lados, medias lunas.",
+        "alt": "Botella 1 de Jiangzhai, foto de catálogo",
+        "corto": "Catálogo",
+        "grupo": "Botella 1 · la de las medias lunas"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija111.webp",
+        "pie": "Botella 1, en una vitrina (vasija111.webp). Descripción mía: la misma decoración de óvalos con ojos y bandas en V; la parte de abajo está más desvaída. Parece la misma pieza que la foto de catálogo, pero no lo puedo asegurar.",
+        "alt": "Botella 1 de Jiangzhai en una vitrina",
+        "corto": "Vitrina",
+        "grupo": "Botella 1 · la de las medias lunas"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija1.jpg",
+        "pie": "Botella 1, detalle del cuerpo (vasija1.jpg). Descripción mía: las medias lunas, los dos óvalos con ojos y, abajo a la izquierda, una forma de hoja.",
+        "alt": "Detalle de la botella 1 de Jiangzhai",
+        "corto": "Detalle",
+        "grupo": "Botella 1 · la de las medias lunas"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija33.jpg",
+        "pie": "Botella 3, foto en color (vasija33.jpg). Descripción mía: boca negra en forma de vasija pequeña, cuerpo alargado con dos asitas perforadas y grietas de una restauración. Arriba, tres triángulos negros; debajo, franjas horizontales y, en el centro, una cabeza de pájaro con el ojo redondo; abajo, otra forma parecida, invertida.",
+        "alt": "Botella 3 de Jiangzhai: las cabezas de pájaro",
+        "corto": "Color",
+        "grupo": "Botella 3 · las cabezas de pájaro"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/vasija3.jpg",
+        "pie": "Botella 3, escaneo antiguo de un libro (vasija3.jpg; abajo a la derecha lleva el número 7). La misma pieza y la misma cara.",
+        "alt": "Botella 3 de Jiangzhai, escaneo antiguo",
+        "corto": "Escaneo",
+        "grupo": "Botella 3 · las cabezas de pájaro"
+      }
+    ],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [
+      {
+        "author": "Fuente sin identificar (el texto en chino que me pasaste)",
+        "year": null,
+        "source": null,
+        "url": null,
+        "lang": "zh",
+        "verso": false,
+        "text": "半坡與廟底溝\n這是兩個地名，半坡是指陝西西安半坡村，1953年因新石器文化遺址的發現而得名，陶器的紋飾以動物紋和幾何形紋為主，碳素測定最早距今6065±110年，是中原地區較早時期的彩陶。\n動物紋：最有名的就是人面魚紋和魚紋、鳥紋、蛙紋等，有關圖片已經在前面秀過了，尚未秀出的是鹿紋，在此秀一張。\n幾何紋：在數學與彩陶中已經秀了一張，此處再秀一張。\n\n左側三圖是半坡類型彩陶葫蘆瓶，陝西省臨潼姜寨出土，是同一位藝術家的手筆（或者說是同一個工作坊），像剪紙、像臉譜、像現代畫。將幾何圖形作繪畫性的運用，搭配得非常巧妙，其中也有一些象形部分，如第一圖有月牙，第二圖是睜一隻眼閉一隻眼的貓頭鷹，第三圖是數隻鳥頭。\n像什麼不重要，重要的是它有一種炯炯有神的氣勢。\n\n廟底溝是1953年在河南陝縣廟底溝所發現的遺址，碳素測定距今5230±100年，比半坡要晚。\n紋飾有植物紋、動物紋、編織紋、幾何形紋。\n鳥紋圖案在畫鳥一節已經秀過，現在專秀植物紋，這植物紋真美啊！\n\n此處是編織紋加幾何紋\n\n植物紋與大汶口類型相似\n\n返回",
+        "trad": "Banpo y Miaodigou\nSon dos topónimos. Banpo es la aldea de Banpo, en Xi'an (Shaanxi), que tomó nombre [como yacimiento] en 1953 por el hallazgo de un asentamiento neolítico. Su cerámica se decora sobre todo con motivos animales y geométricos; la datación por carbono da como fecha más antigua 6065 ± 110 años antes del presente. Es una de las cerámicas pintadas más tempranas de las Llanuras Centrales.\nMotivos animales: los más famosos son el rostro humano con peces, los peces, los pájaros, las ranas, etc. Las imágenes ya las enseñé antes; me queda el ciervo, del que pongo una aquí.\nMotivos geométricos: ya enseñé uno en «Las matemáticas y la cerámica pintada»; aquí pongo otro.\n\nLas tres imágenes de la izquierda son botellas pintadas en forma de calabaza del tipo Banpo, halladas en Jiangzhai (Lintong, Shaanxi), de la mano de un mismo artista (o de un mismo taller): parecen papel recortado, máscaras de ópera, pintura moderna. Usan las figuras geométricas como pintura, combinadas con mucho ingenio, y tienen también partes figurativas: en la primera hay una media luna; la segunda es un búho que abre un ojo y cierra el otro; la tercera, varias cabezas de pájaro.\nNo importa a qué se parezcan; lo que importa es que tienen una fuerza de mirada viva, de ojos que brillan.\n\nMiaodigou es un yacimiento hallado en 1953 en Miaodigou, distrito de Shan (Henan); la datación por carbono da 5230 ± 100 años antes del presente, más tarde que Banpo.\nLos motivos son vegetales, animales, de tejido y geométricos.\nLos pájaros ya los enseñé en el apartado sobre pintar pájaros; ahora enseño solo los motivos vegetales. ¡Qué bonitos son!\n\nAquí, motivos de tejido con motivos geométricos.\n\nMotivos vegetales parecidos a los del tipo Dawenkou.\n\nVolver"
+      },
+      {
+        "author": "Foxy-Wolff, «Gansu Jars of Neolithic China» (blog)",
+        "year": "2015",
+        "source": "foxywolff.wordpress.com",
+        "url": "https://foxywolff.wordpress.com/2015/02/17/gansu-jars-of-neolithic-china/",
+        "lang": "en",
+        "verso": false,
+        "text": "This jar was found in the Jiangzhai Village and has many of the distinctive characteristics of the Banshan Yangshoo or Gansu Jars.  Bulbous shape, small handles and free flowing dynamic brushwork are all characteristics of this work.  In addition, these pots were light and well made, which is one of the reasons for the large number of these that have survived the many years since their creation (from the 4th to the 3rd millennium BCE)  These were thought to have been built quickly with an eye for function.  The majority of those that survive were used as burial jars.",
+        "trad": "Esta vasija se encontró en la aldea de Jiangzhai y tiene muchos de los rasgos característicos de las vasijas Banshan Yangshoo, o vasijas de Gansu: forma bulbosa, asas pequeñas y una pincelada suelta y dinámica son rasgos de esta obra. Además, estas vasijas eran ligeras y estaban bien hechas, que es una de las razones de que se hayan conservado tantas a lo largo de los años desde que se hicieron (del IV al III milenio a. C.). Se cree que se hacían deprisa y pensando en su uso. La mayoría de las que se conservan sirvieron de urnas funerarias."
+      }
+    ],
+    "notas": "**La obra**\nCerámica pintada de dos yacimientos neolíticos del Yangshao: Banpo, con sus peces, rostros y ciervos, y Miaodigou, con sus motivos vegetales. En medio, tres botellas de Jiangzhai que el texto atribuye a un mismo taller: una con medias lunas y pares de ojos, otra con un búho que guiña y otra con cabezas de pájaro que un estudioso lee como una cara humana.\n\n**Cómo se ve aquí**\nLa ficha abre con la botella 2 y, debajo, las ocho imágenes agrupadas por botella: primero la 2, luego la 1 y la 3. Al pulsar una, pasa al visor de arriba.\n\n**Lo que falta**\n- Las imágenes de las demás piezas del texto: el ciervo, el motivo geométrico y los motivos de Miaodigou.\n\n**Lo que no he podido comprobar**\n- Qué pieza de museo es la botella 1, y las medidas de las botellas 1 y 2.\n- Si la foto de Commons de la botella 2 es la misma que la de museo.\n- Si las tres fotos de la botella 1 son de la misma pieza.\n- La altura de la botella 3: 29 cm según He Chuan, 25 cm según otra web.\n- Las fechas de carbono de tu texto chino.\n- De qué página sale tu texto chino (dice «volver» al final, que parece un enlace de la página).\n\nLas descripciones de las botellas son mías, a partir de tus imágenes.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Foxy-Wolff. «Gansu Jars of Neolithic China» (blog, 17 de febrero de 2015)",
+            "url": "https://foxywolff.wordpress.com/2015/02/17/gansu-jars-of-neolithic-china/",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "El texto inglés sobre la segunda botella. La imagen de su blog ya no se usa en la ficha; no sé si es la misma pieza."
+          },
+          {
+            "ref": "何川 (He Chuan), «人面鸟鱼纹葫芦瓶», 黄河·黄土·黄种人 (华夏文明), 2018, n.º 6 (en fx361.com)",
+            "url": "https://m.fx361.com/news/2018/0704/13513225.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La botella 3: hallazgo, número, medidas, museo, la descripción del informe y su lectura como cara humana. Una parte del artículo es de pago; he leído lo que se ve."
+          },
+          {
+            "ref": "Wikimedia Commons. «Shijia pot with animal face or mask.1975.jpg»",
+            "url": "https://commons.wikimedia.org/wiki/File:Shijia_pot_with_animal_face_or_mask.1975.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Una vasija de Jiangzhai de 27,8 cm en el Museo de Historia de Shaanxi; quizá la botella 1. Lo he visto en el fragmento del buscador; no he visto la foto."
+          },
+          {
+            "ref": "Wikimedia Commons. «Shijia hu.jpg»",
+            "url": "https://commons.wikimedia.org/wiki/File:Shijia_hu.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La botella 2, según me dices: botella con cuello en forma de vasija y dos asas perforadas, «probablemente» de Jiangzhai, en el Museo de Historia de Shaanxi. Ahora va como lámina. Lo he visto en el fragmento del buscador; no he podido abrir la foto."
+          },
+          {
+            "ref": "«中国氏族聚落考古的典范——姜寨遗址发掘的主要成就与研究的反思», 南方文物 (Nanfang wenwu), 2022, n.º 4 (en cssn.cn)",
+            "url": "https://www.cssn.cn/kgxc/kgxc_kgxl/202302/t20230215_5588322.shtml",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Las once campañas de excavación de Jiangzhai (1972–1979) y la primera clasificación de los enterramientos de tipo Shijia como fase tardía de Banpo."
+          },
+          {
+            "ref": "Zhihu, «博物馆Vol.190 | 西安半坡博物馆»",
+            "url": "https://zhuanlan.zhihu.com/p/679630117",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La botella 3 entre las piezas destacadas del Museo de Banpo: una cabeza de pájaro en cada cara, un pez en un costado y triángulos en el otro. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "China Culture. «Jiangzhai Site»",
+            "url": "http://en.chinaculture.org/library/2008-01/15/content_39109.htm",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Una botella de calabaza con peces y pájaros de Jiangzhai, de 25 cm."
+          },
+          {
+            "ref": "Xinmin Weekly (新民周刊), reportaje sobre el Yangshao, 1 de noviembre de 2021 (PDF)",
+            "url": "https://img1.xinmin.cn/xmzk/2021-11-01/631101.pdf",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Piezas de Jiangzhai en el Museo de Banpo, 4800–3600 a. C. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "Harvard Art Museums. «Gourd-shaped bottle», 2006.170.9",
+            "url": "https://hvrd.art/o/99543",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Una botella de calabaza pintada de la fase de Shijia, hacia 4000 a. C.; compara con las de Jiangzhai excavadas en 1975, en el Museo de Historia de Shaanxi."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Botella 2, foto de museo (vasija222.jpg). Descripción mía: boca en forma de vasija pequeña, ennegrecida y con manchas blanquecinas; dos asitas perforadas; en el cuerpo, bajo unas bandas en V, una gran curva negra que encierra dos «ojos»: a la izquierda, uno cerrado, como dos hojas negras; a la derecha, uno redondo y abierto. Es el búho que guiña de tu texto.",
+    "imgCorto": "Museo",
+    "imgGrupo": "Botella 2 · el búho que guiña",
+    "laminasVista": "rejilla"
+  },
+  {
+    "slug": "dos-melocotones-tres-guerreros-shaogou-61",
+    "title": "Dos melocotones y tres guerreros («Er tao sha san shi», 二桃殺三士) · dinastía Han Occidental",
+    "artist": "Pintor anónimo de la tumba n.º 61 de Shaogou (Luoyang)",
+    "year": "Finales de los Han Occidentales, siglo I a. C. (fecha aproximada)",
+    "anio": -50,
+    "tipo": "Pintura mural de tumba (copia lineal)",
+    "technique": "Pintura mural; la imagen es un calco o copia lineal en blanco y negro",
+    "dimensions": "Medidas sin comprobar",
+    "alto": null,
+    "ancho": null,
+    "movement": "Pintura funeraria Han",
+    "location": "Museo de Tumbas Antiguas de Luoyang (洛阳古墓博物馆), donde se trasladó y reconstruyó la tumba",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "«La imagen parece corresponder a un calco o copia lineal de una pintura mural de la dinastía Han Occidental procedente de la tumba n.º 61 de Shaogou (Luoyang), que suele asociarse con el relato histórico de «Dos melocotones y tres guerreros» (Er tao sha san shi)»"
+      },
+      {
+        "clave": "La historia",
+        "valor": "Del «Yanzi chunqiu» («Primaveras y otoños del maestro Yan»): el duque Jing de Qi tenía tres guerreros soberbios, Gongsun Jie, Tian Kaijiang y Gu Yezi. El ministro Yan Ying le aconsejó darles dos melocotones para que se los repartieran según sus méritos; los tres acabaron quitándose la vida por vergüenza. La expresión significa hoy «deshacerse de alguien con una treta» (Wikipedia en chino)"
+      },
+      {
+        "clave": "La tumba",
+        "valor": "La tumba n.º 61 de Shaogou es de finales de los Han Occidentales, siglo I a. C. (Biblioteca de la Universidad de Utah, a partir del libro de Wu Hung de 2010). Se trasladó al Museo de Tumbas Antiguas de Luoyang, que abrió en 1987 con el nombre de «Museo de Tumbas Antiguas», pasó a llamarse «Museo de Arte Antiguo de Luoyang» y ha recuperado el primer nombre; según una antigua trabajadora del museo, esta tumba es de las más famosas que guarda"
+      },
+      {
+        "clave": "En la misma tumba",
+        "valor": "Otra pintura de la tumba se identifica con el banquete de Hongmen (archivo de Commons «Hongmen Banquet Luoyang Museum.png»)"
+      },
+      {
+        "clave": "La imagen",
+        "valor": "Esto lo describo yo, a partir de la imagen: es un dibujo a línea en dos franjas. Arriba, varias figuras de pie: un hombre con un bastón, una figura pequeña que se inclina, un anciano que habla con las manos levantadas y, a la derecha, dos guardias con lanzas. Abajo, a la izquierda, un hombre sentado y un dignatario de pie; en el centro, una mesita con un plato de frutas y tres hombres de pelo y barba alborotados, uno alargando la mano hacia el plato y otro con una espada. Abajo a la derecha hay una marca de agua pequeña, como de un vídeo. No sé quién hizo el calco"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de tu repositorio de GitHub (1274 × 716 píxeles)"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/Dos%20melocotones%20y%20tres%20guerreros.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUna escena de una tumba Han de Luoyang del siglo I a. C. que se identifica con la historia de los dos melocotones con que el ministro Yan Ying acabó con tres guerreros soberbios.\n\n**Lo que no he podido comprobar**\n- En qué parte de la tumba está la escena y sus medidas.\n- Si la identificación con los dos melocotones es segura o hay otras lecturas.\n- Quién hizo el calco y de dónde sale la imagen.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Wikipedia en chino. «二桃殺三士»",
+            "url": "https://zh.wikipedia.org/wiki/%E4%BA%8C%E6%A1%83%E6%AE%BA%E4%B8%89%E5%A3%AB",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La historia y la mención de un mural Han de Luoyang con ella (no dice qué tumba)."
+          },
+          {
+            "ref": "Universidad de Utah, J. Willard Marriott Library. «Shaogou Tomb 61, painted ceiling»",
+            "url": "https://collections.lib.utah.edu/ark:/87278/s6q27c9z",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fecha de la tumba (finales de los Han Occidentales, siglo I a. C.), a partir de Wu Hung, «The Art of the Yellow Springs» (2010)."
+          },
+          {
+            "ref": "Sina News. Entrevista con Xu Chanfei sobre la historia del museo (2019)",
+            "url": "https://news.sina.cn/2019-05-09/detail-ihvhiqax7519373.d.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La tumba 61 de Shaogou entre las más famosas del museo; los nombres del museo."
+          },
+          {
+            "ref": "Wikimedia Commons. «Hongmen Banquet Luoyang Museum.png»",
+            "url": "https://commons.wikimedia.org/wiki/File:Hongmen_Banquet_Luoyang_Museum.png",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La otra escena de la tumba (lo he visto en una copia de la página)."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Copia lineal de la pintura (autor del calco sin identificar). Descripción mía: dos franjas; abajo, la mesita con el plato de frutas y los tres guerreros."
+  },
+  {
+    "slug": "santuarios-familia-wu-wu-liang",
+    "title": "Los santuarios de la familia Wu (Wushi ci, 武氏祠) y el santuario de Wu Liang · dinastía Han del Este",
+    "artist": "Canteros anónimos",
+    "year": "151 (el santuario de Wu Liang, según tu texto); el de Wu Rong, después de 168",
+    "anio": 151,
+    "tipo": "Relieves de santuario funerario (calcos)",
+    "technique": "Relieve en piedra; las imágenes son calcos (rubbings) en tinta sobre papel",
+    "dimensions": "Medidas sin comprobar",
+    "alto": null,
+    "ancho": null,
+    "movement": "Arte funerario Han",
+    "location": "Jiaxiang (Shandong), en el lugar de los santuarios (sin comprobar dónde está cada piedra); calcos en muchas colecciones",
+    "ficha": [
+      {
+        "clave": "Qué es",
+        "valor": "Los relieves de los santuarios de ofrendas de la familia Wu, en Jiaxiang (Shandong). El más famoso es el de Wu Liang (78–151); otro es el de Wu Rong, muerto en 168 (Biblioteca de Berkeley)"
+      },
+      {
+        "clave": "La lámina del muro este",
+        "valor": "El calco de la piedra que lleva grabado «武梁祠二» («santuario de Wu Liang, 2»), que iba en el muro este. Según la Biblioteca de Berkeley, tiene un frontón con el Rey Padre de Oriente y cuatro franjas: mujeres ejemplares; hijos piadosos y hombres virtuosos; asesinos leales y Zhongli Chun; y una escena de homenaje a un funcionario con una cocina. El Museo de la Academia Sinica describe un calco del mismo muro con más detalle"
+      },
+      {
+        "clave": "La lámina de Xihe, Yi y el árbol Fusang",
+        "valor": "El pie de Commons, que es el que me pasaste, sale del libro de John Major sobre el «Huainanzi» (1993), que reproduce un calco publicado por Édouard Chavannes en 1909 (lámina LI). La Biblioteca de Berkeley, en cambio, describe la escena de la pared del fondo del santuario como un homenaje en un pabellón de dos pisos con un árbol Fusang al lado, y la Art Gallery of New South Wales dice que en el pabellón hay un personaje importante, quizá el difunto. Es decir: la lectura de Xihe y el arquero Yi es la de Major, no la única"
+      },
+      {
+        "clave": "Tu texto",
+        "valor": "Es el principio del artículo «Wu Family Shrines» de la Wikipedia en inglés, con sus llamadas a notas [1] y [2]. Te señalo una cosa sin tocarlo: al final habla de «the tombs», pero son santuarios de ofrendas, no las tumbas. Lo de los tres muros en pie en el siglo XI y la visita de Wilma Fairbank en los años treinta no lo he comprobado (su artículo sobre los santuarios es de 1941, en el «Harvard Journal of Asiatic Studies»; lo digo de memoria)"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "Las dos de Wikimedia Commons que me pasaste: «武梁祠第二石.jpg» y «Wu liang shrine relief depicting xihe, yi, and fusang tree.jpg» (498 × 406 píxeles). Desde aquí no he podido ver ninguna"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "武梁祠第二石.jpg",
+      "url": null
+    },
+    "laminas": [
+      {
+        "drive": null,
+        "commons": "Wu liang shrine relief depicting xihe, yi, and fusang tree.jpg",
+        "url": null,
+        "pie": "Rubbing of a detail from the Wu Liang shrines' stone relief carvings (mid-2nd century). The scene depicts the Fusang tree, Xihe who is going to hitch the sun chariot to a dragon-horse, and archer Yi who takes aim at the sun-crows. Medium: Rubbing. — Calco de un detalle de los relieves de los santuarios de Wu Liang (mediados del siglo II). La escena representa el árbol Fusang, a Xihe, que va a uncir el carro del sol a un caballo-dragón, y al arquero Yi, que apunta a los cuervos del sol. Técnica: calco. (Pie de Commons; otras fuentes leen la escena de otro modo.)",
+        "alt": "Calco del árbol Fusang en los santuarios de Wu Liang"
+      }
+    ],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [
+      {
+        "author": "Wikipedia en inglés, «Wu Family Shrines»",
+        "year": null,
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wu_Family_Shrines",
+        "lang": "en",
+        "verso": false,
+        "text": "The Wu Family Shrines (Chinese: 武氏祠), of which the Wu Liang Shrine (武梁祠) is the best known, was the family shrine of the Wu clan of the Eastern Han dynasty. The shrines contain a vast amount of relief carvings.[1] Three walls of Wu Liang's shrine were still standing as late as the 11th century, which is the reason that the site of all the family shrines are often called after him.[2] The shrine to Wu Liang (78-151 AD) was built in 151 AD in what is now Jiaxiang County of southwestern Shandong province.[1] In the 1930s, Wilma Fairbank visited the site and advanced the study of the tombs by treating the relief carvings as architectural wholes rather than pictorial art.",
+        "trad": "Los santuarios de la familia Wu (en chino, 武氏祠), de los que el más conocido es el santuario de Wu Liang (武梁祠), fueron el santuario familiar del clan Wu, de la dinastía Han del Este. Contienen una enorme cantidad de relieves.[1] Tres muros del santuario de Wu Liang seguían en pie todavía en el siglo XI, y por eso el conjunto de los santuarios de la familia suele llevar su nombre.[2] El santuario de Wu Liang (78–151 d. C.) se construyó en el año 151 en lo que hoy es el distrito de Jiaxiang, en el suroeste de la provincia de Shandong.[1] En los años treinta, Wilma Fairbank visitó el lugar e hizo avanzar el estudio de las tumbas al tratar los relieves como conjuntos arquitectónicos y no como arte pictórico."
+      }
+    ],
+    "notas": "**La obra**\nEl conjunto de relieves funerarios Han más estudiado: historias de mujeres ejemplares, hijos piadosos, asesinos leales y escenas de homenaje, tallados en los muros de los santuarios de ofrendas de la familia Wu a mediados del siglo II.\n\n**Lo que no he podido comprobar**\n- Medidas de las piedras y dónde está cada piedra y cada calco.\n- Lo de los tres muros en pie en el siglo XI.\n\nDesde aquí no he podido ver las imágenes, así que no las describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "UC Berkeley Library, Digital Collections. Calco del muro este del santuario de Wu Liang («武梁祠二»)",
+            "url": "https://digicoll.lib.berkeley.edu/record/246592",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Descripción del muro este. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "UC Berkeley Library, Digital Collections. Calco «武梁祠一», con el pabellón y el árbol Fusang",
+            "url": "https://digicoll.lib.berkeley.edu/record/246591",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La escena del pabellón descrita como homenaje."
+          },
+          {
+            "ref": "Getty CONA. «Rubbing of stone relief from the offering shrines of Wuliangci» (Art Gallery of New South Wales, 163.1979.17)",
+            "url": "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700009113",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El personaje del pabellón, quizá el difunto."
+          },
+          {
+            "ref": "Museo del Instituto de Historia y Filología, Academia Sinica. «武梁祠東壁畫象» (East Wall, Wu Liang Shrine II)",
+            "url": "https://museum.sinica.edu.tw/en/collection/5/item/119/",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Descripción del muro este, franja a franja."
+          },
+          {
+            "ref": "Wikimedia Commons. «Wu liang shrine relief depicting xihe, yi, and fusang tree.jpg» (visto en una copia de la página)",
+            "url": "https://commons.wikimedia.org/wiki/File:Wu_liang_shrine_relief_depicting_xihe,_yi,_and_fusang_tree.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El pie, la fuente (Chavannes 1909, lámina LI; Major 1993, p. 160) y el tamaño."
+          },
+          {
+            "ref": "Wikipedia en inglés. «Wu Family Shrines»",
+            "url": "https://en.wikipedia.org/wiki/Wu_Family_Shrines",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Tu texto."
+          }
+        ]
+      },
+      {
+        "seccion": "Para leer más",
+        "entradas": [
+          {
+            "ref": "Wu Hung, «The Wu Liang Shrine: The Ideology of Early Chinese Pictorial Art», Stanford University Press, 1989",
+            "url": null,
+            "estado": "de segunda mano",
+            "acceso": "sin digitalizar",
+            "nota": "La monografía de referencia; la cita la Wikipedia."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Stone-relief from east wall. Calco de la piedra «武梁祠二», del muro este del santuario de Wu Liang (Wikimedia Commons)."
+  },
+  {
+    "slug": "primavera-reciente-guo-xi",
+    "title": "Primavera reciente («Zaochun tu», 早春圖) · dinastía Song del Norte",
+    "artist": "Guo Xi (郭熙)",
+    "year": "1072",
+    "anio": 1072,
+    "tipo": "Rollo vertical",
+    "technique": "Tinta y colores ligeros sobre seda",
+    "dimensions": "158,3 × 108,1 cm",
+    "alto": 158.3,
+    "ancho": 108.1,
+    "movement": "Pintura china de paisaje (shan shui), dinastía Song del Norte",
+    "location": "Museo Nacional del Palacio, Taipéi (número de inventario sin comprobar)",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "«Una célebre pintura de paisaje (shan shui) realizada en 1072 por el artista chino Guo Xi durante la dinastía Song del Norte. La obra está ejecutada en tinta y colores ligeros sobre seda (158,3 × 108,1 cm) y se conserva en el Museo Nacional del Palacio de Taipéi». Todo coincide con el museo"
+      },
+      {
+        "clave": "El título",
+        "valor": "El tuyo es «Primavera reciente». El título es el que el propio pintor escribió en el cuadro, 早春, que el museo traduce «Early Spring»: más literal sería «Principios de primavera»"
+      },
+      {
+        "clave": "La firma",
+        "valor": "A un lado, en caracteres pequeños, Guo Xi escribió: «Primavera temprana. Pintado por Guo Xi en el año renzi [1072]» (Getty CONA, con el texto del museo)"
+      },
+      {
+        "clave": "La seda",
+        "valor": "Dos piezas de seda cosidas, como en «Viajeros entre montañas y arroyos» de Fan Kuan (ficha del museo en AMICA/David Rumsey)"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "De Wenxian (Henan); entró en la Academia de Pintura en 1068 por orden del emperador Shenzong. El museo da sus fechas como 1023–1085; Cahill, hacia 1020–1090. Escribió un tratado sobre la pintura de paisaje, el «Linquan gaozhi»"
+      },
+      {
+        "clave": "Lo que dice el museo",
+        "valor": "La composición es simétrica, pero con ritmo: rocas, grandes pinos, la montaña principal y los picos del fondo serpentean a lo largo del eje central. Las rocas se hacen con el trazo «de nubes enroscadas» y las ramas con el «de garras de cangrejo», herencia de Li Cheng"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de Wikimedia Commons que me pasaste, «Guo Xi - Early Spring (large).jpg». Desde aquí no he podido verla. El museo publica sus fotos con licencia CC BY 4.0"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Guo Xi - Early Spring (large).jpg",
+      "url": null
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nEl paisaje más famoso de Guo Xi y una de las piezas clave de la pintura china: una montaña que se despereza entre nieblas al final del invierno, firmada y fechada en 1072.\n\n**Lo que no he podido comprobar**\n- El número de inventario del museo.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Museo Nacional del Palacio. «Early Spring, Guo Xi, Song dynasty»",
+            "url": "https://theme.npm.edu.tw/exh104/npmforfun/en/Selection/Selection3.html",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Técnica, medidas, fecha, fechas del pintor y descripción."
+          },
+          {
+            "ref": "AMICA / David Rumsey, National Palace Museum. «Early Spring»",
+            "url": "https://nationalpalace.davidrumsey.com/luna/servlet/detail/ChineseArtENG~1~1~3456~135806:Early-Spring",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Las dos piezas de seda y la inscripción. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "Getty CONA. «Early Spring» (宋郭熙早春圖 軸)",
+            "url": "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700002851",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La inscripción y el texto del museo en chino."
+          },
+          {
+            "ref": "University of Washington, A Visual Sourcebook of Chinese Civilization. «Guo Xi, Early Spring»",
+            "url": "https://depts.washington.edu/chinaciv/painting/4pmtguox.htm",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fechas del pintor según Cahill."
+          },
+          {
+            "ref": "Museo Nacional del Palacio (Archivos Digitales de Taiwán). Guo Xi, «Paso de Guanshan en nieve de primavera» (故畫000055)",
+            "url": "https://catalog.digitalarchives.tw/item/00/08/38/8d.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Biografía del pintor según el museo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "paisaje-invierno-ruisdael-thyssen",
+    "title": "Paisaje de invierno",
+    "artist": "Jacob van Ruisdael y colaboradores (?)",
+    "year": "Hacia 1670",
+    "anio": 1670,
+    "tipo": null,
+    "technique": "Óleo sobre lienzo",
+    "dimensions": "65,8 × 96,7 cm",
+    "alto": 65.8,
+    "ancho": 96.7,
+    "movement": "Pintura holandesa del Siglo de Oro",
+    "location": "Museo Nacional Thyssen-Bornemisza, Madrid (358, 1934.19)",
+    "ficha": [
+      {
+        "clave": "Datos",
+        "valor": "Hacia 1670, óleo sobre lienzo, 65,8 × 96,7 cm. Museo Thyssen-Bornemisza, n.º de inventario 358 (1934.19); sala 28, segunda planta (web del museo)"
+      },
+      {
+        "clave": "La atribución",
+        "valor": "El museo la da a «Jacob Isaacksz. van Ruisdael y colaboradores (?)»: algunas zonas, de pincelada suelta y simplificada, podrían ser de un ayudante"
+      },
+      {
+        "clave": "Lo que se ve, según el museo",
+        "valor": "Un canal helado en el campo holandés, visto desde arriba, que cruza el cuadro en diagonal. En el recodo de la derecha, unos almacenes de turba y una barcaza amarrada; a la izquierda, un árbol inclinado contra el cielo oscuro y, al fondo, un pueblo apenas visible. Un grupo se tira bolas de nieve, algo raro en Ruisdael"
+      },
+      {
+        "clave": "Ruisdael y el invierno",
+        "valor": "Se conocen unos treinta inviernos suyos, ninguno fechado y casi todos pequeños; parece que empezó a pintarlos después de mudarse a Ámsterdam. Frente a otros pintores, buscó la dureza de la estación y no el juego en el hielo. La fecha se apoya en la comparación con un invierno de Rotterdam y una vista de Ámsterdam (web del museo)"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de la web del Museo Thyssen que me pasaste. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://www.museothyssen.org/sites/default/files/imagen/2025-01/RUISDAEL%2C%20Jacob%20Isaacksz%20van%20_Paisaje%20de%20invierno_358%20%281934.19%29_visor.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [
+      {
+        "author": "Museo Nacional Thyssen-Bornemisza",
+        "year": null,
+        "source": "Ficha de la obra en la web del museo",
+        "url": "https://www.museothyssen.org/coleccion/artistas/ruisdael-jacob-isaacksz-van/paisaje-invierno",
+        "lang": "es",
+        "verso": false,
+        "text": "Ruisdael, cuando incluyó en su repertorio el tema invernal, lo hizo desde un prisma distinto al de otros artistas, pues lo enfocó para reflejar la dureza de la estación, y sus incomodidades, sin resaltar el aspecto lúdico que la nieve y el hielo podían ofrecer."
+      }
+    ],
+    "notas": "**La obra**\nUn canal helado bajo un cielo de tormenta, con almacenes de turba y unos chicos jugando con la nieve: uno de los treinta inviernos de Ruisdael, quizá con ayuda de taller.\n\n**Lo que no he podido comprobar**\n- La procedencia antes de 1934.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Museo Nacional Thyssen-Bornemisza. Jacob Isaacksz. van Ruisdael, «Paisaje de invierno»",
+            "url": "https://www.museothyssen.org/coleccion/artistas/ruisdael-jacob-isaacksz-van/paisaje-invierno",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Datos, atribución, sala y texto del museo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "vanneur-millet",
+    "title": "El aventador («Un vanneur»)",
+    "artist": "Jean-François Millet",
+    "year": "Hacia 1848 si es la versión de Orsay (el nombre del archivo dice 1846–1847; sin confirmar)",
+    "anio": 1848,
+    "tipo": null,
+    "technique": "Óleo sobre tabla, si es la versión de Orsay (sin confirmar)",
+    "dimensions": "79,5 × 58,5 cm, si es la versión de Orsay (sin confirmar)",
+    "alto": 79.5,
+    "ancho": 58.5,
+    "movement": "Realismo; escuela de Barbizon",
+    "location": "Sin confirmar: probablemente Musée d'Orsay, París (RF 1874)",
+    "ficha": [
+      {
+        "clave": "Qué versión es",
+        "valor": "Millet pintó el tema al menos tres veces: la del Salón de 1848, hacia 1847–1848, 100,5 × 71 cm, en la National Gallery de Londres (NG6447); una pequeña en el Louvre (RF 1440, 38,5 × 29 cm, según una web de imágenes); y una réplica tardía en Orsay, hacia 1848, óleo sobre tabla, 79,5 × 58,5 cm (RF 1874). No he podido abrir la ficha de Commons de tu imagen; una web de reproducciones la da con 79 × 59 cm y en Orsay, así que pongo la de Orsay, sin confirmar"
+      },
+      {
+        "clave": "Datos de la de Orsay",
+        "valor": "Hacia 1848, óleo sobre tabla, réplica, 79,5 × 58,5 cm. Legado de Alfred Chauchard, 1910. No está expuesta (web del museo)"
+      },
+      {
+        "clave": "La historia",
+        "valor": "La versión del Salón de 1848 la compró Ledru-Rollin, ministro del Interior de la recién nacida Segunda República. Con ella Millet dejó la mitología y lo pintoresco y encontró a su héroe, el campesino. Courbet la admiraba, y según el museo la tenía en la cabeza cuando pintó «Los picapedreros» al año siguiente (Orsay)"
+      },
+      {
+        "clave": "Lo que dice el museo",
+        "valor": "El aventador levanta el cesto con la rodilla y sacude el grano, y el polvo que vuela llena el granero de una luz dorada. En la versión tardía, Millet marca todavía más el esfuerzo en la curva del cuerpo"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de Wikimedia Commons que me pasaste, «Jean-François Millet - Le vanneur (1846-47).jpg». Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Jean-François Millet - Le vanneur (1846-47).jpg",
+      "url": null
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [
+      {
+        "author": "Théophile Gautier",
+        "year": "1848",
+        "source": "Sobre la versión del Salón de 1848; citado en la ficha de Orsay. La traducción es mía",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/un-vanneur-21294",
+        "lang": "fr",
+        "verso": false,
+        "text": "Il est impossible de voir quelque chose de plus rugueux, de plus farouche, de plus hérissé, de plus inculte",
+        "trad": "Es imposible ver algo más rugoso, más arisco, más erizado, más tosco"
+      }
+    ],
+    "notas": "**La obra**\nUn campesino en un granero, cimbreado bajo el cesto en que avienta el grano: el cuadro con el que Millet encontró su tema en 1848.\n\n**Lo que no he podido comprobar**\n- Qué versión es la de tu imagen. Si es la de Londres, cambian fecha, técnica, medidas y museo.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Musée d'Orsay. Jean-François Millet, «Un vanneur», RF 1874",
+            "url": "https://www.musee-orsay.fr/fr/oeuvres/un-vanneur-21294",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Datos y texto del museo. La web no deja leerla directamente; lo he visto en los fragmentos del buscador."
+          },
+          {
+            "ref": "National Gallery, Londres. Jean-François Millet, «The Winnower», NG6447",
+            "url": "https://www.nationalgallery.org.uk/paintings/jean-francois-millet-the-winnower",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La versión del Salón: hacia 1847–1848, 100,5 × 71 cm."
+          },
+          {
+            "ref": "Wikipedia en inglés. «The Winnower (Millet)»",
+            "url": "https://en.wikipedia.org/wiki/The_Winnower_(Millet)",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Las tres versiones."
+          },
+          {
+            "ref": "Paintingmania. «Le vanneur»",
+            "url": "https://www.paintingmania.com/le-vanneur-winnower-172_15125.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La fecha 1846–1847 con 79 × 59 cm y Orsay; mezcla datos, poco fiable."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "angelus-millet",
+    "title": "El ángelus («L'Angélus»)",
+    "artist": "Jean-François Millet",
+    "year": "Entre 1857 y 1859",
+    "anio": 1858,
+    "tipo": null,
+    "technique": "Óleo sobre lienzo",
+    "dimensions": "55,5 × 66 cm",
+    "alto": 55.5,
+    "ancho": 66,
+    "movement": "Realismo; escuela de Barbizon",
+    "location": "Musée d'Orsay, París (RF 1877)",
+    "ficha": [
+      {
+        "clave": "Datos",
+        "valor": "Entre 1857 y 1859, óleo sobre lienzo, 55,5 × 66 cm. Musée d'Orsay, RF 1877 (lista de obras de Millet de la web del museo)"
+      },
+      {
+        "clave": "Cómo llegó al museo",
+        "valor": "Legado de Alfred Chauchard. Google Arts & Culture da 1909 y una cita de Orsay en el Sotheby's Institute, 1910; no lo he aclarado"
+      },
+      {
+        "clave": "Su fama",
+        "valor": "Según Orsay: un fervor patriótico cuando el Louvre intentó comprarlo en 1889, la devoción de Salvador Dalí, un loco que lo rajó en 1932 y su conversión en icono mundial a lo largo del siglo XX"
+      },
+      {
+        "clave": "Lo que hay debajo",
+        "valor": "Según la Wikipedia, Dalí insistió en que se radiografiara y apareció, junto al cesto, una forma pintada encima que recuerda a un ataúd. No lo he comprobado en una fuente del museo"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de Wikimedia Commons que me pasaste, «Jean-François Millet - The Angelus - Google Art Project.jpg». Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Jean-François Millet - The Angelus - Google Art Project.jpg",
+      "url": null
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [
+      {
+        "author": "Jean-François Millet",
+        "year": "1865",
+        "source": "Citado en la ficha de Orsay. La traducción es mía",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/langelus-345",
+        "lang": "fr",
+        "verso": false,
+        "text": "L'Angélus est un tableau que j'ai fait en pensant comment, en travaillant autrefois dans les champs, ma grand-mère ne manquait pas, en entendant sonner la cloche, de nous faire arrêter notre besogne pour dire l'angélus pour ces pauvres morts.",
+        "trad": "El ángelus es un cuadro que hice pensando en cómo, cuando trabajábamos en el campo, mi abuela, al oír sonar la campana, no dejaba nunca de hacernos parar la faena para rezar el ángelus por los pobres difuntos."
+      }
+    ],
+    "notas": "**La obra**\nUna pareja de campesinos se detiene a rezar al toque del ángelus en la llanura de Chailly, cerca de Barbizon: un cuadro pequeño que se volvió una de las imágenes más reproducidas del mundo.\n\n**Lo que no he podido comprobar**\n- El año del legado Chauchard (1909 o 1910).\n- La radiografía, en una fuente del museo.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Musée d'Orsay. Lista de obras de Jean-François Millet (letra L)",
+            "url": "https://www.musee-orsay.fr/it/artistes/oeuvres/157734/L",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fecha, técnica, número y medidas. La web no deja leerla directamente; lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "Musée d'Orsay. Jean-François Millet, «L'Angélus»",
+            "url": "https://www.musee-orsay.fr/fr/oeuvres/langelus-345",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La cita de Millet de 1865 y la historia del cuadro (fragmentos del buscador)."
+          },
+          {
+            "ref": "Google Arts & Culture. «The Angelus» (Musée d'Orsay)",
+            "url": "https://artsandculture.google.com/asset/the-angelus/CgHjAgexUzNOOw",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Legado Chauchard, 1909."
+          },
+          {
+            "ref": "Wikipedia en inglés. «The Angelus (painting)»",
+            "url": "https://en.wikipedia.org/wiki/The_Angelus_(painting)",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La radiografía y la historia de propietarios."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cazadores-nidos-millet",
+    "title": "Los cazadores de nidos («Bird's-Nesters»; «La Chasse aux oiseaux la nuit»)",
+    "artist": "Jean-François Millet",
+    "year": "1874",
+    "anio": 1874,
+    "tipo": null,
+    "technique": "Óleo sobre lienzo",
+    "dimensions": "73,7 × 92,7 cm",
+    "alto": 73.7,
+    "ancho": 92.7,
+    "movement": "Realismo; escuela de Barbizon",
+    "location": "Philadelphia Museum of Art (E1924-3-14)",
+    "ficha": [
+      {
+        "clave": "Datos",
+        "valor": "1874, óleo sobre lienzo, 73,7 × 92,7 cm (29 × 36,5 pulgadas). Philadelphia Museum of Art, The William L. Elkins Collection, 1924; n.º E1924-3-14 (Google Arts & Culture, Bridgeman y la ficha de Commons). La web del museo da la fecha y dice que lo pintó al final de su vida; las medidas no las he visto en ella"
+      },
+      {
+        "clave": "El título",
+        "valor": "En inglés el museo lo llama «Bird's-Nesters»; Commons y otras webs, «Hunting Birds at Night». El francés «La Chasse aux oiseaux la nuit» no lo he comprobado"
+      },
+      {
+        "clave": "La imagen",
+        "valor": "Esto lo describo yo, a partir de la imagen: de noche, en un matorral, un hombre levanta una antorcha que estalla en luz blanca entre las ramas, y otro, a su lado, alza los brazos con un palo; las ramas parecen llenas de pájaros deslumbrados. Abajo, dos figuras agachadas en el suelo, una con gorro rojo, recogen los pájaros caídos. Abajo a la derecha, la firma, que no se lee bien"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de tu repositorio de GitHub (1614 × 1262 píxeles)"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/Birdsnesters%20-%20Millet.png"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUna caza nocturna de pájaros con antorcha, pintada por Millet en el último año de su vida, con una pincelada mucho más suelta que la de sus campesinos de los años cincuenta.\n\n**Lo que no he podido comprobar**\n- Las medidas en la web del museo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Philadelphia Museum of Art. Jean-François Millet, «Bird's-Nesters», 1874",
+            "url": "https://philamuseum.org/collection/object/102872",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fecha y texto breve del museo (fragmento del buscador)."
+          },
+          {
+            "ref": "Google Arts & Culture. «Bird's-Nesters» (Philadelphia Museum of Art)",
+            "url": "https://artsandculture.google.com/asset/SwGSg7LHSCwmBg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas en pulgadas, técnica y procedencia."
+          },
+          {
+            "ref": "Bridgeman Images. «Bird's-Nesters, 1874»",
+            "url": "https://bridgemanimages.com/de/millet/bird-s-nesters-1874-oil-on-canvas/oil-on-canvas/asset/2630264",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas en centímetros."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Descripción mía: dos hombres con una antorcha y un palo deslumbran a los pájaros de un matorral; abajo, otros dos los recogen."
+  },
+  {
+    "slug": "monumento-balzac-rodin",
+    "title": "Monumento a Balzac («Monument à Balzac»)",
+    "artist": "Auguste Rodin",
+    "year": "1898 (el yeso); bronces póstumos desde 1935",
+    "anio": 1898,
+    "tipo": "Escultura",
+    "technique": "Yeso (1898); vaciados en bronce después de la muerte de Rodin",
+    "dimensions": "Yeso de Meudon: 275 × 121 × 129 cm; bronce del MoMA: 282 × 122,5 × 104,2 cm",
+    "alto": 275,
+    "ancho": 121,
+    "movement": "Escultura moderna",
+    "location": "Musée Rodin (yeso en Meudon; bronce de 1935 en el jardín de París); bronces en el bulevar Raspail de París, en el MoMA de Nueva York y en otros sitios",
+    "ficha": [
+      {
+        "clave": "El encargo",
+        "valor": "La Société des Gens de Lettres se lo encargó en 1891, para el Palais-Royal (Metropolitan). Rodin trabajó ocho años; presentó el yeso en el Salón de la Société Nationale des Beaux-Arts de 1898 y la crítica se ensañó. La Société lo rechazó; Rodin devolvió el dinero y se quedó la estatua (Musée Rodin; Orsay)"
+      },
+      {
+        "clave": "El bronce del bulevar Raspail",
+        "valor": "El primer bronce público se inauguró en 1939 en el cruce de los bulevares Montparnasse y Raspail, dieciocho años después de la muerte de Rodin (Metropolitan; Orsay)"
+      },
+      {
+        "clave": "Los ejemplares",
+        "valor": "Yeso del Musée Rodin en Meudon: 275 × 121 × 129 cm. Otro yeso, depositado por el Musée Rodin en Orsay: 285 × 125 × 132 cm, 220 kg (DO 1986 2, S 163). Bronce del Musée Rodin, fundido por Alexis Rudier en 1935, en el jardín de París. Bronce del MoMA, fundido por Georges Rudier en 1954: 282 × 122,5 × 104,2 cm (28.1955). Hay otro en el LACMA, de 1967"
+      },
+      {
+        "clave": "La bata",
+        "valor": "Según el escultor Pompon, Rodin mojó en yeso una bata y vistió con ella su estudio (Orsay)"
+      },
+      {
+        "clave": "Las láminas",
+        "valor": "Por tu orden: la portada, la fotografía de Edward Steichen (el nombre del archivo dice 1911; no lo he comprobado); la vista de perfil, la del MoMA (su bronce); y dos fotos de Commons, «Statue of BALZAC, made by RODIN, Paris.jpg», que por el nombre parece el del bulevar Raspail, y «Monument to Balzac.jpg», sin saber de qué ejemplar es"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "Desde aquí no he podido ver ninguna"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Steichen-rodin-balzac-1911.jpg",
+      "url": null
+    },
+    "laminas": [
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://www.moma.org/media/W1siZiIsIjUxMTgzNSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=c477ac86a5817e34",
+        "pie": "De perfil: el bronce del MoMA, fundido en 1954 (imagen del MoMA).",
+        "alt": "El «Monumento a Balzac» de Rodin, de perfil"
+      },
+      {
+        "drive": null,
+        "commons": "Statue of BALZAC, made by RODIN, Paris.jpg",
+        "url": null,
+        "pie": "«Statue of BALZAC, made by RODIN, Paris» (Wikimedia Commons). Por el nombre, el bronce de París; sin comprobar.",
+        "alt": "El «Monumento a Balzac» de Rodin en París"
+      },
+      {
+        "drive": null,
+        "commons": "Monument to Balzac.jpg",
+        "url": null,
+        "pie": "«Monument to Balzac» (Wikimedia Commons). No sé de qué ejemplar es.",
+        "alt": "El «Monumento a Balzac» de Rodin"
+      }
+    ],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nBalzac envuelto en su bata de trabajo, convertido en un bloque que se levanta: el monumento que la Société des Gens de Lettres rechazó en 1898 y que no se fundió en bronce hasta después de la muerte de Rodin.\n\n**Lo que no he podido comprobar**\n- La fecha de la fotografía de Steichen.\n- De qué ejemplar son las dos fotos de Commons.\n- Los números de inventario del Musée Rodin.\n\nDesde aquí no he podido ver las imágenes, así que no las describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Musée Rodin. «Monument to Balzac» (yeso, Meudon)",
+            "url": "https://musee-rodin.fr/en/musee/collections/oeuvres/monument-balzac-0",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas del yeso y el Salón de 1898 (fragmento del buscador)."
+          },
+          {
+            "ref": "Musée Rodin. «Monument to Balzac» (bronce del jardín)",
+            "url": "https://musee-rodin.fr/en/musee/collections/oeuvres/monument-balzac",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fundido por Alexis Rudier en 1935."
+          },
+          {
+            "ref": "Musée d'Orsay. Auguste Rodin, «Balzac», yeso",
+            "url": "https://www.musee-orsay.fr/fr/oeuvres/balzac-15643",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas, la bata en yeso y el bronce de 1939."
+          },
+          {
+            "ref": "Museum of Modern Art. Auguste Rodin, «Monument to Balzac», 1898 (cast 1954)",
+            "url": "https://www.moma.org/collection/works/80862",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas y número de su bronce."
+          },
+          {
+            "ref": "Metropolitan Museum of Art. Auguste Rodin, «Honoré de Balzac», 12.11.1",
+            "url": "https://www.metmuseum.org/art/collection/search/191843",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El encargo de 1891 y el bronce de 1939."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Portada: fotografía de Edward Steichen del «Balzac» (Wikimedia Commons; el nombre del archivo dice 1911)."
+  },
+  {
+    "slug": "mosaic-floor-heimans",
+    "title": "El suelo de mosaico («The Mosaic Floor»)",
+    "artist": "Ralph Heimans",
+    "year": "1995",
+    "anio": 1995,
+    "tipo": null,
+    "technique": "Óleo sobre lienzo (sin confirmar)",
+    "dimensions": "Medidas sin comprobar",
+    "alto": null,
+    "ancho": null,
+    "movement": "Realismo figurativo contemporáneo",
+    "location": "Sin comprobar",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "«Esta pintura parece ser The Mosaic Floor (1995), obra del artista australiano-británico Ralph Heimans»"
+      },
+      {
+        "clave": "La identificación",
+        "valor": "Título, autor y fecha coinciden con un artículo de Emma Downing en Squint Magazine (2025) y con varias publicaciones en redes; ninguna da medidas ni dueño. La web del pintor no la lista en su portada"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "Nacido en Sídney en 1970 (web del pintor). Que sea «australiano-británico», como dice tu texto, no lo he comprobado"
+      },
+      {
+        "clave": "La imagen",
+        "valor": "Esto lo describo yo, a partir de la imagen: una mujer desnuda, encogida de rodillas y con la cara hacia el suelo, el pelo pelirrojo extendido sobre un libro abierto. Lleva una tela blanca sobre las caderas y a su lado hay una tela anaranjada, sobre una alfombra verde tendida en un pavimento de mármol con círculos y entrelazos, al modo cosmatesco. Abajo a la izquierda hay un monograma que no consigo leer"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de tu repositorio de GitHub (900 × 596 píxeles)"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/The%20Mosaic%20Floor%20%281995%29.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUn cuadro temprano de Ralph Heimans: un desnudo femenino dormido o abatido sobre un libro, en un suelo de mosaico pintado piedra a piedra.\n\n**Lo que no he podido comprobar**\n- Técnica, medidas y dónde está.\n- Que Heimans sea «australiano-británico».",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Emma Downing, «“The Mosaic Floor” – Ralph Heimans’ Silent Stage», Squint Magazine, 2025",
+            "url": "https://www.squintmagazine.com/post/the-mosaic-floor-ralph-heimans-silent-stage",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Título, autor y fecha; no da medidas ni dueño."
+          },
+          {
+            "ref": "Ralph Heimans. Web del pintor",
+            "url": "https://www.ralphheimans.com/",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Nacimiento en Sídney en 1970. La obra no aparece en la portada."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Descripción mía: una mujer desnuda encogida sobre un libro abierto, en un pavimento de mármol con círculos."
+  },
+  {
+    "slug": "pastorcillos-bufalos-li-keran",
+    "title": "Pastorcillos y búfalos (serie de seis pinturas)",
+    "artist": "Li Keran (李可染)",
+    "year": "Entre los años cuarenta y 1989 (fecha aproximada); una de las seis está fechada en 1984",
+    "anio": 1970,
+    "tipo": "Serie de seis pinturas",
+    "technique": "Tinta y color sobre papel (las cuatro que he podido comprobar)",
+    "dimensions": "Varias (ver láminas)",
+    "alto": null,
+    "ancho": null,
+    "movement": "Pintura china moderna (guohua)",
+    "location": "Colecciones particulares (pasaron por subasta)",
+    "ficha": [
+      {
+        "clave": "Qué es",
+        "valor": "Una ficha de serie, como pediste: seis pinturas distintas de Li Keran (1907–1989) con pastorcillos y búfalos de agua, uno de sus temas preferidos. Llamó a su estudio «Shiniu tang» (師牛堂, «la sala que toma al búfalo por maestro»), y ese nombre sale en sus sellos e inscripciones"
+      },
+      {
+        "clave": "1 · Portada (Bonhams)",
+        "valor": "«Herdboy and Water Buffalo», según tu texto. No he encontrado el lote; la imagen es de Bonhams y se subió en enero de 2017"
+      },
+      {
+        "clave": "2 · «Herdboy Riding Buffalo» (榕蔭牧歸, Sotheby's)",
+        "valor": "El título es el de tu texto («Regreso del pastoreo a la sombra del baniano»). No he encontrado el lote; por la dirección de la imagen es la venta HK1758 de Sotheby's"
+      },
+      {
+        "clave": "3 · «Herdboy Under Plum Blossoms» (春在枝頭, Sotheby's)",
+        "valor": "Sotheby's Hong Kong, «Fine Chinese Paintings», 21 de abril de 2021 (el año sale de la dirección de la página), lote 2705. Rollo vertical, tinta y color sobre papel, 56,2 × 48,8 cm. Inscripción: «歸來偶過梅花下，春在枝頭已十分。可染» («Al volver pasé por casualidad bajo los ciruelos: la primavera ya está entera en las ramas. Keran»). Un sello, «可染»"
+      },
+      {
+        "clave": "4 · La de tu repositorio",
+        "valor": "Esto lo describo yo, a partir de la imagen: un pastorcillo con un sombrero de paja a la espalda, montado en un búfalo negro, mira hacia arriba, a un árbol enorme y oscuro del que salen volando pájaros. La inscripción, a la derecha, la leo así: «歸牧圖 … 一九八四年歲次甲子 可染» (Regreso del pastoreo … año 1984, jiazi. Keran); hay un carácter tras 圖 que no leo con seguridad. Sellos: «師牛堂» arriba a la izquierda y «李» bajo la firma. Puede que sea la misma obra que la 2 («a la sombra del baniano»): el árbol podría ser un baniano y el título empieza igual. No lo he podido comprobar"
+      },
+      {
+        "clave": "5 · «Herd Boy Playing Flute» (牧笛圖, Christie's)",
+        "valor": "Christie's Hong Kong, venta 22880, lote 1076 (2024, según los nombres de las imágenes). Rollo vertical, color sobre papel, 65,5 × 49,5 cm. Firmado «可染寫», con los sellos «可染», «師牛堂» y uno que dice «李下不整冠». En el montaje, un texto de Fan Zeng fechado en 2002. Colección Meijielou; con certificado firmado por Li Xiaoke"
+      },
+      {
+        "clave": "6 · «Herdboy under the Willows» (柳谿放牧, Sotheby's)",
+        "valor": "Sotheby's Hong Kong, «Fine Chinese Paintings», 8 de octubre de 2022, colección de Victor Shaw. Tinta y color sobre papel, enmarcado, 68,5 × 41,6 cm. Firma «可染»; sellos «李» y «為人民»"
+      },
+      {
+        "clave": "Fecha de la ficha",
+        "valor": "Solo la 4 está fechada (1984). Pongo como fecha orientativa el arco de los pastorcillos de Li Keran en subasta, de 1946 a 1989; para ordenar el catálogo uso 1970"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://img2.bonhams.com/image?src=Images/live/2017-01/11/24126866-38-1.jpg"
+    },
+    "laminas": [
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://sothebys-md.brightspotcdn.com/dims4/default/84377f1/2147483647/strip/true/crop/5396x8119+0+0/resize/2048x3081!/quality/90/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fmedia-desk%2Fd2%2F0a%2F0b6860b54172a4205a075f913395%2Fhk1758-dpbdj-t2-01-cropped-tuned.jpg",
+        "pie": "2 · 榕蔭牧歸, Herdboy Riding Buffalo (Sotheby's). Lote sin identificar.",
+        "alt": "Li Keran, Herdboy Riding Buffalo",
+        "corto": "2 · Bajo el baniano"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://sothebys-md.brightspotcdn.com/dims4/default/9397863/2147483647/strip/true/crop/1688x1940+0+0/resize/1024x1177!/quality/90/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fmedia-desk%2F8a%2Fb7%2Fd4fd0213478a9550d3d6bdd5592f%2F916-053hk1094-bqnv9-1.jpg",
+        "pie": "3 · 春在枝頭, Herdboy Under Plum Blossoms. Sotheby's Hong Kong, 2021, lote 2705; 56,2 × 48,8 cm.",
+        "alt": "Li Keran, Herdboy Under Plum Blossoms",
+        "corto": "3 · Ciruelos"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://amcr95d-debug.github.io/biblioteca-personal/Otros/Cuadros_fotos/Li%20Keran%20Herdboy.webp",
+        "pie": "4 · 歸牧圖 (lectura mía), fechado en 1984. Descripción mía: el pastorcillo, en su búfalo, mira un árbol enorme del que salen volando pájaros.",
+        "alt": "Li Keran, pastorcillo en un búfalo bajo un gran árbol, 1984",
+        "corto": "4 · 1984"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://www.christies.com/img/LotImages/2024/HGK/2024_HGK_22880_1076_000(li_keran_herdboy_playing_flute030818).jpg?mode=max",
+        "pie": "5 · 牧笛圖, Herd Boy Playing Flute. Christie's Hong Kong, 2024, venta 22880, lote 1076; 65,5 × 49,5 cm.",
+        "alt": "Li Keran, Herd Boy Playing Flute",
+        "corto": "5 · Flauta"
+      },
+      {
+        "drive": null,
+        "commons": null,
+        "url": "https://sothebys-md.brightspotcdn.com/dims4/default/29da9d9/2147483647/strip/true/crop/1223x2000+0+0/resize/1024x1675!/quality/90/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fmedia-desk%2F21%2Fd9%2Fe6983288442ba3b17e7cfdc4c545%2Ftuned-hk1262-c9kqk-1-t2.jpg",
+        "pie": "6 · 柳谿放牧, Herdboy under the Willows. Sotheby's Hong Kong, 8 de octubre de 2022; 68,5 × 41,6 cm.",
+        "alt": "Li Keran, Herdboy under the Willows",
+        "corto": "6 · Sauces"
+      }
+    ],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nSeis pinturas de Li Keran con pastorcillos y búfalos de agua: el tema que repitió durante cuarenta años, con el búfalo en tinta densa y el niño en unos pocos trazos de color.\n\n**Cómo se ve aquí**\nLa ficha abre con la portada en grande y, debajo, las demás en miniatura, en el orden de tu lista.\n\n**Lo que no he podido comprobar**\n- Los lotes de la 1 (Bonhams) y la 2 (Sotheby's, venta HK1758).\n- Si la 4 es la misma obra que la 2.\n- Las fechas de las que no llevan fecha.\n\nSolo he podido ver la imagen de tu repositorio (la 4); las demás no las describo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Sotheby's. Li Keran, «Herdboy Under Plum Blossoms» (春在枝頭), lote 2705",
+            "url": "https://www.sothebys.com/buy/8b71cbaa-7626-4f58-8b9e-76407f8d62b4/lots/3e02ba41-91a7-45e8-9c87-803c7a9dc1e7",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Medidas, inscripción y sello."
+          },
+          {
+            "ref": "Sotheby's. Li Keran, «Herdboy under the Willows» (柳谿放牧), Fine Chinese Paintings, 2022",
+            "url": "https://www.sothebys.com/en/buy/auction/2022/fine-chinese-paintings-2/li-ke-ran-liu-xi-fang-mu-li-keran-herdboy-under",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas, sellos y colección (fragmento del buscador)."
+          },
+          {
+            "ref": "Christie's. Li Keran, «Herd Boy Playing Flute» (牧笛圖), venta 22880, lote 1076",
+            "url": "https://www.christies.com.cn/lot/lot-6485802",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Medidas, sellos, el texto de Fan Zeng y la procedencia."
+          },
+          {
+            "ref": "Sotheby's. Li Keran, «Herdboy Playing with the Bird», 1946 (lote 1248, 2017)",
+            "url": "https://www.sothebys.com/en/auctions/ecatalogue/2017/fine-chinese-paintings-hk0741/lot.1248.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El pastorcillo fechado más antiguo que he visto en subasta."
+          },
+          {
+            "ref": "Bonhams. La imagen de portada que me pasaste",
+            "url": "https://img2.bonhams.com/image?src=Images/live/2017-01/11/24126866-38-1.jpg",
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he encontrado el lote ni he podido ver la imagen."
+          }
+        ]
+      }
+    ],
+    "imgPie": "1 · Herdboy and Water Buffalo (Bonhams). Lote sin identificar.",
+    "imgCorto": "1 · Bonhams",
+    "laminasVista": "rejilla"
+  },
+  {
+    "slug": "panorama-monte-lu-zhang-daqian",
+    "title": "Panorama del monte Lu («Lushan tu», 廬山圖)",
+    "artist": "Zhang Daqian (張大千)",
+    "year": "1981–1983 (inacabado)",
+    "anio": 1982,
+    "tipo": "Rollo horizontal de gran formato",
+    "technique": "Tinta y color sobre seda (según tu texto)",
+    "dimensions": "178,5 × 994,6 cm (según tu texto; ver «Medidas»)",
+    "alto": 178.5,
+    "ancho": 994.6,
+    "movement": "Pintura china moderna (tinta y color salpicados)",
+    "location": "Museo Nacional del Palacio, Taipéi",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "Es el pie de foto de Smarthistory: «Zhang Daqian, Panorama of Mount Lu (detail on the far left), 1981–83, wall mural in portable scroll format, ink, color on silk, 178.5 x 994.6 cm (National Palace Museum, Taipei)». En español: «Zhang Daqian, Panorama del monte Lu (detalle del extremo izquierdo), 1981–83, mural en formato de rollo portátil, tinta y color sobre seda, 178,5 × 994,6 cm (Museo Nacional del Palacio, Taipéi)»"
+      },
+      {
+        "clave": "El detalle",
+        "valor": "Tu texto dice «extremo izquierdo», pero el archivo se llama «far-right-lu-copy.jpg» («extremo derecho»). No he podido ver la imagen para saber cuál es. En un rollo chino, el extremo derecho es el principio"
+      },
+      {
+        "clave": "Medidas",
+        "valor": "Las de tu texto son 178,5 × 994,6 cm. Un artículo de la Universidad de Ciencia y Tecnología del Sur de Taiwán (2019) da 178,5 × 996,4 cm. No he encontrado la ficha del museo"
+      },
+      {
+        "clave": "La historia",
+        "valor": "Zhang empezó a pintarlo el 7 de julio de 1981 en su casa de Taipéi, el Moye jingshe, con una ceremonia ante amigos, y lo dejó sin terminar al morir el 2 de abril de 1983 (China Times; Universidad del Sur de Taiwán). Nunca había subido al monte Lu (China Times). Fue su obra más grande. Se lo encargó Li Haitian, y la familia y él aceptaron que pasara al Museo del Palacio (revista del museo)"
+      },
+      {
+        "clave": "Tesoro nacional",
+        "valor": "El Ministerio de Cultura de Taiwán lo declaró tesoro nacional en febrero de 2019; era la única pintura de la época republicana con esa categoría (Universidad del Sur de Taiwán)"
+      },
+      {
+        "clave": "Los poemas",
+        "valor": "Arriba lleva dos poemas de Zhang sin firma ni sello. Escribió un tercero que no llegó a pasar al cuadro; los tres, en dos hojas, también están en el Museo del Palacio (revista del museo; China Times)"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de Smarthistory que me pasaste. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://smarthistory.org/wp-content/uploads/2023/01/far-right-lu-copy.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nLa última obra de Zhang Daqian y la más grande: casi diez metros de montañas en tinta y color salpicados, de un monte que nunca pisó, que dejó sin acabar al morir en 1983.\n\n**Lo que no he podido comprobar**\n- Las medidas exactas y el número de inventario en el museo.\n- Qué extremo del rollo es el detalle de tu imagen.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "呂昇陽, «廬山圖», 南台通識電子報 85 (Universidad de Ciencia y Tecnología del Sur de Taiwán, 2019), PDF",
+            "url": "https://genedu.stust.edu.tw/Sysid/genedu/621GEP/GEP09/gep0985_05.pdf",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas (996,4 cm), fechas y tesoro nacional. Lo he visto en el fragmento del buscador."
+          },
+          {
+            "ref": "Museo Nacional del Palacio, 故宮文物月刊 434. «前瞻書畫鑑賞家周勱夫—從張大千<廬山圖>與院藏六件書畫談起» (PDF)",
+            "url": "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4208",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Los poemas, el encargo de Li Haitian y la entrada en el museo."
+          },
+          {
+            "ref": "China Times. Artículos de opinión sobre el «Panorama del monte Lu», febrero de 2022",
+            "url": "https://www.chinatimes.com/opinion/20220204000010-262107",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La ceremonia del 7 de julio de 1981 y que Zhang nunca subió al monte Lu."
+          },
+          {
+            "ref": "Smarthistory. La imagen y el pie que me pasaste",
+            "url": "https://smarthistory.org/wp-content/uploads/2023/01/far-right-lu-copy.jpg",
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he podido verla."
+          }
+        ]
+      }
+    ],
+    "imgPie": "Un detalle de un extremo del rollo (Smarthistory; tu texto dice «extremo izquierdo», el archivo «far-right»)."
+  },
+  {
+    "slug": "ciclope-redon",
+    "title": "El cíclope («Le Cyclope»)",
+    "artist": "Odilon Redon",
+    "year": "Hacia 1914",
+    "anio": 1914,
+    "tipo": null,
+    "technique": "Óleo sobre cartón montado en tabla",
+    "dimensions": "65,8 × 52,7 cm",
+    "alto": 65.8,
+    "ancho": 52.7,
+    "movement": "Simbolismo",
+    "location": "Kröller-Müller Museum, Otterlo (KM 103.098)",
+    "ficha": [
+      {
+        "clave": "Datos",
+        "valor": "Hacia 1914, óleo sobre cartón montado en tabla, 65,8 × 52,7 cm. Kröller-Müller Museum, Otterlo, KM 103.098 (web del museo)"
+      },
+      {
+        "clave": "La fecha",
+        "valor": "El museo lo fecha hacia 1914; según la Wikipedia en inglés, se ha fechado de 1898 a 1914, y en algunas webs circula con 1898 y otras medidas (51 × 64 cm). Me quedo con las del museo"
+      },
+      {
+        "clave": "Lo que cuenta el museo",
+        "valor": "El cíclope Polifemo espía por detrás de una montaña a la nereida Galatea, que duerme; la quiere sin ser correspondido, porque ella prefiere al pastor Acis. Lo que más llama la atención es el ojo enorme, que en la obra de Redon suele representar el alma y el mundo interior; los colores, inusualmente vivos, aumentan la sensación de amenaza"
+      },
+      {
+        "clave": "Las fuentes",
+        "valor": "La historia de Polifemo, Galatea y Acis es la de las «Metamorfosis» de Ovidio (libro XIII); esto lo digo yo, no el museo"
+      },
+      {
+        "clave": "En el catálogo",
+        "valor": "De Redon, también «Pegaso y la hidra» (del mismo museo), «El condenado» y «Los ojos cerrados»"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "No me pasaste imagen; he puesto la de Wikimedia Commons «Odilon Redon - The Cyclops, c. 1914.jpg» (2846 × 3579 píxeles), sacada de Google Arts & Culture. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Odilon Redon - The Cyclops, c. 1914.jpg",
+      "url": null
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUn cíclope de un solo ojo enorme asoma tras una montaña y mira a Galatea, que duerme: uno de los cuadros más conocidos del Redon tardío, el de los colores.\n\n**Lo que no he podido comprobar**\n- Cómo y cuándo llegó al museo.\n- Por qué se ha fechado tan distinto (1898 o 1914).\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Kröller-Müller Museum. Odilon Redon, «Le cyclope», KM 103.098",
+            "url": "https://krollermuller.nl/en/odilon-redon-the-cyclops-1",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Datos y texto del museo."
+          },
+          {
+            "ref": "Wikipedia en inglés. «The Cyclops (Redon)»",
+            "url": "https://en.wikipedia.org/wiki/The_Cyclops_(Redon)",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Las fechas propuestas, de 1898 a 1914."
+          },
+          {
+            "ref": "Wikimedia Commons. «Odilon Redon - The Cyclops, c. 1914.jpg»",
+            "url": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La imagen (visto en una copia de la página)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "belleza-espejo-enma-kyosai",
+    "title": "Una belleza ante el espejo del rey Enma · período Meiji",
+    "artist": "Kawanabe Kyōsai (河鍋暁斎)",
+    "year": "1871–1889 (quizá 1887, según la Royal Academy)",
+    "anio": 1880,
+    "tipo": "Rollo vertical",
+    "technique": "Tinta, color y oro sobre seda",
+    "dimensions": "35,3 × 52 cm, según la Royal Academy (sin confirmar)",
+    "alto": 35.3,
+    "ancho": 52,
+    "movement": "Pintura japonesa de la era Meiji",
+    "location": "Colección Israel Goldman, Londres",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "«La pintura parece corresponder a Una belleza frente al espejo del rey Enma (Enma Daiō Jōharikyō-zu), obra del artista japonés Kawanabe Kyōsai (1831–1889), realizada en tinta, color y oro sobre seda durante la era Meiji (hacia 1871–1889)»"
+      },
+      {
+        "clave": "Lo comprobado",
+        "valor": "La Royal Academy, en el pie de un cartel de su exposición de 2022 «Kyōsai: The Israel Goldman Collection», da: «A Beauty in Front of King Enma's Mirror», 1871–89 (¿1887?), rollo vertical, tinta, color y oro sobre seda, 35,3 × 52 cm, Colección Israel Goldman, Londres. El cartel escribe «Enam» por «Enma», por errata. Las medidas, que hacen la pintura más ancha que alta, solo las he visto ahí"
+      },
+      {
+        "clave": "El título japonés",
+        "valor": "El de tu texto, «Enma Daiō Jōharikyō-zu» (閻魔大王浄玻璃鏡図, «el rey Enma y su espejo de cristal puro»), no lo he encontrado en ninguna fuente"
+      },
+      {
+        "clave": "El espejo",
+        "valor": "En la iconografía budista japonesa, Enma, el rey del infierno, juzga a los muertos con un espejo que muestra lo que hicieron en vida. Una casa de subastas describe otra pintura de Kyōsai del mismo tema, «Beauty and Enma-Ō»: Enma sostiene el espejo y mira con regocijo a la cortesana reflejada en él; la caja la titula «Jigoku dayū» (la cortesana del infierno)"
+      },
+      {
+        "clave": "La exposición",
+        "valor": "Royal Academy, Londres, del 19 de marzo al 19 de junio de 2022; comisaria, Koto Sadamura (Sainsbury Institute)"
+      },
+      {
+        "clave": "En el catálogo",
+        "valor": "De Kyōsai, también «La cortesana del infierno»"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de la web de la Royal Academy que me pasaste. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://cdn.royalacademy.org.uk/images/00tadd0sxpzi0hzv.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUna cortesana ante el espejo en que el rey del infierno mira los pecados de los muertos: uno de los temas de humor negro de Kyōsai, de la colección de Israel Goldman, la más importante de este pintor fuera de Japón.\n\n**Lo que no he podido comprobar**\n- Las medidas (solo las da el pie de un cartel).\n- El título japonés de tu texto.\n- La fecha exacta.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Royal Academy of Arts, archivo. Cartel de «Kyōsai: The Israel Goldman Collection» (RAA/PRE/5/2/598)",
+            "url": "https://www.royalacademy.org.uk/art-artists/archive/kyosai-the-israel-goldman-collection",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Título, fecha, técnica, medidas y colección (fragmento del buscador)."
+          },
+          {
+            "ref": "Apollo Magazine. «Kyōsai: The Israel Goldman Collection»",
+            "url": "https://apollo-magazine.com/kyosai-the-israel-goldman-collection/",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La obra con fecha 1871–89."
+          },
+          {
+            "ref": "Sainsbury Institute. «Kyōsai: The Israel Goldman Collection»",
+            "url": "https://www.sainsbury-institute.org/exhibitions/kyosai-the-israel-goldman-collection%ef%bf%bc/",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fechas de la exposición y comisarios."
+          },
+          {
+            "ref": "LiveAuctioneers. Kawanabe Kyōsai, «Beauty and Enma-Ō»",
+            "url": "https://new.liveauctioneers.com/item/136151048_kawanabe-kyosai-1831-1889-beauty-and-enma-o-edo-period-1615-1868-or-meiji-era-186",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Otra versión del tema y la explicación del espejo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "manuel-osorio-goya",
+    "title": "Manuel Osorio Manrique de Zúñiga",
+    "artist": "Francisco de Goya",
+    "year": "1787–1788",
+    "anio": 1787,
+    "tipo": null,
+    "technique": "Óleo sobre lienzo",
+    "dimensions": "127 × 101,6 cm",
+    "alto": 127,
+    "ancho": 101.6,
+    "movement": "Retrato español del siglo XVIII",
+    "location": "Metropolitan Museum of Art, Nueva York (49.7.41)",
+    "ficha": [
+      {
+        "clave": "Datos",
+        "valor": "1787–1788, óleo sobre lienzo, 127 × 101,6 cm. Metropolitan Museum of Art, 49.7.41, colección Jules Bache, 1949; sala 641 (web del museo)"
+      },
+      {
+        "clave": "La fecha",
+        "valor": "La ficha inglesa del Met da 1787–1788; las versiones en español, francés y portugués de la misma ficha dicen «posiblemente después de 1792», es decir, un retrato póstumo. El texto largo del museo descarta esa idea: le parece poco probable y dice que 1787–1788 cuadra con un niño de tres o cuatro años"
+      },
+      {
+        "clave": "El niño",
+        "valor": "Manuel era el hijo menor del conde de Altamira, Vicente Joaquín Osorio de Moscoso, director del Banco de San Carlos, para el que Goya hizo una serie de retratos en 1787. Según la inscripción de abajo, nació el 11 de abril de 1784; murió con ocho años, el 12 de junio de 1792 (Met)"
+      },
+      {
+        "clave": "La familia",
+        "valor": "Goya pintó también a la condesa con su hija María Agustina (también en el Met, 1975.1.148) y al hijo mayor, Vicente, conde de Trastámara (colección particular)"
+      },
+      {
+        "clave": "La urraca",
+        "valor": "La urraca lleva en el pico la tarjeta de visita de Goya, con su firma (Met). Según la Wikipedia, el niño, vestido de rojo, aparece con pájaros y gatos"
+      },
+      {
+        "clave": "Su fama",
+        "valor": "Ya en 1923, August L. Mayer lo llamó «quizá el mejor» de los retratos de niños de Goya de los años ochenta (Met)"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "No me pasaste imagen; he puesto la de Wikimedia Commons «Don Manuel Osorio Manrique de Zúñiga.jpg» (5151 × 6981 píxeles), sacada de la web del Met, que la da en dominio público. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Don Manuel Osorio Manrique de Zúñiga.jpg",
+      "url": null
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUn niño de tres o cuatro años, vestido de rojo, con una urraca que lleva en el pico la tarjeta de Goya, y con pájaros y gatos. Es uno de los retratos de niños más famosos de Goya, y el niño murió a los ocho años.\n\n**Lo que no he podido comprobar**\n- Nada importante: los datos son los del Met.\n\nDesde aquí no he podido ver la imagen, así que lo que digo de ella sale de las fuentes, no de mí.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Metropolitan Museum of Art. Goya, «Manuel Osorio Manrique de Zuñiga (1784–1792)», 49.7.41",
+            "url": "https://www.metmuseum.org/art/collection/search/436545",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Datos, la familia, la inscripción, la urraca y la discusión sobre la fecha."
+          },
+          {
+            "ref": "Metropolitan Museum of Art. Ficha en español",
+            "url": "https://www.metmuseum.org/es/art/collection/search/436545",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "La fecha «posiblemente después de 1792»."
+          },
+          {
+            "ref": "Wikimedia Commons. «Don Manuel Osorio Manrique de Zúñiga.jpg»",
+            "url": "https://commons.wikimedia.org/wiki/File:Don_Manuel_Osorio_Manrique_de_Z%C3%BA%C3%B1iga.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La imagen (visto en una copia de la página)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rostro-nino-romano-paris",
+    "title": "Vaciado en yeso del rostro de un niño romano",
+    "artist": "Anónimo (el vaciado); el molde lo hizo por accidente el cemento de un sarcófago",
+    "year": "El niño, siglo I d. C.; el vaciado, entre 1878 y 1920 (según el museo)",
+    "anio": 80,
+    "tipo": "Vaciado en yeso",
+    "technique": "Yeso",
+    "dimensions": "14,4 × 12,1 × 4,6 cm; 481 g",
+    "alto": 14.4,
+    "ancho": 12.1,
+    "movement": "Galorromano (el original); vaciado moderno",
+    "location": "Science Museum Group, Londres (A656209), colección del museo de Sir Henry Wellcome",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "«La imagen parece mostrar un vaciado en yeso del rostro de un niño romano (del siglo I d. C.), realizado en París entre 1878 y 1920 a partir de un molde accidental»"
+      },
+      {
+        "clave": "Datos",
+        "valor": "Vaciado en yeso, hecho en París entre 1878 y 1920; 144 × 121 × 46 mm, 0,481 kg. Science Museum Group, número A656209, de la colección del museo de Sir Henry Wellcome (web del museo)"
+      },
+      {
+        "clave": "El molde",
+        "valor": "Según el museo, en 1878 apareció un sarcófago romano de piedra en el jardín de un convento de París. El cemento con que se había sellado se coló dentro y formó un molde de la cara del niño, muerto unos 1800 años antes; de ese molde se sacó este vaciado antes de 1920. El niño estaba enterrado con una botellita de vidrio; no se sabe de qué murió"
+      },
+      {
+        "clave": "Lutecia",
+        "valor": "El museo dice que el niño era de las «Arènes de Lutèce», que llama ciudad galorromana. En realidad las Arènes de Lutèce son el anfiteatro de Lutecia, la ciudad romana sobre la que creció París; el museo cuenta que sus restos se redescubrieron en los años sesenta del siglo XIX, en las obras de una parada de tranvía. Lo del anfiteatro lo digo yo"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de everythinglatin.co.uk que me pasaste; por el nombre del archivo, sale de una publicación de Reddit. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://everythinglatin.co.uk/wp-content/uploads/2024/12/the-face-of-a-roman-baby-who-died-1800-years-ago-the-death-v0-j77y0txvlryb1.webp?w=768"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nLa cara de un niño galorromano, conservada porque el cemento que sellaba su sarcófago se coló dentro y le hizo de molde; un vaciado en yeso de ese molde, hecho en París, acabó en la colección médica de Henry Wellcome.\n\n**Lo que no he podido comprobar**\n- Qué convento era y dónde está el molde original y el sarcófago.\n- Si el vaciado está expuesto.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Science Museum Group. «Plaster cast of a Roman child's face, Paris, France, 1878-1920», A656209",
+            "url": "https://collection.sciencemuseumgroup.org.uk/objects/co84770/plaster-cast-of-a-roman-childs-face-paris-france-1878-1920",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Datos, medidas y la historia del molde."
+          },
+          {
+            "ref": "Everything Latin. La imagen que me pasaste",
+            "url": "https://everythinglatin.co.uk/wp-content/uploads/2024/12/the-face-of-a-roman-baby-who-died-1800-years-ago-the-death-v0-j77y0txvlryb1.webp?w=768",
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he podido verla."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nocturn-ponc",
+    "title": "Nocturno («Nocturn»)",
+    "artist": "Joan Ponç",
+    "year": "1950",
+    "anio": 1950,
+    "tipo": null,
+    "technique": "Óleo sobre lienzo (según tu texto; sin confirmar)",
+    "dimensions": "Medidas sin comprobar (un «gran lienzo», según Sánchez Sauleda)",
+    "alto": null,
+    "ancho": null,
+    "movement": "Surrealismo; grupo Dau al Set",
+    "location": "Sin comprobar",
+    "ficha": [
+      {
+        "clave": "Lo que dice tu texto",
+        "valor": "«La pintura que compartes parece ser Nocturn (1950), un óleo sobre tela realizado por el artista catalán Joan Ponç, integrante del grupo vanguardista Dau al Set. Destaca por su fondo azul intenso y onírico, el gran pez luminoso en el cielo, una barca con figuras ajedrezadas, una figura tendida sobre el agua y un personaje amarillo sentado en lo alto de un monte rocoso»"
+      },
+      {
+        "clave": "Lo comprobado",
+        "valor": "Sebastià Sánchez Sauleda, en su reseña de la exposición «Joan Ponç. Diàbolo» (La Pedrera, 2017–2018), habla del «gran llenç Nocturn» pintado en 1950: recoge el viaje iniciático que hicieron a Cadaqués los de Dau al Set para visitar a Dalí, y luego inspiró a J. V. Foix la «Balada dels cinc mariners». El fondo azul, dice, es el color que siempre acompañó a Ponç, el de la noche, cuando «tot és possible». No da medidas ni dueño"
+      },
+      {
+        "clave": "Los escacs",
+        "valor": "La misma reseña cuenta que Ponç metía referencias al ajedrez, un juego que le apasionaba y que compartía con Marcel Duchamp cuando coincidían en Cadaqués; puede ser lo de las «figuras ajedrezadas» de tu texto"
+      },
+      {
+        "clave": "No confundir",
+        "valor": "El MACBA tiene un «Nocturn II» de 1950, de 32,5 × 42,5 cm (n.º 0383), en depósito de la Generalitat; no sé si tiene relación con este, pero por el tamaño no parece el «gran lienzo»"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "Joan Ponç (Barcelona, 1927 – Saint-Paul-de-Vence, 1984), uno de los fundadores de Dau al Set en 1948, con Brossa, Tàpies, Cuixart, Puig y Tharrats; amigo de Miró y de Dalí"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de la web de la Fundació Catalunya La Pedrera que me pasaste, que organizó la exposición de 2017 con el Museo de Arte Moderno de Céret. Desde aquí no he podido verla, así que la descripción de tu texto no la he podido cotejar"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://www.fundaciocatalunya-lapedrera.com/sites/default/files/inline-images/JOAN%20PON%C3%87%20Nocturn%2C%201950.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUn gran nocturno azul de Ponç, del año en que Dau al Set fue a ver a Dalí a Cadaqués, con un pez luminoso en el cielo y una barca: el cuadro que inspiró a Foix su «Balada dels cinc mariners».\n\n**Lo que no he podido comprobar**\n- Técnica, medidas y dónde está.\n- La descripción de tu texto.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "Sebastià Sánchez Sauleda, «Joan Ponç, revisitat (i mai més silenciat)», EMBLECAT 7 (2018), pp. 227–233",
+            "url": "https://core.ac.uk/download/160038735.pdf",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "El viaje a Cadaqués, Foix, el azul y el ajedrez."
+          },
+          {
+            "ref": "MACBA. Joan Ponç, «Nocturn II», 1950, n.º 0383",
+            "url": "https://www.macba.cat/en/node/25242",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La otra obra del mismo nombre."
+          },
+          {
+            "ref": "Fundació Catalunya La Pedrera. La imagen que me pasaste",
+            "url": "https://www.fundaciocatalunya-lapedrera.com/sites/default/files/inline-images/JOAN%20PON%C3%87%20Nocturn%2C%201950.jpg",
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he podido verla."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lotos-pato-qi-baishi",
+    "title": "Lotos y pato salvaje",
+    "artist": "Qi Baishi (齊白石)",
+    "year": "Hacia 1920–1957 (fecha aproximada; la imagen no da fecha)",
+    "anio": 1940,
+    "tipo": "Rollo vertical (sin confirmar)",
+    "technique": "Tinta y color sobre papel (sin confirmar)",
+    "dimensions": "Medidas sin comprobar",
+    "alto": null,
+    "ancho": null,
+    "movement": "Pintura china moderna (pájaros y flores)",
+    "location": "Sin comprobar",
+    "ficha": [
+      {
+        "clave": "Qué es",
+        "valor": "Solo tengo la imagen que me pasaste, de China Online Museum, que la titula «Lotus flowers and wild duck». No he encontrado la pintura en ningún museo ni subasta: Qi Baishi pintó muchos lotos con patos, y sin ver la imagen no puedo saber cuál es"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "Qi Baishi (齊白石), nacido en una familia campesina de Xiangtan (Hunan) en 1864 y muerto en Pekín en 1957; aprendió a pintar por su cuenta y se instaló en Pekín en 1917 (Wikipedia). Es famoso por sus gambas, cangrejos, flores y animales pequeños, pintados con una tinta suelta y con humor"
+      },
+      {
+        "clave": "La fecha",
+        "valor": "Pongo el período de Pekín, de 1920 a 1957, que es cuando pintó la mayoría de sus flores con la manera suelta de «flores rojas y hojas de tinta»; es aproximada"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de China Online Museum que me pasaste. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://www.comuseum.com/wp-content/uploads/2015/06/qi-baishi_lotus-flowers-and-wild-duck.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUn pato salvaje bajo los lotos, uno de los temas que más repitió Qi Baishi.\n\n**Lo que no he podido comprobar**\n- Todo: fecha, medidas, técnica, inscripción y dónde está.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "China Online Museum. La imagen que me pasaste",
+            "url": "https://www.comuseum.com/wp-content/uploads/2015/06/qi-baishi_lotus-flowers-and-wild-duck.jpg",
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he podido verla ni abrir la página de la obra."
+          },
+          {
+            "ref": "Wikipedia en inglés. «Qi Baishi»",
+            "url": "https://en.wikipedia.org/wiki/Qi_Baishi",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Datos del pintor."
+          },
+          {
+            "ref": "Hong Kong Museum of Art (Google Arts & Culture). Qi Baishi, «Wine pot and Chrysanthemums»",
+            "url": "https://artsandculture.google.com/asset/wine-pot-and-chrysanthemums/LAH8StOuraNLxw",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Su manera de «flores rojas y hojas de tinta» después de 1917."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "robando-vino-qi-baishi",
+    "title": "Robando el vino («Stealing an Urn of Wine»)",
+    "artist": "Qi Baishi (齊白石)",
+    "year": "Hacia 1930, si es la del Freer (sin confirmar)",
+    "anio": 1930,
+    "tipo": "Pintura sobre papel",
+    "technique": "Tinta y color sobre papel",
+    "dimensions": "35,9 × 25,8 cm, si es la del Freer (sin confirmar)",
+    "alto": 35.9,
+    "ancho": 25.8,
+    "movement": "Pintura china moderna (figuras)",
+    "location": "Probablemente Freer Gallery of Art, Washington (F1998.67); sin confirmar",
+    "ficha": [
+      {
+        "clave": "Qué versión es",
+        "valor": "Tu pie dice: «Qi Baishi, Stealing the Wine Vat, before 1957. Wikimedia Commons (public domain)». Qi Baishi pintó este tema muchas veces. El Museo Nacional de Arte Asiático (Freer Gallery, Smithsonian) tiene una, «Stealing an Urn of Wine», hacia 1930, tinta y color sobre papel, 35,9 × 25,8 cm, F1998.67; una web de un curso de Union College da la misma pintura con tu título y la atribuye al Smithsonian. No he podido comprobar que tu imagen sea esa"
+      },
+      {
+        "clave": "La historia",
+        "valor": "Según el Freer, cuenta el caso de Bi Zhuo, funcionario del Ministerio de Personal en la dinastía Jin del Este (317–420), muy dado a la bebida: una vez, borracho, se metió en casa del vecino, siguió bebiendo de una tinaja de vino y se quedó dormido a su lado; los criados del vecino lo ataron como a un ladrón. Al liberarlo, el vecino reconoció al alto funcionario"
+      },
+      {
+        "clave": "Lo que se ve, según Union College",
+        "valor": "Un hombre dormido sobre la tinaja, con el cazo caído, abajo a la izquierda; la inscripción, arriba a la derecha"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "Qi Baishi (齊白石), nacido en una familia campesina de Xiangtan (Hunan) en 1864 y muerto en Pekín en 1957; aprendió a pintar por su cuenta y se instaló en Pekín en 1917 (Wikipedia). Es famoso por sus gambas, cangrejos, flores y animales pequeños, pintados con una tinta suelta y con humor"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de DailyArt Magazine que me pasaste, que dice sacarla de Commons. Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://www.dailyartmagazine.com/wp-content/uploads/2018/05/Qi_bai_shi-601x1024.jpg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUn funcionario borracho dormido junto a la tinaja de vino que ha robado al vecino: un tema cómico que Qi Baishi repitió muchas veces.\n\n**Lo que no he podido comprobar**\n- Si tu imagen es la versión del Freer o otra.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "National Museum of Asian Art (Freer Gallery). Qi Baishi, «Stealing an Urn of Wine», F1998.67",
+            "url": "https://asia.si.edu/object/F1998.67",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Datos y la historia de Bi Zhuo (fragmento del buscador)."
+          },
+          {
+            "ref": "Union College, AAH-194. «Qi Baishi, Stealing the Wine Vat»",
+            "url": "https://muse.union.edu/aah194-sp23/?p=358",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Tu título, la descripción y las medidas."
+          },
+          {
+            "ref": "DailyArt Magazine. La imagen que me pasaste",
+            "url": "https://www.dailyartmagazine.com/wp-content/uploads/2018/05/Qi_bai_shi-601x1024.jpg",
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he podido verla."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "gambas-qi-baishi-misguided",
+    "title": "Extraviado por las gambas («Misguided by Shrimps»)",
+    "artist": "Qi Baishi (齊白石)",
+    "year": "Hacia 1920–1957 (fecha aproximada; la imagen no da fecha)",
+    "anio": 1945,
+    "tipo": "Rollo vertical (sin confirmar)",
+    "technique": "Tinta sobre papel (sin confirmar)",
+    "dimensions": "Medidas sin comprobar",
+    "alto": null,
+    "ancho": null,
+    "movement": "Pintura china moderna (animales)",
+    "location": "Sin comprobar",
+    "ficha": [
+      {
+        "clave": "El título",
+        "valor": "«Misguided by Shrimps» es el título con que China Online Museum vende una reproducción de 102 × 35 cm; no he encontrado el título chino ni la pintura original en ningún museo ni subasta. La traducción del título es mía"
+      },
+      {
+        "clave": "Las gambas",
+        "valor": "Las gambas son el tema más famoso de Qi Baishi. Según la ficha de una pintura de gambas en Google Arts & Culture (China Modern Contemporary Art Document), las pintaba con aguadas, un trazo por cada segmento del cuerpo, y las antenas y pinzas con un trazo duro, como el de las inscripciones antiguas en bronce y piedra"
+      },
+      {
+        "clave": "El pintor",
+        "valor": "Qi Baishi (齊白石), nacido en una familia campesina de Xiangtan (Hunan) en 1864 y muerto en Pekín en 1957; aprendió a pintar por su cuenta y se instaló en Pekín en 1917 (Wikipedia). Es famoso por sus gambas, cangrejos, flores y animales pequeños, pintados con una tinta suelta y con humor"
+      },
+      {
+        "clave": "La fecha",
+        "valor": "Aproximada: el período de Pekín, de 1920 a 1957, que es cuando pintó la mayoría de sus gambas"
+      },
+      {
+        "clave": "Imagen",
+        "valor": "La de Substack que me pasaste (576 × 1699 píxeles, según su dirección: un rollo muy alargado). Desde aquí no he podido verla"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": null,
+      "url": "https://substackcdn.com/image/fetch/$s_!pnea!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2161daca-1a6a-403f-9673-9ae46cefd2b6_576x1699.jpeg"
+    },
+    "laminas": [],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notas": "**La obra**\nUnas gambas de Qi Baishi en un rollo muy alargado, el tema que lo hizo famoso.\n\n**Lo que no he podido comprobar**\n- El título chino, la fecha, las medidas y dónde está.\n\nDesde aquí no he podido ver la imagen, así que no la describo yo.",
+    "notasTitulo": "Ficha temporal",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "China Online Museum. «Qi Baishi: Misguided by Shrimps» (reproducción en venta)",
+            "url": "https://www.comuseum.com/product/qi-baishi-misguided-by-shrimps/",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "El título y la medida de la reproducción; nada sobre el original."
+          },
+          {
+            "ref": "Google Arts & Culture (China Modern Contemporary Art Document). Qi Baishi, «Shrimps»",
+            "url": "https://artsandculture.google.com/asset/ngGG4yy7P-tGuA",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Cómo pintaba las gambas."
+          },
+          {
+            "ref": "Substack. La imagen que me pasaste",
+            "url": null,
+            "estado": "sin consultar",
+            "acceso": "acceso abierto",
+            "nota": "No he podido verla."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "moais-rapa-nui",
+    "title": "Los moáis de Rapa Nui (Isla de Pascua)",
+    "artist": "Escultores rapanui anónimos",
+    "year": "Sobre todo entre 1250 y 1500 (fecha aproximada; ver «La fecha»)",
+    "anio": 1300,
+    "tipo": "Esculturas monumentales (ficha conjunta)",
+    "technique": "Toba volcánica de Rano Raraku, casi todos; unos pocos en basalto, traquita o escoria roja. Los pukao (tocados), en escoria roja de Puna Pau",
+    "dimensions": "Variables: el moái medio, 4,05 m de alto y 1,6 m de ancho en la base; el mayor que se llegó a levantar, Paro, unos 10 m",
+    "alto": 405,
+    "ancho": 160,
+    "movement": "Escultura polinesia (Rapa Nui)",
+    "location": "Rapa Nui (Isla de Pascua, Chile), Parque Nacional Rapa Nui; Hoa Hakananai'a, en el British Museum, Londres (Oc1869,1005.1)",
+    "ficha": [
+      {
+        "clave": "Qué son",
+        "valor": "Grandes figuras humanas de piedra, casi siempre de una sola pieza, que tallaron los rapanui. Se colocaban sobre los ahu, plataformas ceremoniales, casi todas en la costa, de espaldas al mar. El British Museum dice que se los llama «aringa ora», los rostros vivos de los antepasados"
+      },
+      {
+        "clave": "Cuántos hay",
+        "valor": "Jo Anne Van Tilburg inventarió 887 en 1989: 288 que llegaron a levantarse sobre un ahu, 397 que siguen en la cantera de Rano Raraku y 92 que se quedaron por el camino. La World Monuments Fund calcula que en Rano Raraku se tallaron cerca de 900 y que allí quedan 396, en distintas fases de trabajo. Las cifras cambian según la fuente: la Wikipedia en inglés habla de más de 900 moáis y de 394 en la cantera; Lipo y Hunt cuentan 962"
+      },
+      {
+        "clave": "La fecha",
+        "valor": "Ninguno se ha fechado de forma directa. La fecha que más circula es 1250–1500 (Wikipedia); la UNESCO habla de los siglos X a XVI, la World Monuments Fund sitúa el uso de la cantera entre los siglos XII y XV, y el British Museum fecha Hoa Hakananai'a hacia 1000–1200 (la Wikipedia en inglés, más prudente, hacia 1000–1600). Pongo 1250–1500 como fecha aproximada"
+      },
+      {
+        "clave": "La piedra",
+        "valor": "Todos menos 53 de los 887 son de toba, ceniza volcánica compactada, de Rano Raraku; hay 13 de basalto, 22 de traquita y 17 de escoria roja. Los pukao, los cilindros rojos que llevan algunos en la cabeza, son de escoria roja de la cantera de Puna Pau (New World Encyclopedia; Wikipedia)"
+      },
+      {
+        "clave": "Las medidas",
+        "valor": "El moái medio, según el inventario de Van Tilburg: 4,05 m de alto y 1,6 m de ancho en la base. El mayor que se llegó a levantar, Paro, en Ahu Te Pito Kura, mide 9,80 m y pesa unas 82 toneladas; el más pesado, uno de Ahu Tongariki, 86 toneladas. El mayor de todos, «El Gigante», se quedó sin terminar en la cantera: habría medido 21,6 m (NOVA; Wikipedia). La comparativa de tamaños de esta ficha usa el moái medio"
+      },
+      {
+        "clave": "Cómo se movieron",
+        "valor": "La tradición rapanui dice que los moáis «caminaron» hasta su sitio. Carl Lipo y Terry Hunt lo probaron en 2012: 18 personas con cuerdas «hicieron andar» de pie, balanceándola, una réplica de 4,35 toneladas, 100 m en 40 minutos. En un artículo de noviembre de 2025 en el «Journal of Archaeological Science» analizan 962 moáis: los 62 abandonados junto a los antiguos caminos tienen la base ancha en forma de D, se inclinan hacia delante y no tienen las cuencas de los ojos, lo que según ellos solo tiene sentido si se movían de pie. El artículo responde a críticos, así que la cuestión sigue discutiéndose"
+      },
+      {
+        "clave": "Caídos y levantados",
+        "valor": "Los últimos moáis en pie los vio en 1838 Abel Aubert Dupetit-Thouars; en 1868 no quedaba ninguno levantado, salvo los medio enterrados de las laderas de Rano Raraku (New World Encyclopedia). Los que se ven hoy en pie se volvieron a levantar en el siglo XX"
+      },
+      {
+        "clave": "Ahu Tongariki",
+        "valor": "El ahu más grande de la isla, con quince moáis. El tsunami de 1960 arrastró tierra adentro los moáis y los bloques de la plataforma; entre 1992 y 1995 lo restauró el Centro Nacional de Conservación y Restauración de Chile, con apoyo de Japón (World Monuments Fund), con un equipo dirigido por Claudio Cristino y Patricia Vargas (Wikipedia)"
+      },
+      {
+        "clave": "Tahai",
+        "valor": "Complejo de tres ahu junto a Hanga Roa que restauró el arqueólogo estadounidense William Mulloy (la Wikipedia en inglés da 1974; William Ayres, que trabajó con él, habla de excavaciones en 1968–1970). El moái con ojos es el de Ahu Ko Te Riku. La ficha de Commons dice que los ojos de coral se los puso Mulloy (lo escribe «Mullo»), pero el Museo Antropológico de Rapa Nui dice que esos ojos son modernos y se colocaron entre 1985 y 1986, y Mulloy murió en 1978 (esto último lo digo de memoria). Así que la atribución de Commons parece equivocada. Que los moáis tuvieron ojos de coral se descubrió al excavar Ahu Nau Nau, en Anakena: en 1978 según Britannica y el «Rapa Nui Journal», en 1979 según la Wikipedia en inglés, que lo atribuye a Sergio Rapu. Las cuencas de los ojos se tallaban solo cuando el moái llegaba a su ahu (Lipo y Hunt)"
+      },
+      {
+        "clave": "Hoa Hakananai'a",
+        "valor": "Uno de los dos moáis del British Museum. Es de basalto, mide 2,42 m y el museo lo fecha hacia 1000–1200. En la espalda tiene relieves del culto del hombre pájaro (tangata manu). La tripulación del HMS Topaze se lo llevó de Orongo en noviembre de 1868; el Almirantazgo se lo ofreció a la reina Victoria, que lo dio al museo en 1869. Su nombre se suele traducir como «amigo perdido, escondido o robado». Desde 2018 los rapanui, con apoyo del Gobierno de Chile, piden que vuelva (British Museum; Apollo)"
+      },
+      {
+        "clave": "El parque",
+        "valor": "La mayor parte de los moáis está en el Parque Nacional Rapa Nui, Patrimonio Mundial desde 1995, que desde 2017 administra la comunidad indígena Ma'u Henua (UNESCO; Wikipedia). El 4 de octubre de 2022 un incendio afectó sobre todo a Rano Raraku; según el diagnóstico de la UNESCO de 2023, 22 moáis quedaron en estado grave (UNESCO; EFE)"
+      },
+      {
+        "clave": "Las imágenes",
+        "valor": "Las he elegido yo, todas de Wikimedia Commons, agrupadas por lugar: Rano Raraku (la portada, una foto que Commons y la Wikipedia en inglés tienen como imagen destacada), Ahu Tongariki, Tahai, Anakena y Hoa Hakananai'a. He buscado fotos con buena resolución y que enseñen cosas distintas: la cantera, un ahu restaurado, los ojos de coral, los pukao de Anakena y la espalda tallada del moái de Londres. No he podido ver ninguna, así que las he elegido por lo que dicen sus fichas, su tamaño y su fama. Si alguna no te gusta, dímelo y busco otra. No he encontrado en buena resolución ninguna de Ahu Akivi ni de Ahu Nau Nau de cerca"
+      }
+    ],
+    "img": {
+      "drive": null,
+      "commons": "Moai Rano raraku.jpg",
+      "url": null
+    },
+    "imgPie": "Moáis en Rano Raraku, la cantera (foto de Aurbina, enero de 2004; Wikimedia Commons, donde es imagen destacada y fue foto del día el 18 de julio de 2005). No he podido verla.",
+    "imgCorto": "Laderas",
+    "imgGrupo": "Rano Raraku, la cantera",
+    "laminasVista": "rejilla",
+    "laminas": [
+      {
+        "drive": null,
+        "commons": "Ahu Tongariki.jpg",
+        "url": null,
+        "pie": "Seis de los quince moáis de Ahu Tongariki (foto de Rivi, 3008 × 2000 píxeles; Wikimedia Commons).",
+        "alt": "Seis moáis de Ahu Tongariki",
+        "corto": "Seis de quince",
+        "grupo": "Ahu Tongariki"
+      },
+      {
+        "drive": null,
+        "commons": "Moai Stargazing at Ahu Tongariki, Easter Island.jpg",
+        "url": null,
+        "pie": "Un moái de Ahu Tongariki bajo la Vía Láctea (foto de Anne Dirkse; Wikimedia Commons).",
+        "alt": "Un moái de Ahu Tongariki de noche",
+        "corto": "De noche",
+        "grupo": "Ahu Tongariki"
+      },
+      {
+        "drive": null,
+        "commons": "Ahu Tahai.jpg",
+        "url": null,
+        "pie": "El moái de Tahai con ojos de coral (foto de Bjarte Sorensen, subida en 2005, 1704 × 2272 píxeles; Wikimedia Commons). Por otras fuentes, es el de Ahu Ko Te Riku, una de las tres plataformas de Tahai.",
+        "alt": "Moái de Tahai con ojos de coral",
+        "corto": "Con ojos",
+        "grupo": "Tahai"
+      },
+      {
+        "drive": null,
+        "commons": "Pano Anakena beach.jpg",
+        "url": null,
+        "pie": "Panorámica de la playa de Anakena con sus dos ahu: delante, uno con un solo moái; detrás, otro con varios (foto de Rivi, 2006, 5000 × 1122 píxeles; Wikimedia Commons). Según Google Arts & Culture, son Ahu Ature, con un moái, y Ahu Nau Nau, con siete. Es una franja muy alargada.",
+        "alt": "Panorámica de Anakena",
+        "corto": "Panorámica",
+        "grupo": "Anakena"
+      },
+      {
+        "drive": null,
+        "commons": "Anakena-Ahu-Ature.jpg",
+        "url": null,
+        "pie": "Ahu Ature, en Anakena, con su único moái (Wikimedia Commons; no he podido comprobar el autor de la foto).",
+        "alt": "Ahu Ature, en Anakena",
+        "corto": "Ahu Ature",
+        "grupo": "Anakena"
+      },
+      {
+        "drive": null,
+        "commons": "Hoa hakananai.jpg",
+        "url": null,
+        "pie": "Hoa Hakananai'a, de frente, en el British Museum (Wikimedia Commons; no he podido comprobar el autor ni la fecha de la foto).",
+        "alt": "Hoa Hakananai'a de frente",
+        "corto": "De frente",
+        "grupo": "Hoa Hakananai'a, en el British Museum"
+      },
+      {
+        "drive": null,
+        "commons": "Hoa Hakananai'a back.jpg",
+        "url": null,
+        "pie": "Hoa Hakananai'a, por detrás, con los relieves del culto del hombre pájaro (foto de Fæ, 25 de junio de 2010; Wikimedia Commons).",
+        "alt": "Hoa Hakananai'a por detrás",
+        "corto": "La espalda",
+        "grupo": "Hoa Hakananai'a, en el British Museum"
+      }
+    ],
+    "description": null,
+    "context": null,
+    "analysis": null,
+    "voices": [],
+    "notasTitulo": "Ficha temporal",
+    "notas": "**La obra**\nCasi novecientas figuras de piedra que los rapanui tallaron en la cantera de Rano Raraku, movieron por la isla y levantaron sobre plataformas ceremoniales, de espaldas al mar. Las tumbaron antes del siglo XIX y muchas se han vuelto a levantar en el XX; una, Hoa Hakananai'a, está en Londres desde 1869.\n\n**Cómo se ve aquí**\nLa ficha abre con la cantera de Rano Raraku y, debajo, las demás fotos agrupadas por lugar.\n\n**Lo que no he podido comprobar**\n- Las fechas: ningún moái está fechado de forma directa.\n- Quién puso los ojos al moái de Tahai: Commons y el Museo Antropológico de Rapa Nui no coinciden.\n- El autor de dos fotos: la de Hoa Hakananai'a de frente y la de Ahu Ature.\n\nDesde aquí no he podido ver las imágenes, así que no las describo yo: los pies salen de las fichas de Commons.",
+    "bibliografia": [
+      {
+        "seccion": "Fuentes de esta ficha",
+        "entradas": [
+          {
+            "ref": "British Museum. «Moai»",
+            "url": "https://www.britishmuseum.org/about-us/british-museum-story/objects-news/moai",
+            "estado": "verificado",
+            "acceso": "acceso abierto",
+            "nota": "Hoa Hakananai'a y Moai Hava: material, fechas, historia de 1868–1869 y la relación con los rapanui hoy."
+          },
+          {
+            "ref": "UNESCO. «Rapa Nui National Park»",
+            "url": "https://whc.unesco.org/en/list/715",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Patrimonio Mundial desde 1995; los siglos X a XVI."
+          },
+          {
+            "ref": "UNESCO. «Diagnóstico de la UNESCO identifica estado de conservación de los recursos patrimoniales de Rapa Nui…» (2023)",
+            "url": "https://whc.unesco.org/es/noticias/2587/",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El incendio del 4 de octubre de 2022 en Rano Raraku."
+          },
+          {
+            "ref": "Cooperativa (EFE). «Unesco: Incendios de 2022 dañaron 22 moai en Rapa Nui» (2023)",
+            "url": "https://cooperativa.cl/noticias/pais/rapa-nui/unesco-incendios-de-2022-danaron-22-moai-en-rapa-nui/2023-06-30/062214.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Los 22 moáis dañados de gravedad."
+          },
+          {
+            "ref": "Museo Antropológico Padre Sebastián Englert (DIBAM). Ficha del ojo de moái (copia de archivo)",
+            "url": "https://www.bibliotecanacionaldigital.gob.cl/pywb/all/20190102025725oe_/http://www.dibam.cl/englishoverview/701/w3-article-89156.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Los ojos del moái de Tahai son modernos, de 1985–1986."
+          },
+          {
+            "ref": "Wikipedia en inglés. «Tahai»",
+            "url": "https://en.wikipedia.org/wiki/Tahai",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Restauración de Mulloy (1974) y las tres plataformas."
+          },
+          {
+            "ref": "William S. Ayres. «Tahai» (Universidad de Oregón)",
+            "url": "https://pages.uoregon.edu/wsayres/easter_island/Tahai.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Las excavaciones de Mulloy, Figueroa y Ayres en 1968–1970."
+          },
+          {
+            "ref": "Britannica. «Easter Island: Archaeology»",
+            "url": "https://www.britannica.com/place/Easter-Island/Archaeology",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Los ojos de coral, identificados en 1978."
+          },
+          {
+            "ref": "Google Arts & Culture. «Anakena»",
+            "url": "https://artsandculture.google.com/entity/m02x44my",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Ahu Ature, con un moái, y Ahu Nau Nau, con siete."
+          },
+          {
+            "ref": "World Monuments Fund. «Easter Island (Rapa Nui) — Rano Raraku»",
+            "url": "https://wmf.org/projects/easter-island-rapa-nui-rano-raraku",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Unos 900 moáis tallados en Rano Raraku, 396 todavía allí; la cantera entre los siglos XII y XV."
+          },
+          {
+            "ref": "World Monuments Fund. «Curious Facts on Rapa Nui, Chile»",
+            "url": "https://www.wmf.org/node/18210",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El tsunami de 1960 y la restauración de Ahu Tongariki (1992–1995)."
+          },
+          {
+            "ref": "NOVA (PBS). «Easter Island: The giants»",
+            "url": "https://dipsy.pbs.org/wgbh/nova/easter/civilization/giants.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Medidas de Paro, El Gigante y el moái medio de Van Tilburg."
+          },
+          {
+            "ref": "Honolulu Star-Bulletin. «Stone statues called moai» (1999)",
+            "url": "https://archives.starbulletin.com/1999/06/14/hokulea/story4.html",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "El inventario de Van Tilburg de 1989: 887 moáis, 288 levantados, 397 en la cantera, 92 en camino."
+          },
+          {
+            "ref": "Carl P. Lipo y Terry L. Hunt, «The walking moai hypothesis: Archaeological evidence, experimental validation, and response to critics», Journal of Archaeological Science, noviembre de 2025",
+            "url": "https://experts.arizona.edu/en/publications/the-walking-moai-hypothesis-archaeological-evidence-experimental-/",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La hipótesis de los moáis que «caminan»."
+          },
+          {
+            "ref": "Universidad de Arizona. «Dr. Terry Hunt publishes “Walking Statues: Oral History meets Archaeology”» (2025)",
+            "url": "https://anthropology.arizona.edu/news/dr-terry-hunt-publishes-walking-statues-oral-history-meets-archaeology",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Los 962 moáis analizados y los 62 de los caminos."
+          },
+          {
+            "ref": "New World Encyclopedia. «Moai»",
+            "url": "https://www.newworldencyclopedia.org/entry/Moai",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Las piedras, los últimos moáis en pie y las medidas."
+          },
+          {
+            "ref": "Wikipedia en inglés. «Moai», «Ahu Tongariki», «Hoa Hakananai'a» y «Rapa Nui National Park»",
+            "url": "https://en.wikipedia.org/wiki/Moai",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Fechas, pukao, la restauración de Tongariki y la administración del parque."
+          },
+          {
+            "ref": "Mike Pitts, «The Easter Island statues now scattered around the world», Apollo, 2018",
+            "url": "https://apollo-magazine.com/?p=798931",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La petición de devolución de Hoa Hakananai'a."
+          },
+          {
+            "ref": "Wikimedia Commons. «Moai Rano raraku.jpg»",
+            "url": "https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "La portada: Aurbina, enero de 2004, dominio público; imagen destacada, foto del día el 18 de julio de 2005. Visto en copias de la página."
+          }
+        ]
+      },
+      {
+        "seccion": "Para leer más",
+        "entradas": [
+          {
+            "ref": "Jo Anne Van Tilburg, «Hoa Hakananai'a», British Museum Objects in Focus, British Museum Press",
+            "url": null,
+            "estado": "de segunda mano",
+            "acceso": "sin digitalizar",
+            "nota": "Monografía breve sobre el moái de Londres; la cita el museo."
+          },
+          {
+            "ref": "Smarthistory. «The moai of Rapa Nui»",
+            "url": "https://smarthistory.org/?p=22104",
+            "estado": "de segunda mano",
+            "acceso": "acceso abierto",
+            "nota": "Introducción del British Museum a Hoa Hakananai'a y Moai Hava."
           }
         ]
       }
@@ -52213,18 +54978,23 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
   }
 
   /* --------------------------------------------------------------- imágenes
-     Tres orígenes: commons (nombre del archivo), url directa o id de Drive. */
+     Cuatro orígenes: commons (nombre del archivo), url directa, id de Drive o un
+     servicio IIIF («iiif»: la dirección base; «region»: el recorte, p. ej.
+     "pct:0,0,100,94"; si no hay, la imagen entera). */
+  const iiifUrl = (img, tam) => img.iiif + '/' + (img.region || 'full') + '/' + tam + '/0/default.jpg';
   function fuente(img, ancho) {
     if (!img) return null;
     if (img.url) return img.url;
+    if (img.iiif) return iiifUrl(img, ancho + ',');
     if (img.commons) return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(img.commons) + '?width=' + ancho;
     if (img.drive) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(img.drive) + '&sz=w' + ancho;
     return null;
   }
-  const hayImagen = img => Boolean(img && (img.url || img.commons || img.drive));
+  const hayImagen = img => Boolean(img && (img.url || img.commons || img.drive || img.iiif));
   function original(img) {
     if (!img) return null;
     if (img.url) return /^data:/i.test(img.url) ? null : img.url;
+    if (img.iiif) return img.iiif + '/full/max/0/default.jpg';
     if (img.commons) return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(img.commons);
     return null;
   }
@@ -52553,6 +55323,45 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
     pl.appendChild(tira);
   }
 
+  /* Vídeos de YouTube («videos»: [{youtube, titulo, canal, anio, duracion, nota, inicio}]).
+     Hasta que se pulsa solo se ve la miniatura; al pulsar se carga el reproductor.
+     YouTube no reproduce vídeos insertados en una página abierta como archivo
+     (file://), así que en ese caso el vídeo se abre en YouTube. */
+  function pintarVideos(o, pl) {
+    const vids = (o.videos || []).filter(v => v && /^[\w-]{11}$/.test(v.youtube || ''));
+    if (!vids.length) return;
+    const caja = h('section', { class: 'videos-obra', 'aria-label': 'Vídeos' },
+      h('span', { class: 'rotulo videos-rot', texto: o.videosTitulo || (vids.length === 1 ? 'En vídeo' : 'En vídeo · ' + vids.length) }));
+    vids.forEach(v => {
+      const inicio = v.inicio ? Math.round(v.inicio) : 0;
+      const enYoutube = 'https://www.youtube.com/watch?v=' + v.youtube + (inicio ? '&t=' + inicio + 's' : '');
+      const titulo = v.titulo || 'Vídeo';
+      const marco = h('div', { class: 'video-marco' });
+      const boton = h('button', { type: 'button', class: 'video-boton', 'aria-label': 'Reproducir: ' + titulo },
+        h('img', { src: 'https://i.ytimg.com/vi/' + v.youtube + '/hqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async' }),
+        h('span', { class: 'video-play', 'aria-hidden': 'true' }),
+        v.duracion ? h('span', { class: 'video-dur', texto: v.duracion }) : null);
+      boton.addEventListener('click', () => {
+        if (!/^https?:$/.test(location.protocol)) { window.open(enYoutube, '_blank', 'noopener'); return; }
+        const ifr = h('iframe', {
+          src: 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1&rel=0' + (inicio ? '&start=' + inicio : ''),
+          title: titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
+          allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', loading: 'lazy' });
+        marco.textContent = '';
+        marco.appendChild(ifr);
+      });
+      marco.appendChild(boton);
+      const datos = [v.canal, v.anio].filter(Boolean).join(', ');
+      const pie = h('figcaption', {},
+        h('span', { class: 'video-tit', texto: titulo }),
+        datos ? h('span', { class: 'video-datos', texto: datos + (v.duracion ? ' · ' + v.duracion : '') }) : null,
+        h('a', { href: enYoutube, target: '_blank', rel: 'noopener noreferrer', texto: 'Ver en YouTube ↗' }),
+        v.nota ? h('span', { class: 'video-nota', texto: v.nota }) : null);
+      caja.appendChild(h('figure', { class: 'video-obra' }, marco, pie));
+    });
+    pl.appendChild(caja);
+  }
+
   function pintarObra(o, indice, lista) {
 
     /* --- la plancha: la obra sobre negro --- */
@@ -52575,6 +55384,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.16; text-wrap: balance; }
       pl.appendChild(h('figure', { class: 'lamina' },
         crearImg(o, l.img, [1200, 2000], l.alt, '(max-width: 1100px) 92vw, 62rem'), pie));
     });
+    pintarVideos(o, pl);
 
     /* --- cabecera y ficha técnica --- */
     document.getElementById('obra-num').textContent = o.num;
